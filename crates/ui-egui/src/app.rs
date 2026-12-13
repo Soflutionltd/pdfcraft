@@ -44,6 +44,49 @@ mod window;
 #[cfg(target_os = "macos")]
 pub(crate) use metal_fullscreen::MetalFullscreen;
 
+/// PdfCraft's sizes over the framework's Comfortable set, in its Comfortable section only, so
+/// Compact keeps the framework's own tighter set. From before the framework port (v0.22.0's
+/// `theme.rs`): the display title and the window corners. The rest gives the interface more air:
+/// 14-point text in lists, buttons and panels, taller rows, controls and bars, larger list icons,
+/// wider gaps and padding, and 8-point control corners.
+const COMFORTABLE_SIZES: &[(&str, f32)] = &[
+    ("typography.display.size", 24.0),
+    ("typography.display.line_height", 29.0),
+    ("radius.window", 10.0),
+    ("radius.button", 8.0),
+    ("radius.control", 8.0),
+    ("radius.surface", 10.0),
+    ("typography.body.size", 14.0),
+    ("typography.body.line_height", 20.0),
+    ("typography.body_strong.size", 14.0),
+    ("typography.body_strong.line_height", 20.0),
+    ("typography.label.size", 14.0),
+    ("typography.label.line_height", 20.0),
+    ("typography.title.size", 15.0),
+    ("typography.title.line_height", 22.0),
+    ("typography.caption.size", 12.0),
+    ("typography.caption.line_height", 17.0),
+    ("size.row.text", 26.0),
+    ("size.control.md", 32.0),
+    ("size.control.sm", 26.0),
+    ("size.icon.md", 20.0),
+    ("size.icon.sm", 16.0),
+    ("size.panel_header", 40.0),
+    ("size.bar.tab", 34.0),
+    ("size.bar.options", 46.0),
+    ("size.bar.status", 32.0),
+    ("size.rail.button", 40.0),
+    ("size.rail.width", 56.0),
+    ("space.gap.item", 12.0),
+    ("space.gap.inline", 8.0),
+    ("space.gap.row", 8.0),
+    ("space.gap.stack", 10.0),
+    ("space.gap.section", 20.0),
+    ("space.pad.control", 10.0),
+    ("space.pad.regular", 14.0),
+    ("space.pad.roomy", 24.0),
+];
+
 pub(crate) use clipboard::{ObjectClipMark, copy_refused, print_refused};
 pub(crate) use control::AgentInput;
 pub(crate) use files::same_file;
@@ -595,20 +638,8 @@ impl PdfCraftApp {
         static SIZES: std::sync::OnceLock<Arc<craft::theme::AppSizes>> = std::sync::OnceLock::new();
         let sizes = SIZES.get_or_init(|| {
             let mut sizes = craft::theme::AppSizes::default();
-            // PdfCraft's shapes and sizes from before the framework port (v0.22.0's `theme.rs`), over the
-            // framework's Comfortable set: buttons with 6-point corners rather than pills, windows with 10-point
-            // corners, 13-point button labels, 11-point small text and 8 points between neighbouring controls.
-            // They go in the Comfortable section only, so Compact keeps the framework's own tighter set.
-            for (path, value) in [
-                ("typography.display.size", 24.0),
-                ("typography.display.line_height", 29.0),
-                ("radius.button", 6.0),
-                ("radius.window", 10.0),
-                ("typography.label.size", 13.0),
-                ("typography.caption.size", 11.0),
-                ("space.gap.item", 8.0),
-            ] {
-                sizes.comfortable.insert(path.into(), craft::theme::SizeValue::Number(value));
+            for (path, value) in COMFORTABLE_SIZES {
+                sizes.comfortable.insert((*path).into(), craft::theme::SizeValue::Number(*value));
             }
             Arc::new(sizes)
         });
@@ -1015,5 +1046,19 @@ impl PdfCraftApp {
         if self.all_tools_full && self.all_tools_tab != self.shown_tab() {
             self.all_tools_full = false;
         }
+    }
+}
+
+#[cfg(test)]
+mod comfortable_sizes_tests {
+    /// Every override names a size the framework knows, with a value it accepts: an unknown path
+    /// or an out-of-range value would be dropped without a word and the interface stay as dense.
+    #[test]
+    fn every_comfortable_size_is_a_valid_override() {
+        let entries: Vec<String> = super::COMFORTABLE_SIZES.iter().map(|(path, value)| format!("\"{path}\": {value}")).collect();
+        let json = format!("{{\"comfortable\": {{{}}}}}", entries.join(", "));
+        let parsed = craft::theme::AppSizes::parse(json.as_bytes());
+        assert!(parsed.is_ok(), "{:?}", parsed.err());
+        assert_eq!(parsed.map(|s| s.comfortable.len()).unwrap_or(0), super::COMFORTABLE_SIZES.len());
     }
 }
