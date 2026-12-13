@@ -223,3 +223,12 @@ resampled with its mask like any other image. Covered by
 | #5178 | Read OpenType-wrapped CFF programs for embedded simple fonts. | `open_type_cff_simple_font` |
 | #5199 | Preserve gray under nonseparable Color blending in vello_cpu. | `nonseparable_gray` |
 | #5228 | Blend supported isolated DeviceCMYK groups in their ink space. | `raster::tests::isolated_cmyk_groups` |
+
+## craft-update
+
+A snapshot of `crates/update` from [storytold/craft-libs at 9888a585](https://github.com/storytold/craft-libs/tree/9888a585552d872ec94734daf064f96a0a25c41e/crates/update),
+put in place of the git crate by the root `[patch."https://github.com/storytold/craft-libs"]` entry.
+Soflution's PdfCraft updates from `Soflutionltd/pdfcraft` and is signed by Soflution's Apple team, so the one
+change is `TEAM_ID` in `src/install/macos.rs` (`TB8CC687M3` instead of `DJ6XS33FX8`) and its comment. `Cargo.toml`
+spells out the versions the craft-libs workspace gave it. When the framework revision moves, copy the new
+`crates/update` and make the same change.

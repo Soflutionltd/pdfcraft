@@ -15,6 +15,9 @@
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.pdfcraft.png")),
     accent: Some([0xb7, 0x02, 0x28]),
+    // Soflution's build: releases, and so updates, come from the Soflution fork.
+    repo: "Soflutionltd/pdfcraft",
+    developer: "Soflution",
     ..craft::update::suite::PDFCRAFT
 };
 
@@ -843,3 +846,18 @@ pub struct PdfCraftApp {
 /// Host hook invoked immediately after eframe writes its native window settings.
 #[cfg(target_os = "windows")]
 pub type WindowPlacementSaver = dyn Fn(&mut dyn eframe::Storage);
+
+#[cfg(test)]
+mod soflution_update_tests {
+    #[test]
+    fn updates_come_from_the_soflution_fork_and_its_signing_team() {
+        assert_eq!(super::UPDATE_APP.repo, "Soflutionltd/pdfcraft");
+        assert_eq!(super::UPDATE_APP.developer, "Soflution");
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn macos_updates_must_be_signed_by_soflution() {
+        assert_eq!(craft::update::install::macos::TEAM_ID, "TB8CC687M3");
+    }
+}
