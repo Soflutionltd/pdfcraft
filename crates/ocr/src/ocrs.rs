@@ -97,6 +97,10 @@ impl Models {
 /// fixed height, so the margin leaves less height for the letters): at 0.15 the 8 pt "Telefon"
 /// label of a noisy form scanned at 150 dpi read "Teleton".
 const LINE_PAD_ACROSS: f32 = 0.12;
+
+/// How far (the sideways part of a unit up axis) a word box may lean and still be read as an
+/// upright line by the Latin model, which reads level lines only: about 11°.
+const UPRIGHT: f32 = 0.2;
 const LINE_PAD_ALONG: f32 = 0.1;
 
 /// Widen `line` (its word boxes, in reading order) as [`LINE_PAD_ACROSS`] and
@@ -128,9 +132,37 @@ fn clip(rect: [f32; 4], to: Option<RectF>) -> [f32; 4] {
     if clipped[0] < clipped[2] && clipped[1] < clipped[3] { clipped } else { rect }
 }
 
+/// How far `line` leans from level: the median sine of the angle between the long side of each
+/// elongated word box and the horizontal. A box near square (a short word: "à", "n°") is left
+/// out, because the detector reports its axes a quarter turn either way; a line of such boxes
+/// only counts as level.
+fn lean(line: &[RotatedRect]) -> f32 {
+    let mut leans: Vec<f32> = line
+        .iter()
+        .filter(|r| r.width().max(r.height()) >= ELONGATED * r.width().min(r.height()))
+        .map(|r| if r.width() >= r.height() { r.up_axis().x.abs() } else { r.up_axis().y.abs() })
+        .collect();
+    leans.sort_by(f32::total_cmp);
+    leans.get(leans.len() / 2).copied().unwrap_or(0.0)
+}
+
+/// How much longer than wide a word box must be for its axes to say which way it lies.
+const ELONGATED: f32 = 1.5;
+
+/// A page being read: its pixels (1 or 3 bytes each) and the same page prepared for ocrs.
+struct Page<'a> {
+    rgb: &'a [u8],
+    width: u32,
+    height: u32,
+    input: &'a ocrs::OcrInput,
+}
+
 /// A loaded recogniser. Loading takes a moment; keep one and reuse it.
 pub struct Ocr {
     engine: ocrs::OcrEngine,
+    /// The Latin line reader, when its model sits beside the ocrs models: it reads every upright
+    /// line in place of the ocrs recognition model, which has no accented letters.
+    latin: Option<crate::latin::LatinReader>,
     /// The detection model's fixed input size, (width, height) pixels, when it declares one: a
     /// page much larger than that is detected in tiles.
     pub(crate) detector_input: Option<(u32, u32)>,
@@ -139,7 +171,15 @@ pub struct Ocr {
 impl Ocr {
     pub fn load(models: &Models) -> Result<Ocr, OcrError> {
         let load = |p: &Path| rten::Model::load_file(p).map_err(|e| OcrError::Load(p.display().to_string(), e.to_string()));
-        Self::with_models(load(&models.detection)?, load(&models.recognition)?)
+        let mut ocr = Self::with_models(load(&models.detection)?, load(&models.recognition)?)?;
+        let latin = models.recognition.parent().map(|dir| dir.join(crate::latin::LATIN_RECOGNITION_MODEL)).filter(|p| p.is_file());
+        ocr.latin = latin.map(|p| crate::latin::LatinReader::load(&p)).transpose()?;
+        Ok(ocr)
+    }
+
+    /// Whether upright lines are read by the Latin model (accented letters) rather than ocrs's.
+    pub fn reads_accents(&self) -> bool {
+        self.latin.is_some()
     }
 
     /// Load the models from the contents of their files, where there is no file system (the web
@@ -163,7 +203,7 @@ impl Ocr {
             ..Default::default()
         };
         let engine = ocrs::OcrEngine::new(params).map_err(|e| OcrError::Load("ocr engine".into(), e.to_string()))?;
-        Ok(Ocr { engine, detector_input })
+        Ok(Ocr { engine, latin: None, detector_input })
     }
 
     /// Load the models found by [`Models::find`].
@@ -189,6 +229,10 @@ impl Ocr {
         let found = self.detect_words(&rgb, width, height, &input)?;
         let mut lines = self.engine.find_text_lines(&input, &found);
         let before: Vec<Option<RectF>> = lines.iter_mut().map(|l| pad_line(l)).collect();
+        if let Some(latin) = &self.latin {
+            let page = Page { rgb: &rgb, width, height, input: &input };
+            return self.read_with_latin(latin, &page, &lines, &before);
+        }
         let read = self.engine.recognize_text(&input, &lines).map_err(|e| err(&e))?;
         use ocrs::TextItem;
         Ok(read
@@ -207,6 +251,61 @@ impl Ocr {
             })
             .filter(|l| !l.words.is_empty())
             .collect())
+    }
+
+    /// Read the found `lines` (padded; `before` is each one's box before padding) with the Latin
+    /// model: every upright line is cut out of `rgb` and read by it; a line on its side or at a
+    /// slant keeps the ocrs reading, which follows its angle. Lines stay in reading order.
+    fn read_with_latin(
+        &self,
+        latin: &crate::latin::LatinReader,
+        page: &Page,
+        lines: &[Vec<RotatedRect>],
+        before: &[Option<RectF>],
+    ) -> Result<Vec<Line>, OcrError> {
+        let err = |e: &dyn std::fmt::Display| OcrError::Recognize(e.to_string());
+        let Page { rgb, width, height, input } = *page;
+        let area = (width as usize).checked_mul(height as usize).filter(|&a| a > 0).ok_or(OcrError::EmptyImage)?;
+        let channels = match rgb.len() / area {
+            c @ (1 | 3) if rgb.len().is_multiple_of(area) => c,
+            _ => return Err(OcrError::Recognize("the page image is neither grey nor RGB".into())),
+        };
+        let upright = |line: &Vec<RotatedRect>| lean(line) < UPRIGHT;
+        let slanted: Vec<Vec<RotatedRect>> = lines.iter().filter(|l| !upright(l)).cloned().collect();
+        let mut slanted_read = self.engine.recognize_text(input, &slanted).map_err(|e| err(&e))?.into_iter();
+        // Each line is a small model run that leaves most cores idle: read the lines side by side.
+        use rayon::prelude::*;
+        let latin_read: Vec<Option<Vec<Word>>> = lines
+            .par_iter()
+            .map(|line| {
+                if !upright(line) {
+                    return Ok(None);
+                }
+                let Some(r) = rten_imageproc::bounding_rect(line.iter()) else { return Ok(Some(Vec::new())) };
+                latin.read_line(rgb, width, height, channels, [r.left(), r.top(), r.right(), r.bottom()]).map(Some)
+            })
+            .collect::<Result<_, OcrError>>()?;
+        let mut out = Vec::new();
+        for (read, before) in latin_read.into_iter().zip(before) {
+            let words: Vec<Word> = match read {
+                Some(words) => words.into_iter().map(|w| Word { rect: clip(w.rect, *before), ..w }).collect(),
+                None => {
+                    use ocrs::TextItem;
+                    let Some(Some(read)) = slanted_read.next() else { continue };
+                    read.words()
+                        .map(|w| {
+                            let r = w.bounding_rect();
+                            Word::new(w.to_string(), clip([r.left() as f32, r.top() as f32, r.right() as f32, r.bottom() as f32], *before), "ocrs")
+                        })
+                        .collect()
+                }
+            };
+            let words: Vec<Word> = words.into_iter().filter(|w| !w.text.trim().is_empty()).collect();
+            if !words.is_empty() {
+                out.push(Line { words });
+            }
+        }
+        Ok(out)
     }
 
     /// The words in a page, `rgb` (1 or 3 bytes per pixel) prepared as `page`. A page at least
@@ -323,6 +422,21 @@ mod tests {
         pad_line(&mut side).unwrap();
         assert!((side[0].height() - (80.0 + 2.0 * 0.12 * 80.0)).abs() < 1e-3 && (side[0].width() - (40.0 + 2.0 * 0.1 * 80.0)).abs() < 1e-3);
         assert!(pad_line(&mut []).is_none());
+    }
+
+    /// A level line counts as level even when the detector turns its short, near-square word
+    /// boxes a quarter turn; a line whose long boxes slant does not.
+    #[test]
+    fn a_line_leans_by_its_long_word_boxes() {
+        let level = |w: f32, h: f32, up: Vec2| RotatedRect::new(PointF::from_yx(50.0, 50.0), up, w, h);
+        let square_turned = level(21.0, 23.0, Vec2::from_yx(0.07, -0.99));
+        let long = level(120.0, 28.0, Vec2::from_yx(-1.0, 0.0));
+        let long_on_its_side = level(28.0, 120.0, Vec2::from_yx(0.0, 1.0));
+        assert!(lean(&[long, square_turned, long_on_its_side]) < UPRIGHT);
+        assert!(lean(&[square_turned]) < UPRIGHT, "a line of short words only counts as level");
+        let (s, c) = (30f32.to_radians().sin(), 30f32.to_radians().cos());
+        let slanted = level(120.0, 28.0, Vec2::from_yx(-c, s));
+        assert!(lean(&[slanted, slanted, long]) >= UPRIGHT);
     }
 
     #[test]

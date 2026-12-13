@@ -22,7 +22,9 @@ let layer = visible_text_layer(&placed, &plan);          // visible text: the ed
   the languages it reads, and reads `Vec<Line>` from an image. Two exist: the pure-Rust
   `OcrsRecognizer` (the `ocrs` crate, MIT/Apache-2.0, with its pre-trained models,
   CC-BY-SA-4.0, fetched by `cargo xtask models`; found via `$PDFCRAFT_MODELS` or `models/`
-  beside the executable — see ATTRIBUTION.toml), and — off the web build —
+  beside the executable — see ATTRIBUTION.toml; when the optional PP-OCRv5 Latin model,
+  Apache-2.0, sits beside them, it reads every upright line the ocrs detector finds, with
+  accented letters, while slanted lines keep the ocrs reading), and — off the web build —
   `tesseract::TesseractCli`, which drives an installed `tesseract` binary as an external
   process: never linked, bundled or downloaded. Implementations are shared across threads
   (`Send + Sync`); nothing spawns on wasm32.
@@ -97,7 +99,8 @@ or discards the result. Empty corrections remove words. Searchable acceptance is
 step; editable acceptance writes a separate file. `ocr_dictionary` reads or atomically
 updates the UI's per-language dictionary format through an explicitly root-confined path.
 
-Not yet: languages beyond the tested set (the `ocrs` models read only unaccented Latin; the
+Not yet: languages beyond the tested set (without the Latin model the `ocrs` models read only
+unaccented Latin, and the web build never loads it; the
 Tesseract side is bounded by its allow-list and whatever its installed language packs cover),
 OCR in the browser (the tesseract module is compiled out for wasm32), the deep scan-cleanup
 options (descreen, background removal, edge-shadow removal), and editable glyph coverage
