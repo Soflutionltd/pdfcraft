@@ -2105,6 +2105,19 @@ kind = "model"
 usage = "Scan & OCR: reads the words it finds (cargo xtask models)"
 sha256 = "86c145c2edb96c8caed5b1ebb8f44d706408922211451c309c625157dd6061c5"
 
+[[fetched]]
+file = "latin-text-recognition.onnx"
+url = "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx"
+title = "PP-OCRv5 Latin text recognition model (mobile)"
+author = "PaddlePaddle Authors (PaddleOCR PP-OCRv5 latin_PP-OCRv5_mobile_rec); ONNX conversion by RapidAI (RapidOCR)"
+source = "https://github.com/RapidAI/RapidOCR/blob/0eef63ec6f4c73b61d94779a18aa9c164971bc4c/python/rapidocr/default_models.yaml (RapidOCR v3.10.0 ONNX export of https://github.com/PaddlePaddle/PaddleOCR; its character list, crates/ocr/src/latin_dict.txt, is the model file's own `character` metadata)"
+licence = "Apache-2.0"
+licence_url = "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE"
+licence_sha256 = "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e"
+kind = "model"
+usage = "Scan & OCR: reads found lines in Latin-script languages with accented letters (French, Spanish, German...) when installed (cargo xtask models)"
+sha256 = "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+
 [[build_input]]
 name = "craft-i18n"
 option = "CRAFT_I18N_DIR"
