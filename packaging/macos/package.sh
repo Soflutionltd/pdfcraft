@@ -14,6 +14,8 @@
 #   APPLE_ID, APPLE_PASSWORD (app-specific password), APPLE_TEAM_ID
 # or an App Store Connect API key:
 #   APPLE_API_KEY_PATH (the .p8 file), APPLE_API_KEY (its key ID), APPLE_API_ISSUER
+# Translations (env): CRAFT_I18N_DIR, a craft-i18n checkout at the SHA in craft-i18n.rev.
+#   A build signed with a real identity is a release: it refuses to build without them.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
@@ -44,6 +46,10 @@ WORK="$CARGO_TARGET_DIR/macos-package"
 APP="$WORK/PdfCraft.app"
 DMG="$DIST/pdfcraft-$VERSION-macos-$ARCH.dmg"
 CLI_ZIP="$DIST/pdfcraft-cli-$VERSION-macos-$ARCH.zip"
+
+if [[ "$IDENTITY" != "-" ]]; then
+  export CRAFT_I18N_REQUIRED=1
+fi
 
 NOTARIZE=0
 if [[ "$IDENTITY" = "-" ]]; then
