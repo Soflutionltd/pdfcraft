@@ -1,66 +1,132 @@
 # Soflution rows for PdfCraft (ja): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	PdfCraftプラグインについて...
-	Accessibility Setup Assistant…	アクセシビリティ設定アシスタント...
-	Open Recent Files	最近のファイルを開く
-	All Recent Files…	すべての最近のファイル...
-	Create Blank Page	空白ページを作成する
-	Combine Files	ファイルを結合する
-	Save As Other	保存を他として保存
-	Edited PDF	編集済みPDF
-	Notes JSON	JSON ノート
-	Compress a PDF File	PDFファイルを圧縮する
-	Edited PDF…	編集済みPDF...
-	Microsoft Word	マイクロソフト ワード
-	Request E-signatures	電子署名をリクエストする
-	Share File	ファイルを共有
-	Advanced Search	高度な検索
-	Document Properties…	文書のプロパティ...
-	Close File	ファイルの閉じる
-	Undo, Redo & More	取り消し、再販およびその他
-	Edit PDF	PDFを編集
-	Add Text	テキストを追加
-	Add Image	画像を追加
-	From File…	ファイルから...
-	Add Signature	署名を追加
-	Delete Page	ページを削除する
-	Rotate Page (Clockwise)	ローテートページ(時計回り)
-	Rotate Page (Counterclockwise)	回転ページ(カウンタークロックワイズ)
-	Organize Pages	ページを整理する
-	Prepare Form	フォームを準備する
-	Protection	保護
-	Add Password	パスワードを追加
-	Special Characters…	特殊キャラクター...
-	Rotate View	回転ビュー
-	Clockwise	時計回りに
-	Counterclockwise	反時計回りに
-	Page Navigation	ページナビゲーション
-	All Tools	すべてのツール
-	Side Panels	サイドパネル
-	Page Width	ページ幅
-	Use Print Production	印刷制作を使用してください
-	Convert Colors…	色を変換...
-	Open Print Production Panel	オープンプリント制作パネル
-	Reading Mode	読み取りモード
-	Right Toolbar	右ツールバー
-	Display Theme	表示テーマ
-	Disable the New Interface	新しいインターフェースを無効にする
-	Tracker…	トラッカー...
-	Move & Resize	移動とサイズ変更
-	Move to Main Display	メインディスプレイへ移動します
-	How to Use the AI Assistant	AIアシスタントの使い方
-	“Edit a PDF” Help	PDFの編集 ヘルプ
-	PdfCraft Help	PdfCraftのヘルプ
-	PdfCraft Tutorials	PdfCraftのチュートリアル
-	What’s New in PdfCraft	PdfCraftの新機能
-	Manage My Account…	アカウントを管理...
-	Read Aloud	大声で読む
-	Export notes as JSON…	メモをJSONとしてエクスポート...
-	Share File by Email	電子メールでファイルを共有
-	Move window to the left	ウィンドウを左に移動します
-	Move window to the right	ウィンドウを右に移動
-	Tile horizontally	横にタイルを通す
-	Tile vertically	垂直にタイルを通す
-	Export notes	ノートをエクスポート
-	Couldn't open a new window: {e}	新しいウィンドウを開くことができなかった: {e}
-	Couldn't share {name}: {e}	{name}: {e} を共有できませんでした
+slate menu	About PdfCraft	PdfCraft について
+slate menu	About PdfCraft Plug-ins…	PdfCraft プラグインについて…
+slate menu	Preferences…	環境設定…
+slate menu	Accessibility Setup Assistant…	アクセシビリティ設定アシスタント…
+slate menu	Quit	終了
+slate menu	File	ファイル
+slate menu	Open…	開く…
+slate menu	Open Recent Files	最近使用したファイルを開く
+slate menu	All Recent Files…	最近使用したすべてのファイル…
+slate menu	Create	作成
+slate menu	Create PDF	PDF を作成
+slate menu	Create Blank Page	空白ページを作成
+slate menu	Combine Files	ファイルを結合
+slate menu	Save	保存
+slate menu	Save As…	名前を付けて保存…
+slate menu	Save a Copy…	コピーを保存…
+slate menu	Save As Other	その他の形式で保存
+slate menu	Edited PDF	編集済み PDF
+slate menu	Notes JSON	注釈 JSON
+slate menu	Compress a PDF File	PDF ファイルを圧縮
+slate menu	Export a PDF	PDF を書き出し
+slate menu	Edited PDF…	編集済み PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	画像
+slate menu	Protect Using Password	パスワードを使用して保護
+slate menu	Request E-signatures	電子サインを依頼
+slate menu	Share File	ファイルを共有
+slate menu	Print…	印刷…
+slate menu	Search	検索
+slate menu	Advanced Search	高度な検索
+slate menu	Document Properties…	文書のプロパティ…
+slate menu	Close File	ファイルを閉じる
+slate menu	Protect	保護
+slate menu	Edit	編集
+slate menu	Cut	カット
+slate menu	Copy	コピー
+slate menu	Paste	ペースト
+slate menu	Select All	すべてを選択
+slate menu	Undo, Redo & More	取り消し、やり直しなど
+slate menu	Undo	取り消し
+slate menu	Redo	やり直し
+slate menu	Edit PDF	PDF を編集
+slate menu	Add Text	テキストを追加
+slate menu	Add Image	画像を追加
+slate menu	From File…	ファイルから…
+slate menu	Add Signature	署名を追加
+slate menu	Delete Page	ページを削除
+slate menu	Rotate Page (Clockwise)	ページを回転（時計回り）
+slate menu	Rotate Page (Counterclockwise)	ページを回転（反時計回り）
+slate menu	Organize Pages	ページを整理
+slate menu	Redact a PDF	PDF を墨消し
+slate menu	Scan & OCR	スキャンと OCR
+slate menu	Prepare Form	フォームを準備
+slate menu	Protection	保護
+slate menu	Add Password	パスワードを追加
+slate menu	Special Characters…	特殊文字…
+slate menu	Pages	ページ
+slate menu	Sign	署名
+slate menu	Fill & Sign	入力と署名
+slate menu	View	表示
+slate menu	Rotate View	表示を回転
+slate menu	Clockwise	時計回り
+slate menu	Counterclockwise	反時計回り
+slate menu	Page Navigation	ページナビゲーション
+slate menu	Previous Page	前のページ
+slate menu	Next Page	次のページ
+slate menu	Display	表示方法
+slate menu	All Tools	すべてのツール
+slate menu	Side Panels	サイドパネル
+slate menu	Zoom	ズーム
+slate menu	Page Width	幅に合わせる
+slate menu	Zoom In	ズームイン
+slate menu	Zoom Out	ズームアウト
+slate menu	Use Print Production	印刷工程を使用
+slate menu	Convert Colors…	色を置換…
+slate menu	Open Print Production Panel	印刷工程パネルを開く
+slate menu	Reading Mode	閲覧モード
+slate menu	Full Screen Mode	フルスクリーンモード
+slate menu	Show/Hide	表示／非表示
+slate menu	Right Toolbar	右側のツールバー
+slate menu	Display Theme	表示テーマ
+slate menu	System	システム
+slate menu	Light	ライト
+slate menu	Dark	ダーク
+slate menu	Disable the New Interface	新しいインターフェイスを無効にする
+slate menu	Read Out Loud	読み上げ
+slate menu	Tracker…	トラッカー…
+slate menu	Window	ウインドウ
+slate menu	Fill	埋める
+slate menu	Center	中央に配置
+slate menu	Move & Resize	移動とサイズ変更
+slate menu	Left	左
+slate menu	Right	右
+slate menu	Move to Main Display	メインディスプレイに移動
+slate menu	New Window	新規ウインドウ
+slate menu	Cascade	重ねて表示
+slate menu	Tile	タイル表示
+slate menu	Horizontal	水平
+slate menu	Vertical	垂直
+slate menu	Minimize	しまう
+slate menu	Help	ヘルプ
+slate menu	How to Use the AI Assistant	AI アシスタントの使い方
+slate menu	“Edit a PDF” Help	「PDF を編集」ヘルプ
+slate menu	PdfCraft Help	PdfCraft ヘルプ
+slate menu	PdfCraft Tutorials	PdfCraft チュートリアル
+slate menu	What’s New in PdfCraft	PdfCraft の新機能
+slate menu	Manage My Account…	アカウントを管理…
+slate menu	Check for Updates	アップデートを確認
+slate menu	Read Aloud	音声で読み上げる
+	About PdfCraft Plug-ins…	PdfCraft プラグインについて…
+	Accessibility Setup Assistant…	アクセシビリティ設定アシスタント…
+	All Recent Files…	最近使用したすべてのファイル…
+	Export notes as JSON…	注釈を JSON として書き出し…
+	Share File by Email	ファイルをメールで共有
+	Special Characters…	特殊文字…
+	Open Print Production Panel	印刷工程パネルを開く
+	Right Toolbar	右側のツールバー
+	Disable the New Interface	新しいインターフェイスを無効にする
+	Move window to the left	ウインドウを左に移動
+	Move window to the right	ウインドウを右に移動
+	Move to Main Display	メインディスプレイに移動
+	Tile horizontally	水平にタイル表示
+	Tile vertically	垂直にタイル表示
+	How to Use the AI Assistant	AI アシスタントの使い方
+	PdfCraft Tutorials	PdfCraft チュートリアル
+	What’s New in PdfCraft	PdfCraft の新機能
+	Couldn't open a new window: {e}	新しいウインドウを開けませんでした: {e}
+	Couldn't share {name}: {e}	{name} を共有できませんでした: {e}
+	Couldn't read aloud: {e}	読み上げできませんでした: {e}
+	There is no text to read aloud on these pages.	これらのページには読み上げるテキストがありません。

@@ -1,65 +1,132 @@
 # Soflution rows for PdfCraft (ru): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	О компании PdfCraft Plug-in...
-	Accessibility Setup Assistant…	Доступность Настройка Помощник...
-	Open Recent Files	Открыть Последние Файлы
-	All Recent Files…	Все Недавние Файлы...
-	Create Blank Page	Создать Пустую страницу
-	Combine Files	Комбинировать Файлы
-	Save As Other	Сохранить, Как Другое
-	Edited PDF	Отредактировано PDF
-	Notes JSON	Примечания JSON
-	Compress a PDF File	Сложите PDF-файл
-	Edited PDF…	Отредактированный PDF...
-	Microsoft Word	Microsoft Word
-	Request E-signatures	Запрос Электронных Подписей
-	Share File	Поделиться файлом
-	Advanced Search	Расширенный поиск
-	Document Properties…	Свойства Документов...
-	Close File	Закрыть файл
-	Undo, Redo & More	Undo, Редо и больше
-	Edit PDF	Редактирование PDF
-	Add Text	Добавить текст
-	Add Image	Добавить изображение
-	From File…	Из Файла...
-	Add Signature	Добавить подпись
-	Delete Page	Удалить страницу
-	Rotate Page (Clockwise)	Страница ротации (по часовой стрелке)
-	Rotate Page (Counterclockwise)	Страница ротации (Counterlockwise)
-	Organize Pages	Организовать страницы
-	Prepare Form	Подготовить Форму
-	Protection	Защита
-	Add Password	Добавить пароль
-	Special Characters…	Особые Персонажи...
-	Rotate View	Вращать Вид
-	Clockwise	По часовой стрелке
-	Counterclockwise	Против часовая стрелка
-	Page Navigation	Навигация по страницам
-	All Tools	Все инструменты
-	Side Panels	Боковые панели
-	Page Width	Ширина страницы
-	Use Print Production	Использование Печатного Производства
-	Convert Colors…	Перевести цвета...
-	Open Print Production Panel	Открытая печатная производственная панель
-	Reading Mode	Режим чтения
+slate menu	About PdfCraft	О программе PdfCraft
+slate menu	About PdfCraft Plug-ins…	О внешних модулях PdfCraft…
+slate menu	Preferences…	Настройки…
+slate menu	Accessibility Setup Assistant…	Мастер настройки специальных возможностей…
+slate menu	Quit	Завершить
+slate menu	File	Файл
+slate menu	Open…	Открыть…
+slate menu	Open Recent Files	Открыть недавние файлы
+slate menu	All Recent Files…	Все недавние файлы…
+slate menu	Create	Создать
+slate menu	Create PDF	Создать PDF
+slate menu	Create Blank Page	Создать пустую страницу
+slate menu	Combine Files	Объединить файлы
+slate menu	Save	Сохранить
+slate menu	Save As…	Сохранить как…
+slate menu	Save a Copy…	Сохранить копию…
+slate menu	Save As Other	Сохранить как другой
+slate menu	Edited PDF	Отредактированный PDF
+slate menu	Notes JSON	Заметки в JSON
+slate menu	Compress a PDF File	Сжать файл PDF
+slate menu	Export a PDF	Экспорт PDF
+slate menu	Edited PDF…	Отредактированный PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Изображение
+slate menu	Protect Using Password	Защитить паролем
+slate menu	Request E-signatures	Запросить электронные подписи
+slate menu	Share File	Поделиться файлом
+slate menu	Print…	Печать…
+slate menu	Search	Поиск
+slate menu	Advanced Search	Расширенный поиск
+slate menu	Document Properties…	Свойства документа…
+slate menu	Close File	Закрыть файл
+slate menu	Protect	Защитить
+slate menu	Edit	Правка
+slate menu	Cut	Вырезать
+slate menu	Copy	Копировать
+slate menu	Paste	Вставить
+slate menu	Select All	Выбрать все
+slate menu	Undo, Redo & More	Отменить, повторить и другое
+slate menu	Undo	Отменить
+slate menu	Redo	Повторить
+slate menu	Edit PDF	Редактировать PDF
+slate menu	Add Text	Добавить текст
+slate menu	Add Image	Добавить изображение
+slate menu	From File…	Из файла…
+slate menu	Add Signature	Добавить подпись
+slate menu	Delete Page	Удалить страницу
+slate menu	Rotate Page (Clockwise)	Повернуть страницу (по часовой стрелке)
+slate menu	Rotate Page (Counterclockwise)	Повернуть страницу (против часовой стрелки)
+slate menu	Organize Pages	Систематизировать страницы
+slate menu	Redact a PDF	Скрыть конфиденциальные данные в PDF
+slate menu	Scan & OCR	Сканирование и OCR
+slate menu	Prepare Form	Подготовить форму
+slate menu	Protection	Защита
+slate menu	Add Password	Добавить пароль
+slate menu	Special Characters…	Специальные символы…
+slate menu	Pages	Страницы
+slate menu	Sign	Подписать
+slate menu	Fill & Sign	Заполнить и подписать
+slate menu	View	Просмотр
+slate menu	Rotate View	Повернуть вид
+slate menu	Clockwise	По часовой стрелке
+slate menu	Counterclockwise	Против часовой стрелки
+slate menu	Page Navigation	Навигация по страницам
+slate menu	Previous Page	Предыдущая страница
+slate menu	Next Page	Следующая страница
+slate menu	Display	Отображение
+slate menu	All Tools	Все инструменты
+slate menu	Side Panels	Боковые панели
+slate menu	Zoom	Масштаб
+slate menu	Page Width	По ширине страницы
+slate menu	Zoom In	Увеличить
+slate menu	Zoom Out	Уменьшить
+slate menu	Use Print Production	Использовать допечатную подготовку
+slate menu	Convert Colors…	Преобразовать цвета…
+slate menu	Open Print Production Panel	Открыть панель допечатной подготовки
+slate menu	Reading Mode	Режим чтения
+slate menu	Full Screen Mode	Полноэкранный режим
+slate menu	Show/Hide	Показать/скрыть
+slate menu	Right Toolbar	Правая панель инструментов
+slate menu	Display Theme	Тема оформления
+slate menu	System	Системная
+slate menu	Light	Светлая
+slate menu	Dark	Темная
+slate menu	Disable the New Interface	Отключить новый интерфейс
+slate menu	Read Out Loud	Чтение вслух
+slate menu	Tracker…	Средство отслеживания…
+slate menu	Window	Окно
+slate menu	Fill	Заполнить
+slate menu	Center	По центру
+slate menu	Move & Resize	Переместить и изменить размер
+slate menu	Left	Слева
+slate menu	Right	Справа
+slate menu	Move to Main Display	Переместить на основной дисплей
+slate menu	New Window	Новое окно
+slate menu	Cascade	Каскадом
+slate menu	Tile	Мозаикой
+slate menu	Horizontal	По горизонтали
+slate menu	Vertical	По вертикали
+slate menu	Minimize	Свернуть
+slate menu	Help	Справка
+slate menu	How to Use the AI Assistant	Как пользоваться ИИ-помощником
+slate menu	“Edit a PDF” Help	Справка «Редактирование PDF»
+slate menu	PdfCraft Help	Справка PdfCraft
+slate menu	PdfCraft Tutorials	Обучающие материалы PdfCraft
+slate menu	What’s New in PdfCraft	Что нового в PdfCraft
+slate menu	Manage My Account…	Управление учетной записью…
+slate menu	Check for Updates	Проверить наличие обновлений
+slate menu	Read Aloud	Прочитать вслух
+	About PdfCraft Plug-ins…	О внешних модулях PdfCraft…
+	Accessibility Setup Assistant…	Мастер настройки специальных возможностей…
+	All Recent Files…	Все недавние файлы…
+	Export notes as JSON…	Экспортировать заметки в JSON…
+	Share File by Email	Отправить файл по электронной почте
+	Special Characters…	Специальные символы…
+	Open Print Production Panel	Открыть панель допечатной подготовки
 	Right Toolbar	Правая панель инструментов
-	Display Theme	Отображение Темы
-	Disable the New Interface	Отключите новый интерфейс
-	Tracker…	Трекер...
-	Move & Resize	Переезд и переоборудование
-	Move to Main Display	Перейти к основному дисплею
+	Disable the New Interface	Отключить новый интерфейс
+	Move window to the left	Переместить окно влево
+	Move window to the right	Переместить окно вправо
+	Move to Main Display	Переместить на основной дисплей
+	Tile horizontally	Расположить окна по горизонтали
+	Tile vertically	Расположить окна по вертикали
 	How to Use the AI Assistant	Как пользоваться ИИ-помощником
-	“Edit a PDF” Help	«Редактировать PDF» Помощь
-	PdfCraft Help	PdfCraft Помощь
-	PdfCraft Tutorials	Учебники PdfCraft
+	PdfCraft Tutorials	Обучающие материалы PdfCraft
 	What’s New in PdfCraft	Что нового в PdfCraft
-	Manage My Account…	Управляй Моим Учетным Записью...
-	Read Aloud	Читать вслух
-	Export notes as JSON…	Экспортные примечания как JSON...
-	Share File by Email	Поделиться файлом по электронной почте
-	Move window to the left	Двигайте окном влево
-	Move window to the right	Двигайте окно вправо
-	Tile horizontally	Плитка горизонтально
-	Tile vertically	Плитка по вертикали
-	Export notes	Экспортные банкноты
-	Couldn't open a new window: {e}	Не могу открыть новое окно: {e}
+	Couldn't open a new window: {e}	Не удалось открыть новое окно: {e}
+	Couldn't share {name}: {e}	Не удалось поделиться файлом {name}: {e}
+	Couldn't read aloud: {e}	Не удалось прочитать вслух: {e}
+	There is no text to read aloud on these pages.	На этих страницах нет текста для чтения вслух.

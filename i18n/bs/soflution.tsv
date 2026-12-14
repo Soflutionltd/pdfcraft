@@ -1,10 +1,10 @@
 # Soflution rows for PdfCraft (bs): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	O PdfCraft Plug-in...
-	Accessibility Setup Assistant…	Pomoćnik za podešavanje pristupačnosti...
+	About PdfCraft Plug-ins…	O PdfCraft Plug-in…
+	Accessibility Setup Assistant…	Pomoćnik za podešavanje pristupačnosti…
 	Quit	Odustajanje
 	Open Recent Files	Otvoreni Nedavni Datoteci
-	All Recent Files…	Svi Nedavni Podaci...
+	All Recent Files…	Svi Nedavni Podaci…
 	Create PDF	Kreiraj PDF
 	Create Blank Page	Kreiranje Prazne Stranice
 	Combine Files	Kombinujte Datoteke
@@ -12,18 +12,18 @@
 	Edited PDF	Edited PDF
 	Notes JSON	Notes JSON
 	Compress a PDF File	Komprimiranje PDF datoteke
-	Edited PDF…	editovano pdf...
+	Edited PDF…	editovano pdf…
 	Microsoft Word	Microsoft Word
 	Request E-signatures	Zahtjev za e-potpis
 	Share File	Dijelite Datoteku
 	Advanced Search	Napredna pretraga
-	Document Properties…	Karakteristike Nekretnina...
+	Document Properties…	Karakteristike Nekretnina…
 	Close File	Close File
 	Undo, Redo & More	Undo, Redo & More
 	Edit PDF	Edit PDF
 	Add Text	Dodavanje Teksta
 	Add Image	Dodaj Sliku
-	From File…	Iz Datoteke...
+	From File…	Iz Datoteke…
 	Add Signature	Dodajte Potpis
 	Delete Page	Brisanje Stranice
 	Rotate Page (Clockwise)	Rotaciona Stranica (U Smeru Kazaljke Na Satu)
@@ -32,7 +32,7 @@
 	Prepare Form	Pripremni Oblik
 	Protection	zaštita
 	Add Password	Dodajte Lozinku
-	Special Characters…	Specijalni karakteri...
+	Special Characters…	Specijalni karakteri…
 	Rotate View	Rotirani pogled
 	Clockwise	U Smjeru Zaključa
 	Counterclockwise	U Smjeru Kazaljke Na Satu
@@ -41,7 +41,7 @@
 	Side Panels	Bočni paneli
 	Page Width	Širina Stranice
 	Use Print Production	Koristite Proizvodnju Štampe
-	Convert Colors…	Konvertovane boje...
+	Convert Colors…	Konvertovane boje…
 	Open Print Production Panel	Otvoreni panel za proizvodnju štampe
 	Reading Mode	Režim Čitanja
 	Show/Hide	Show/Skriveno
@@ -49,7 +49,7 @@
 	Display Theme	Prikaz teme
 	Disable the New Interface	Onemogućavanje novog interfejsa
 	Read Out Loud	Read Out Glasno
-	Tracker…	Tragač...
+	Tracker…	Tragač…
 	Move & Resize	kretanje i resize
 	Move to Main Display	Prelazak na glavni ekran
 	How to Use the AI Assistant	Korišćenje AI asistenta
@@ -57,9 +57,9 @@
 	PdfCraft Help	PdfCraft Help
 	PdfCraft Tutorials	PdfCraft Tutorijali
 	What’s New in PdfCraft	Šta je novo u PdfCraftu
-	Manage My Account…	Upravljaj Mojim Računom...
+	Manage My Account…	Upravljaj Mojim Računom…
 	Read Aloud	Read Aloud
-	Export notes as JSON…	Izvozne novčanice kao JSON...
+	Export notes as JSON…	Izvozne novčanice kao JSON…
 	Share File by Email	Deljenje datoteke putem e-pošte
 	Move window to the left	Pomeri prozor sa leve strane
 	Move window to the right	Pomeri prozor sa desne strane

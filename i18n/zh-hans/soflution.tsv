@@ -1,66 +1,132 @@
 # Soflution rows for PdfCraft (zh-hans): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	关于PdfCraft插件......
-	Accessibility Setup Assistant…	无障碍设置助理......
-	Open Recent Files	打开近期文件
-	All Recent Files…	所有近期文件...
-	Create Blank Page	创建空白页面
-	Combine Files	组合文件
-	Save As Other	另存
-	Edited PDF	编辑 PDF
-	Notes JSON	注意JSON
-	Compress a PDF File	压缩一个PDF文件
-	Edited PDF…	编辑 PDF...
-	Microsoft Word	微软Word
-	Request E-signatures	申请电子签名
-	Share File	共享文件
-	Advanced Search	高级搜索
-	Document Properties…	文档属性......
-	Close File	关闭文件
-	Undo, Redo & More	撤销、再开发及更多内容
-	Edit PDF	编辑 PDF
-	Add Text	添加文本
-	Add Image	添加图片
-	From File…	从文件......
-	Add Signature	添加签名
-	Delete Page	删除页面
-	Rotate Page (Clockwise)	旋转页面(顺时针方向)
-	Rotate Page (Counterclockwise)	旋转页面(逆时针方向)
-	Organize Pages	整理页面
-	Prepare Form	准备表格
-	Protection	保护
-	Add Password	添加密码
-	Special Characters…	特殊角色......
-	Rotate View	旋转视图
-	Clockwise	顺时针方向
-	Counterclockwise	逆时针
-	Page Navigation	页面导航
-	All Tools	所有工具
-	Side Panels	侧板
-	Page Width	页宽
-	Use Print Production	使用印刷生产
-	Convert Colors…	转换颜色......
-	Open Print Production Panel	开放式打印生产面板
-	Reading Mode	阅读模式
-	Right Toolbar	右工具栏
-	Display Theme	显示主题
-	Disable the New Interface	禁用新接口
-	Tracker…	追踪器......
-	Move & Resize	移动与调整
-	Move to Main Display	移至主显示
-	How to Use the AI Assistant	如何使用人工智能助手
-	“Edit a PDF” Help	“编辑PDF”帮助
-	PdfCraft Help	PDFCraft 帮助
-	PdfCraft Tutorials	PdfCraft 教程
-	What’s New in PdfCraft	PdfCraft 有什么新特性
-	Manage My Account…	管理我的账户......
-	Read Aloud	大声阅读
-	Export notes as JSON…	将注释导出为 JSON...
+slate menu	About PdfCraft	关于 PdfCraft
+slate menu	About PdfCraft Plug-ins…	关于 PdfCraft 增效工具…
+slate menu	Preferences…	首选项…
+slate menu	Accessibility Setup Assistant…	辅助工具设置助手…
+slate menu	Quit	退出
+slate menu	File	文件
+slate menu	Open…	打开…
+slate menu	Open Recent Files	打开最近的文件
+slate menu	All Recent Files…	所有最近的文件…
+slate menu	Create	创建
+slate menu	Create PDF	创建 PDF
+slate menu	Create Blank Page	创建空白页
+slate menu	Combine Files	合并文件
+slate menu	Save	保存
+slate menu	Save As…	另存为…
+slate menu	Save a Copy…	保存副本…
+slate menu	Save As Other	另存为其他
+slate menu	Edited PDF	已编辑的 PDF
+slate menu	Notes JSON	注释 JSON
+slate menu	Compress a PDF File	压缩 PDF 文件
+slate menu	Export a PDF	导出 PDF
+slate menu	Edited PDF…	已编辑的 PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	图像
+slate menu	Protect Using Password	使用密码保护
+slate menu	Request E-signatures	请求电子签名
+slate menu	Share File	共享文件
+slate menu	Print…	打印…
+slate menu	Search	搜索
+slate menu	Advanced Search	高级搜索
+slate menu	Document Properties…	文档属性…
+slate menu	Close File	关闭文件
+slate menu	Protect	保护
+slate menu	Edit	编辑
+slate menu	Cut	剪切
+slate menu	Copy	复制
+slate menu	Paste	粘贴
+slate menu	Select All	全选
+slate menu	Undo, Redo & More	撤销、重做及更多
+slate menu	Undo	撤销
+slate menu	Redo	重做
+slate menu	Edit PDF	编辑 PDF
+slate menu	Add Text	添加文本
+slate menu	Add Image	添加图像
+slate menu	From File…	从文件…
+slate menu	Add Signature	添加签名
+slate menu	Delete Page	删除页面
+slate menu	Rotate Page (Clockwise)	旋转页面（顺时针）
+slate menu	Rotate Page (Counterclockwise)	旋转页面（逆时针）
+slate menu	Organize Pages	组织页面
+slate menu	Redact a PDF	涂黑 PDF
+slate menu	Scan & OCR	扫描和 OCR
+slate menu	Prepare Form	准备表单
+slate menu	Protection	保护
+slate menu	Add Password	添加密码
+slate menu	Special Characters…	特殊字符…
+slate menu	Pages	页面
+slate menu	Sign	签名
+slate menu	Fill & Sign	填写和签名
+slate menu	View	视图
+slate menu	Rotate View	旋转视图
+slate menu	Clockwise	顺时针
+slate menu	Counterclockwise	逆时针
+slate menu	Page Navigation	页面导览
+slate menu	Previous Page	上一页
+slate menu	Next Page	下一页
+slate menu	Display	显示
+slate menu	All Tools	所有工具
+slate menu	Side Panels	侧边面板
+slate menu	Zoom	缩放
+slate menu	Page Width	适合宽度
+slate menu	Zoom In	放大
+slate menu	Zoom Out	缩小
+slate menu	Use Print Production	使用印刷制作
+slate menu	Convert Colors…	转换颜色…
+slate menu	Open Print Production Panel	打开印刷制作面板
+slate menu	Reading Mode	阅读模式
+slate menu	Full Screen Mode	全屏模式
+slate menu	Show/Hide	显示/隐藏
+slate menu	Right Toolbar	右侧工具栏
+slate menu	Display Theme	显示主题
+slate menu	System	系统
+slate menu	Light	浅色
+slate menu	Dark	深色
+slate menu	Disable the New Interface	停用新界面
+slate menu	Read Out Loud	朗读
+slate menu	Tracker…	跟踪器…
+slate menu	Window	窗口
+slate menu	Fill	填充
+slate menu	Center	居中
+slate menu	Move & Resize	移动与调整大小
+slate menu	Left	左
+slate menu	Right	右
+slate menu	Move to Main Display	移到主显示器
+slate menu	New Window	新建窗口
+slate menu	Cascade	层叠
+slate menu	Tile	平铺
+slate menu	Horizontal	水平
+slate menu	Vertical	垂直
+slate menu	Minimize	最小化
+slate menu	Help	帮助
+slate menu	How to Use the AI Assistant	如何使用 AI 助手
+slate menu	“Edit a PDF” Help	“编辑 PDF”帮助
+slate menu	PdfCraft Help	PdfCraft 帮助
+slate menu	PdfCraft Tutorials	PdfCraft 教程
+slate menu	What’s New in PdfCraft	PdfCraft 新功能
+slate menu	Manage My Account…	管理我的账户…
+slate menu	Check for Updates	检查更新
+slate menu	Read Aloud	大声朗读
+	About PdfCraft Plug-ins…	关于 PdfCraft 增效工具…
+	Accessibility Setup Assistant…	辅助工具设置助手…
+	All Recent Files…	所有最近的文件…
+	Export notes as JSON…	将注释导出为 JSON…
 	Share File by Email	通过电子邮件共享文件
+	Special Characters…	特殊字符…
+	Open Print Production Panel	打开印刷制作面板
+	Right Toolbar	右侧工具栏
+	Disable the New Interface	停用新界面
 	Move window to the left	将窗口移到左侧
-	Move window to the right	将窗口向右移动
-	Tile horizontally	平整瓷砖
-	Tile vertically	垂直瓷砖
-	Export notes	出口说明
-	Couldn't open a new window: {e}	无法打开新窗口:{e}
-	Couldn't share {name}: {e}	无法分享 {name}:{e}
+	Move window to the right	将窗口移到右侧
+	Move to Main Display	移到主显示器
+	Tile horizontally	水平平铺
+	Tile vertically	垂直平铺
+	How to Use the AI Assistant	如何使用 AI 助手
+	PdfCraft Tutorials	PdfCraft 教程
+	What’s New in PdfCraft	PdfCraft 新功能
+	Couldn't open a new window: {e}	无法打开新窗口：{e}
+	Couldn't share {name}: {e}	无法共享 {name}：{e}
+	Couldn't read aloud: {e}	无法朗读：{e}
+	There is no text to read aloud on these pages.	这些页面中没有可朗读的文本。

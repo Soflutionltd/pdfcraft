@@ -1,28 +1,28 @@
 # Soflution rows for PdfCraft (fi): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	Tietoja PdfCraft Plug-ins -laajennuksista...
-	Accessibility Setup Assistant…	Saavutettavuus Asennusavustaja...
+	About PdfCraft Plug-ins…	Tietoja PdfCraft Plug-ins -laajennuksista…
+	Accessibility Setup Assistant…	Saavutettavuus Asennusavustaja…
 	Quit	Lopettaa
 	Open Recent Files	Avaa viimeisimmät tiedostot
-	All Recent Files…	Kaikki viimeisimmät tiedostot...
+	All Recent Files…	Kaikki viimeisimmät tiedostot…
 	Create Blank Page	Luo Tyhjä sivu
 	Combine Files	Tiedostojen yhdistäminen
 	Save As Other	Tallenna Kuten Muu
 	Edited PDF	Muokattu PDF
 	Notes JSON	Huomautuksia JSON
 	Compress a PDF File	PDF-tiedoston pakkaaminen
-	Edited PDF…	Muokattu PDF...
+	Edited PDF…	Muokattu PDF…
 	Microsoft Word	Microsoft Word -ohjelma
 	Request E-signatures	Pyydä sähköisiä allekirjoituksia
 	Share File	Jaa tiedosto
 	Advanced Search	Tarkennettu haku
-	Document Properties…	Dokumentin ominaisuudet...
+	Document Properties…	Dokumentin ominaisuudet…
 	Close File	Sulje Tiedosto
 	Undo, Redo & More	Kumoa, Redo & Lisää
 	Edit PDF	Muokkaa PDF-tiedostoa
 	Add Text	Lisää teksti
 	Add Image	Lisää kuva
-	From File…	Tiedostosta...
+	From File…	Tiedostosta…
 	Add Signature	Lisää allekirjoitus
 	Delete Page	Sivun poistaminen
 	Rotate Page (Clockwise)	Kierrä sivu (päivään)
@@ -31,7 +31,7 @@
 	Prepare Form	Valmistele lomake
 	Protection	Suojaus
 	Add Password	Lisää salasana
-	Special Characters…	Erikoishahmot...
+	Special Characters…	Erikoishahmot…
 	Rotate View	Rotate-näkymä
 	Clockwise	Myötäpäivään
 	Counterclockwise	Vastapäivään
@@ -40,7 +40,7 @@
 	Side Panels	Sivupaneelit
 	Page Width	Sivun Leveys
 	Use Print Production	Käytä Print Productionia
-	Convert Colors…	Muunna värit...
+	Convert Colors…	Muunna värit…
 	Open Print Production Panel	Avaa Print-tuotantopaneeli
 	Reading Mode	Lukutila
 	Show/Hide	Näytä/piilota
@@ -48,7 +48,7 @@
 	Display Theme	Näytä teema
 	Disable the New Interface	Poista uusi käyttöliittymä käytöstä
 	Read Out Loud	Lue ääneen
-	Tracker…	Jäljitin...
+	Tracker…	Jäljitin…
 	Move & Resize	Siirrä ja muuta kokoa
 	Move to Main Display	Siirry päänäyttöön
 	How to Use the AI Assistant	Kuinka käyttää AI Assistantia
@@ -56,10 +56,10 @@
 	PdfCraft Help	PdfCraft-ohje
 	PdfCraft Tutorials	PdfCraft-opetusohjelmat
 	What’s New in PdfCraft	Mitä uutta PdfCraftissa on
-	Manage My Account…	Hallitse Tiliäni...
+	Manage My Account…	Hallitse Tiliäni…
 	Check for Updates	Tarkista päivitykset
 	Read Aloud	Lue ääneen
-	Export notes as JSON…	Vientiset merkille JSON:na...
+	Export notes as JSON…	Vientiset merkille JSON:na…
 	Share File by Email	Jaa tiedosto sähköpostitse
 	Move window to the left	Siirrä ikkuna vasemmalle
 	Move window to the right	Siirrä ikkunaa oikealle

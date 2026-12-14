@@ -1,65 +1,132 @@
 # Soflution rows for PdfCraft (es): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	Acerca de PdfCraft Plug-ins...
-	Accessibility Setup Assistant…	Asistente de configuración de accesibilidad...
-	Open Recent Files	Abrir archivos recientes
-	All Recent Files…	Todos Los Archivos Recientes...
-	Create Blank Page	Crear página en blanco
-	Combine Files	Combinar archivos
-	Save As Other	Guardar Como Otros
-	Edited PDF	Editado PDF
-	Notes JSON	Notas JSON
-	Compress a PDF File	Comprime un archivo PDF
-	Edited PDF…	Editado PDF...
-	Microsoft Word	Microsoft Word
-	Request E-signatures	Solicitar firmas electrónicas
-	Share File	Compartir archivo
-	Advanced Search	Búsqueda avanzada
-	Document Properties…	Propiedades del documento...
-	Close File	Cerrar el archivo
-	Undo, Redo & More	Deshacer, Rehacer y más
-	Edit PDF	Editar PDF
-	Add Text	Añadir texto
-	Add Image	Añadir Imagen
-	From File…	Desde el archivo...
-	Add Signature	Añadir firma
-	Delete Page	Borrar página
-	Rotate Page (Clockwise)	Rotar Página (En El Sentido De Las Agujas Del Reloj)
-	Rotate Page (Counterclockwise)	Página de rotación (en sentido contrario a las agujas del reloj)
-	Organize Pages	Organizar Páginas
-	Prepare Form	Preparar el formulario
-	Protection	Protección
-	Add Password	Añadir contraseña
-	Special Characters…	Personajes especiales...
-	Rotate View	Rotar Vista
-	Clockwise	En el sentido de las agujas del reloj
-	Counterclockwise	En sentido contrario a las agujas del reloj
-	Page Navigation	Navegación de página
-	All Tools	Todas Las Herramientas
-	Side Panels	Paneles laterales
-	Page Width	Ancho de página
-	Use Print Production	Utilice la producción de impresión
-	Convert Colors…	Convertir colores...
-	Open Print Production Panel	Panel de producción de impresión abierta
-	Reading Mode	Modo de lectura
-	Right Toolbar	Barra de herramientas derecha
-	Display Theme	Tema de la exhibición
-	Disable the New Interface	Desactiva la nueva interfaz
-	Tracker…	Rastreador...
-	Move & Resize	Mover y cambiar el tamaño
-	Move to Main Display	Muévete a la pantalla principal
-	How to Use the AI Assistant	Cómo utilizar el asistente de IA
-	“Edit a PDF” Help	“Editar un PDF” Ayuda
-	PdfCraft Help	Ayuda de PdfCraft
-	PdfCraft Tutorials	Tutoriales de PdfCraft
-	What’s New in PdfCraft	¿Qué hay de nuevo en PdfCraft
-	Manage My Account…	Administrar Mi Cuenta...
-	Read Aloud	Leer en voz alta
-	Export notes as JSON…	Notas de exportación como JSON...
+slate menu	About PdfCraft	Acerca de PdfCraft
+slate menu	About PdfCraft Plug-ins…	Acerca de los plugins de PdfCraft…
+slate menu	Preferences…	Preferencias…
+slate menu	Accessibility Setup Assistant…	Asistente de configuración de accesibilidad…
+slate menu	Quit	Salir
+slate menu	File	Archivo
+slate menu	Open…	Abrir…
+slate menu	Open Recent Files	Abrir archivos recientes
+slate menu	All Recent Files…	Todos los archivos recientes…
+slate menu	Create	Crear
+slate menu	Create PDF	Crear PDF
+slate menu	Create Blank Page	Crear página en blanco
+slate menu	Combine Files	Combinar archivos
+slate menu	Save	Guardar
+slate menu	Save As…	Guardar como…
+slate menu	Save a Copy…	Guardar una copia…
+slate menu	Save As Other	Guardar como otro
+slate menu	Edited PDF	PDF editado
+slate menu	Notes JSON	Notas en JSON
+slate menu	Compress a PDF File	Comprimir un archivo PDF
+slate menu	Export a PDF	Exportar un PDF
+slate menu	Edited PDF…	PDF editado…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Imagen
+slate menu	Protect Using Password	Proteger con contraseña
+slate menu	Request E-signatures	Solicitar firmas electrónicas
+slate menu	Share File	Compartir archivo
+slate menu	Print…	Imprimir…
+slate menu	Search	Buscar
+slate menu	Advanced Search	Búsqueda avanzada
+slate menu	Document Properties…	Propiedades del documento…
+slate menu	Close File	Cerrar archivo
+slate menu	Protect	Proteger
+slate menu	Edit	Edición
+slate menu	Cut	Cortar
+slate menu	Copy	Copiar
+slate menu	Paste	Pegar
+slate menu	Select All	Seleccionar todo
+slate menu	Undo, Redo & More	Deshacer, rehacer y más
+slate menu	Undo	Deshacer
+slate menu	Redo	Rehacer
+slate menu	Edit PDF	Editar PDF
+slate menu	Add Text	Añadir texto
+slate menu	Add Image	Añadir imagen
+slate menu	From File…	Desde archivo…
+slate menu	Add Signature	Añadir firma
+slate menu	Delete Page	Eliminar página
+slate menu	Rotate Page (Clockwise)	Girar página (en el sentido de las agujas del reloj)
+slate menu	Rotate Page (Counterclockwise)	Girar página (en el sentido contrario a las agujas del reloj)
+slate menu	Organize Pages	Organizar páginas
+slate menu	Redact a PDF	Censurar un PDF
+slate menu	Scan & OCR	Escaneo y OCR
+slate menu	Prepare Form	Preparar formulario
+slate menu	Protection	Protección
+slate menu	Add Password	Añadir contraseña
+slate menu	Special Characters…	Caracteres especiales…
+slate menu	Pages	Páginas
+slate menu	Sign	Firmar
+slate menu	Fill & Sign	Rellenar y firmar
+slate menu	View	Ver
+slate menu	Rotate View	Girar vista
+slate menu	Clockwise	En el sentido de las agujas del reloj
+slate menu	Counterclockwise	En el sentido contrario a las agujas del reloj
+slate menu	Page Navigation	Navegación de páginas
+slate menu	Previous Page	Página anterior
+slate menu	Next Page	Página siguiente
+slate menu	Display	Visualización
+slate menu	All Tools	Todas las herramientas
+slate menu	Side Panels	Paneles laterales
+slate menu	Zoom	Zoom
+slate menu	Page Width	Ancho de página
+slate menu	Zoom In	Acercar
+slate menu	Zoom Out	Alejar
+slate menu	Use Print Production	Usar producción de impresión
+slate menu	Convert Colors…	Convertir colores…
+slate menu	Open Print Production Panel	Abrir el panel Producción de impresión
+slate menu	Reading Mode	Modo de lectura
+slate menu	Full Screen Mode	Modo de pantalla completa
+slate menu	Show/Hide	Mostrar/ocultar
+slate menu	Right Toolbar	Barra de herramientas derecha
+slate menu	Display Theme	Tema de visualización
+slate menu	System	Sistema
+slate menu	Light	Claro
+slate menu	Dark	Oscuro
+slate menu	Disable the New Interface	Desactivar la nueva interfaz
+slate menu	Read Out Loud	Lectura en voz alta
+slate menu	Tracker…	Seguimiento…
+slate menu	Window	Ventana
+slate menu	Fill	Rellenar
+slate menu	Center	Centrar
+slate menu	Move & Resize	Mover y redimensionar
+slate menu	Left	Izquierda
+slate menu	Right	Derecha
+slate menu	Move to Main Display	Mover a la pantalla principal
+slate menu	New Window	Nueva ventana
+slate menu	Cascade	Cascada
+slate menu	Tile	Mosaico
+slate menu	Horizontal	Horizontal
+slate menu	Vertical	Vertical
+slate menu	Minimize	Minimizar
+slate menu	Help	Ayuda
+slate menu	How to Use the AI Assistant	Cómo usar el asistente de IA
+slate menu	“Edit a PDF” Help	Ayuda de «Editar un PDF»
+slate menu	PdfCraft Help	Ayuda de PdfCraft
+slate menu	PdfCraft Tutorials	Tutoriales de PdfCraft
+slate menu	What’s New in PdfCraft	Novedades de PdfCraft
+slate menu	Manage My Account…	Gestionar mi cuenta…
+slate menu	Check for Updates	Buscar actualizaciones
+slate menu	Read Aloud	Leer en voz alta
+	About PdfCraft Plug-ins…	Acerca de los plugins de PdfCraft…
+	Accessibility Setup Assistant…	Asistente de configuración de accesibilidad…
+	All Recent Files…	Todos los archivos recientes…
+	Export notes as JSON…	Exportar notas como JSON…
 	Share File by Email	Compartir archivo por correo electrónico
-	Move window to the left	Mueva la ventana hacia la izquierda
-	Move window to the right	Mueva la ventana a la derecha
-	Tile horizontally	Azulejo horizontalmente
-	Tile vertically	Azulejo verticalmente
-	Export notes	Notas de exportación
-	Couldn't open a new window: {e}	No se pudo abrir una nueva ventana: {e}
+	Special Characters…	Caracteres especiales…
+	Open Print Production Panel	Abrir el panel Producción de impresión
+	Right Toolbar	Barra de herramientas derecha
+	Disable the New Interface	Desactivar la nueva interfaz
+	Move window to the left	Mover la ventana a la izquierda
+	Move window to the right	Mover la ventana a la derecha
+	Move to Main Display	Mover a la pantalla principal
+	Tile horizontally	Mosaico horizontal
+	Tile vertically	Mosaico vertical
+	How to Use the AI Assistant	Cómo usar el asistente de IA
+	PdfCraft Tutorials	Tutoriales de PdfCraft
+	What’s New in PdfCraft	Novedades de PdfCraft
+	Couldn't open a new window: {e}	No se pudo abrir una ventana nueva: {e}
+	Couldn't share {name}: {e}	No se pudo compartir {name}: {e}
+	Couldn't read aloud: {e}	No se pudo leer en voz alta: {e}
+	There is no text to read aloud on these pages.	Estas páginas no tienen texto para leer en voz alta.

@@ -1,30 +1,30 @@
 # Soflution rows for PdfCraft (th): Slate menu labels and the commands they added.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
-	About PdfCraft Plug-ins…	เกี่ยวกับปลั๊กอิน PdfCraft..
-	Accessibility Setup Assistant…	ผู้ช่วยการตั้งค่าการเข้าถึง..
+	About PdfCraft Plug-ins…	เกี่ยวกับปลั๊กอิน PdfCraft..…
+	Accessibility Setup Assistant…	ผู้ช่วยการตั้งค่าการเข้าถึง..…
 	Quit	ลาออก
 	Open Recent Files	เปิดไฟล์ล่าสุด
-	All Recent Files…	ไฟล์ล่าสุดทั้งหมด...
+	All Recent Files…	ไฟล์ล่าสุดทั้งหมด…
 	Create Blank Page	สร้างหน้าเปล่า
 	Combine Files	รวมไฟล์
-	Save As…	บันทึกเป็น..
-	Save a Copy…	บันทึกสําเนา...
+	Save As…	บันทึกเป็น..…
+	Save a Copy…	บันทึกสําเนา…
 	Save As Other	บันทึกเป็นอื่น ๆ
 	Edited PDF	แก้ไข PDF
 	Notes JSON	หมายเหตุ JSON
 	Compress a PDF File	บีบอัดไฟล์ PDF
-	Edited PDF…	PDF ที่แก้ไขแล้ว..
+	Edited PDF…	PDF ที่แก้ไขแล้ว..…
 	Microsoft Word	Microsoft Word เป็นโปรแกรมที่ได้รับความนิยม
 	Request E-signatures	ขอลายเซ็นอิเล็กทรอนิกส์
 	Share File	แชร์ไฟล์
 	Advanced Search	การค้นหาขั้นสูง
-	Document Properties…	คุณสมบัติเอกสาร...
+	Document Properties…	คุณสมบัติเอกสาร…
 	Close File	ปิดไฟล์
 	Undo, Redo & More	Undo, Redo และอื่น ๆ
 	Edit PDF	แก้ไข PDF
 	Add Text	เพิ่มข้อความ
 	Add Image	เพิ่มรูปภาพ
-	From File…	จากแฟ้ม...
+	From File…	จากแฟ้ม…
 	Add Signature	เพิ่มลายเซ็น
 	Delete Page	ลบหน้า
 	Rotate Page (Clockwise)	หมุนหน้า (ตามเข็มนาฬิกา)
@@ -33,7 +33,7 @@
 	Prepare Form	เตรียมแบบฟอร์ม
 	Protection	การป้องกัน
 	Add Password	เพิ่มรหัสผ่าน
-	Special Characters…	ตัวละครพิเศษ...
+	Special Characters…	ตัวละครพิเศษ…
 	Rotate View	หมุนมุมมอง
 	Clockwise	ตามเข็มนาฬิกา
 	Counterclockwise	ทวนเข็มนาฬิกา
@@ -46,7 +46,7 @@
 	Zoom In	ซูมเข้า
 	Zoom Out	ซูมออก
 	Use Print Production	ใช้การผลิตสิ่งพิมพ์
-	Convert Colors…	แปลงสี..
+	Convert Colors…	แปลงสี..…
 	Open Print Production Panel	เปิดแผงการผลิตการพิมพ์
 	Reading Mode	โหมดการอ่าน
 	Full Screen Mode	โหมดเต็มหน้าจอ
@@ -55,7 +55,7 @@
 	Display Theme	แสดงธีม
 	Disable the New Interface	ปิดใช้งานอินเทอร์เฟซใหม่
 	Read Out Loud	อ่านออกเสียง
-	Tracker…	ติดตาม...
+	Tracker…	ติดตาม…
 	Move & Resize	ย้ายและปรับขนาด
 	Move to Main Display	ย้ายไปที่จอแสดงผลหลัก
 	New Window	หน้าต่างใหม่
@@ -66,10 +66,10 @@
 	PdfCraft Help	ความช่วยเหลือ PdfCraft
 	PdfCraft Tutorials	PdfCraft กวดวิชา
 	What’s New in PdfCraft	มีอะไรใหม่ใน PdfCraft
-	Manage My Account…	จัดการบัญชีของฉัน...
+	Manage My Account…	จัดการบัญชีของฉัน…
 	Check for Updates	ตรวจสอบการอัปเดต
 	Read Aloud	อ่านออกเสียง
-	Export notes as JSON…	หมายเหตุการส่งออกเป็น JSON..
+	Export notes as JSON…	หมายเหตุการส่งออกเป็น JSON..…
 	Share File by Email	แชร์ไฟล์ทางอีเมล
 	Move window to the left	ย้ายหน้าต่างไปทางซ้าย
 	Move window to the right	ย้ายหน้าต่างไปทางขวา
