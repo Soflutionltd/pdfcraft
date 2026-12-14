@@ -28,7 +28,9 @@ These bounds do not establish a hard JavaScript heap quota.
 
 `calculateNow()` evaluates the current calculation list synchronously, in `/CO` order, using
 pending writes. Later statements in the same invocation see the new values. The caller's
-event is restored after calculation, including failure. Reentrancy is capped at eight levels.
+event is restored after calculation, including failure. A `calculateNow()` made while that
+pass runs (a calculate script that calls it, as forms made in Acrobat do) does nothing: the pass
+under way already computes every field, so it never recurses.
 Field writes and their dependent recalculation use the existing single undo transaction.
 Pure caption, geometry, style and visibility updates do not run the calculation chain.
 Page geometry is read once per edit runner. Calculation sources/order are analyzed once on its
@@ -40,6 +42,8 @@ Undo/Redo and completed Save As, without reinitializing script globals.
 
 ## Fields, appearances and icons
 
+- A value a script assigns with `field.value` is drawn through the field's Format script, as a
+  calculated value is; the field keeps the value as assigned.
 - `buttonGetCaption()` reads the first widget. An unindexed `buttonSetCaption()` updates every
   child widget, including when the first already has the requested text. An unchanged uniform
   caption does not create an edit. Only normal face `0` is implemented.
