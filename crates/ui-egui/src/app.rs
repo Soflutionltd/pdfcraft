@@ -381,6 +381,8 @@ impl PdfCraftApp {
             reading_colors: Default::default(),
             show_page_edge_shadows: true,
             show_rulers: false,
+            classic_interface: false,
+            read_aloud: crate::menus::slate::ReadAloud::default(),
             scroll_speed: scroll_speed::ScrollSpeed::default(),
             invert_middle_drag: false,
             animation_effects: craft::theme::MotionChoice::System,
@@ -636,13 +638,16 @@ impl PdfCraftApp {
     /// interface language's direction. The one place the app's `RootEnv` is built.
     pub(crate) fn root_env(&self, ctx: &egui::Context) -> RootEnv {
         static SIZES: std::sync::OnceLock<Arc<craft::theme::AppSizes>> = std::sync::OnceLock::new();
-        let sizes = SIZES.get_or_init(|| {
+        static CLASSIC: std::sync::OnceLock<Arc<craft::theme::AppSizes>> = std::sync::OnceLock::new();
+        let classic = CLASSIC.get_or_init(|| Arc::new(craft::theme::AppSizes::default()));
+        let roomy = SIZES.get_or_init(|| {
             let mut sizes = craft::theme::AppSizes::default();
             for (path, value) in COMFORTABLE_SIZES {
                 sizes.comfortable.insert((*path).into(), craft::theme::SizeValue::Number(*value));
             }
             Arc::new(sizes)
         });
+        let sizes = if self.classic_interface { classic } else { roomy };
         let lang = i18n::Lang::from_pref(&self.language);
         let direction = if lang.rtl() { craft_i18n::Direction::Rtl } else { craft_i18n::Direction::Ltr };
         let system = craft::ui::runtime::env::system_text_scale(ctx).unwrap_or(1.0);

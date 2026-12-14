@@ -1,0 +1,77 @@
+# Soflution rows for PdfCraft (sl): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	O podjetju PdfCraft Plug-ins...
+	Accessibility Setup Assistant…	Namestitev Dostopnosti Pomočnik...
+	Open Recent Files	Odprite najnovejše datoteke
+	All Recent Files…	Vse Nedavne Datoteke...
+	Create Blank Page	Ustvarite prazno stran
+	Combine Files	Združite datoteke
+	Save As…	Prihranite Kot...
+	Save a Copy…	Prihrani kopijo...
+	Save As Other	Prihranite Kot Drugo
+	Edited PDF	Urejeno PDF
+	Notes JSON	Opombe JSON
+	Compress a PDF File	Stisnite datoteko PDF
+	Edited PDF…	Urejeno PDF...
+	Microsoft Word	Microsoft Word (angleščina)
+	Request E-signatures	Zahtevajte E-podpise
+	Share File	Skupna raba datoteke
+	Advanced Search	Napredno iskanje
+	Document Properties…	Nepremičnine za dokumente...
+	Close File	Zapri datoteko
+	Undo, Redo & More	Razveljavi, Redo in več
+	Edit PDF	Uredi PDF
+	Add Text	Dodajte besedilo
+	Add Image	Dodajte sliko
+	From File…	Iz Datoteke ...
+	Add Signature	Dodajte še podpis
+	Delete Page	Izbriši Stran
+	Rotate Page (Clockwise)	Rotacijska stran (v smeri urinega kazalca)
+	Rotate Page (Counterclockwise)	Rotacijska stran (v nasprotni smeri urinega kazalca)
+	Organize Pages	Organizirajte strani
+	Prepare Form	Pripravite Obrazec
+	Protection	Zaščita
+	Add Password	Dodajte geslo
+	Special Characters…	Posebni Liki ...
+	Rotate View	Rotacijski pogled
+	Clockwise	V smeri urinega kazalca
+	Counterclockwise	V nasprotni smeri urinega kazalca
+	Page Navigation	Stran Navigacija Po Krmilju
+	Previous Page	Prejšnja stran
+	Next Page	Naslednja stran
+	All Tools	Vsa orodja
+	Side Panels	Stranske plošče
+	Page Width	Širina strani
+	Zoom In	Zoom V
+	Zoom Out	Zoom Out (angleščina)
+	Use Print Production	Uporabite Tiskano Proizvodnjo
+	Convert Colors…	Pretvorjene barve...
+	Open Print Production Panel	Odprta Plošča Za Tiskanje
+	Reading Mode	Način branja
+	Full Screen Mode	Način celotnega zaslona
+	Right Toolbar	Desna toolbarska vrata
+	Display Theme	Zaslonska tema
+	System	Sistem
+	Disable the New Interface	Onemogočite nov vmesnik
+	Tracker…	Sledilnik...
+	Move & Resize	Premikanje in spreminjanje velikosti
+	Move to Main Display	Premakni se na glavni zaslon
+	New Window	Novo okno
+	Cascade	Kaskada
+	Tile	Ploščice
+	How to Use the AI Assistant	Kako uporabljati AI Assistant
+	“Edit a PDF” Help	»Uredi PDF« Pomoč
+	PdfCraft Help	PdfCraft Pomoč
+	PdfCraft Tutorials	PdfCraft Vadnice
+	What’s New in PdfCraft	Kaj je novega v PdfCraft
+	Manage My Account…	Upravljajte z mojim računom ...
+	Check for Updates	Preverite za posodobitve
+	Read Aloud	Preberite na glas
+	Export notes as JSON…	Izvozne beležke kot JSON...
+	Share File by Email	Skupna raba datoteke po e-pošti
+	Move window to the left	Premakni okno na levo
+	Move window to the right	Premakni okno v desno
+	Tile horizontally	Ploščice vodoravno
+	Tile vertically	Ploščice navpično
+	Export notes	Izvozne opombe
+	Couldn't open a new window: {e}	Ni mogel odpreti novega okna: {e}

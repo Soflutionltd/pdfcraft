@@ -788,6 +788,11 @@ pub(crate) fn set_panel_visible(app: &mut PdfCraftApp, panel: PanelId, visible: 
     }
 }
 
+/// Whether the dock shows the rail of panel buttons and page navigation (View ▸ Show/Hide ▸ Right Toolbar).
+pub(crate) fn toolbar_visible(app: &PdfCraftApp) -> bool {
+    app.dock.layout().contains(&PanelId::Toolbar)
+}
+
 /// Whether the left panel `panel` is the one the tool panels show and the dock has them open.
 pub(crate) fn panel_visible(app: &PdfCraftApp, panel: LeftPanel) -> bool {
     app.left == panel && app.dock.layout().contains(&PanelId::Tools)

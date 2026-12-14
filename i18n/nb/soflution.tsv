@@ -1,0 +1,68 @@
+# Soflution rows for PdfCraft (nb): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Om PdfCraft Plug-ins...
+	Accessibility Setup Assistant…	Tilgjengelighetsoppsettassistent...
+	Quit	Slutt
+	Open Recent Files	Åpne Nylige filer
+	All Recent Files…	Alle Nylige Filer...
+	Create Blank Page	Opprett Tomt Side
+	Combine Files	Kombiner filer
+	Save As Other	Spar Som Andre
+	Edited PDF	Redigert PDF
+	Notes JSON	Notater JSON
+	Compress a PDF File	Komprimer en PDF-fil
+	Edited PDF…	Redigert PDF...
+	Microsoft Word	Microsoft Word»
+	Request E-signatures	Be om e-signaturer
+	Share File	Dele fil
+	Advanced Search	Avansert søk
+	Document Properties…	Dokumentegenskaper...
+	Close File	Lukk Fil
+	Undo, Redo & More	Angre, Redo og mer
+	Edit PDF	Rediger PDF
+	Add Text	Legg til tekst
+	Add Image	Legg til bilde
+	From File…	Fra File...
+	Add Signature	Legg til signatur
+	Delete Page	Slette siden
+	Rotate Page (Clockwise)	Roter side (tilsvarer)
+	Rotate Page (Counterclockwise)	Roter side (mot klokken)
+	Organize Pages	Organisere sider
+	Prepare Form	Forberede skjema
+	Protection	Beskyttelse
+	Add Password	Legg til passord
+	Special Characters…	Spesielle karakterer...
+	Rotate View	Rotere Utsikt
+	Clockwise	Med klokken
+	Counterclockwise	Mot klokken
+	Page Navigation	Side Navigasjon
+	All Tools	Alle verktøy
+	Side Panels	Sidepaneler
+	Page Width	Sidebredde
+	Use Print Production	Bruk utskriftsproduksjon
+	Convert Colors…	Konvertere farger...
+	Open Print Production Panel	Åpne Utskriftsproduksjonspanel
+	Reading Mode	Lesemodus
+	Show/Hide	Show/Skjul
+	Right Toolbar	Høyre verktøylinje
+	Display Theme	Vis tema
+	Disable the New Interface	Deaktiver det nye grensesnittet
+	Read Out Loud	Les høyt
+	Tracker…	Tracker...
+	Move & Resize	Flytte og endre størrelse
+	Move to Main Display	Flytt til hovedskjerm
+	How to Use the AI Assistant	Hvordan bruke AI-assistenten
+	“Edit a PDF” Help	«Rediger en PDF» Hjelp
+	PdfCraft Help	PdfCraft Hjelp
+	PdfCraft Tutorials	PdfCraft Guider
+	What’s New in PdfCraft	Hva er nytt i PdfCraft
+	Manage My Account…	Administrere Min Konto...
+	Read Aloud	Les høyt
+	Export notes as JSON…	Eksport notater som JSON...
+	Share File by Email	Del fil på e-post
+	Move window to the left	Flytt vinduet til venstre
+	Move window to the right	Flytt vinduet til høyre
+	Tile horizontally	Tils horisontalt
+	Tile vertically	Flis vertikalt
+	Export notes	Eksporter notater
+	Couldn't open a new window: {e}	Kunne ikke åpne et nytt vindu: {e}

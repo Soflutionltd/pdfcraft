@@ -1,0 +1,79 @@
+# Soflution rows for PdfCraft (hi): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	PdfCraft प्लग-इन के बारे में...
+	Accessibility Setup Assistant…	एक्सेसिबिलिटी सेटअप असिस्टेंट...
+	Quit	छोड़ो
+	Open Recent Files	हाल की फ़ाइलें खोलें
+	All Recent Files…	हाल की सभी फाइलें...
+	Create Blank Page	रिक्त पृष्ठ बनाएँ
+	Combine Files	फ़ाइलें मिलाएं
+	Save As…	के रूप में सहेजें...
+	Save a Copy…	एक कॉपी सहेजें...
+	Save As Other	अन्य के रूप में सहेजें
+	Edited PDF	संपादित पीडीएफ
+	Notes JSON	नोट्स JSON
+	Compress a PDF File	एक पीडीएफ फाइल को संपीड़ित करें
+	Edited PDF…	संपादित पीडीएफ...
+	Microsoft Word	माइक्रोसॉफ्ट वर्ड
+	Request E-signatures	अनुरोध ई-हस्ताक्षर
+	Share File	फ़ाइल साझा करें
+	Advanced Search	उन्नत खोज
+	Document Properties…	दस्तावेज़ गुण...
+	Close File	फ़ाइल बंद करें
+	Undo, Redo & More	पूर्ववत, Redo और अधिक
+	Edit PDF	पीडीएफ संपादित करें
+	Add Text	पाठ जोड़ें
+	Add Image	छवि जोड़ें
+	From File…	फ़ाइल से...
+	Add Signature	हस्ताक्षर जोड़ें
+	Delete Page	पृष्ठ मिटाएँ
+	Rotate Page (Clockwise)	पृष्ठ को घुमाएं (दक्षिणावर्त)
+	Rotate Page (Counterclockwise)	रोटेट पेज (निवर्तमानवार)
+	Organize Pages	पृष्ठों को व्यवस्थित करें
+	Prepare Form	फॉर्म तैयार करें
+	Protection	संरक्षण
+	Add Password	पासवर्ड जोड़ें
+	Special Characters…	विशेष वर्ण...
+	Rotate View	रोटेट व्यू
+	Clockwise	दक्षिणावर्त
+	Counterclockwise	वामावर्त
+	Page Navigation	पृष्ठ नेविगेशन
+	Previous Page	पिछला पृष्ठ
+	Next Page	अगला पृष्ठ
+	All Tools	सभी उपकरण
+	Side Panels	साइड पैनल
+	Page Width	पृष्ठ चौड़ाई
+	Zoom In	ज़ूम इन
+	Zoom Out	ज़ूम आउट
+	Use Print Production	प्रिंट उत्पादन का उपयोग करें
+	Convert Colors…	रंगों को कन्वर्ट करें...
+	Open Print Production Panel	ओपन प्रिंट उत्पादन पैनल
+	Reading Mode	पढ़ने का तरीका
+	Full Screen Mode	पूर्ण स्क्रीन मोड
+	Show/Hide	दिखाओ/छुपाओ
+	Right Toolbar	राइट टूलबार
+	Display Theme	प्रदर्शन थीम
+	Disable the New Interface	नया इंटरफ़ेस अक्षम करें
+	Read Out Loud	लाउड को पढ़ें
+	Tracker…	ट्रैकर...
+	Move & Resize	स्थानांतरित करें और आकार बदलें
+	Move to Main Display	मुख्य प्रदर्शन पर जाएं
+	New Window	नई विंडो
+	Cascade	कैस्केड
+	Tile	टाइल
+	How to Use the AI Assistant	AI असिस्टेंट का उपयोग कैसे करें
+	“Edit a PDF” Help	“एक पीडीएफ संपादित करें” मदद
+	PdfCraft Help	PdfCraft सहायता
+	PdfCraft Tutorials	PdfCraft ट्यूटोरियल
+	What’s New in PdfCraft	PdfCraft में नया क्या है
+	Manage My Account…	मेरा खाता प्रबंधित करें
+	Check for Updates	अपडेट के लिए जाँच करें
+	Read Aloud	जोर से पढ़ें
+	Export notes as JSON…	JSON के रूप में नोट निर्यात करें...
+	Share File by Email	ईमेल द्वारा फ़ाइल साझा करें
+	Move window to the left	विंडो को बाईं ओर ले जाएं
+	Move window to the right	विंडो को दाईं ओर ले जाएँ
+	Tile horizontally	टाइल क्षैतिज रूप से
+	Tile vertically	टाइल लंबवत
+	Export notes	निर्यात नोट्स
+	Couldn't open a new window: {e}	एक नई विंडो नहीं खोल सकाः {e}

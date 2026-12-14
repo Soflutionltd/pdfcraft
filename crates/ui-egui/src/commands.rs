@@ -174,6 +174,9 @@ impl PdfCraftApp {
     /// `fired` is not one of them.
     fn run_catalog_command(&mut self, ctx: &egui::Context, fired: &Fired) -> bool {
         let id = fired.command.id.as_str();
+        if self.run_slate_command(ctx, id) {
+            return true;
+        }
         let active = self.active;
         match id {
             crate::menus::QUIT => {

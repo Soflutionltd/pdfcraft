@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (zh-hant): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	關於 PdfCraft 外掛程式...
+	Accessibility Setup Assistant…	無障礙設定助理...
+	Open Recent Files	開啟最近的檔案
+	All Recent Files…	所有最近的檔案...
+	Create Blank Page	建立空白頁面
+	Combine Files	合併檔案
+	Save As Other	另存為其他
+	Edited PDF	編輯過的 PDF
+	Notes JSON	注意 JSON
+	Compress a PDF File	壓縮 PDF 檔案
+	Edited PDF…	編輯過PDF...
+	Microsoft Word	微軟Word
+	Request E-signatures	要求電子簽名
+	Share File	分享檔案
+	Advanced Search	進階搜尋
+	Document Properties…	文件屬性...
+	Close File	關閉檔案
+	Undo, Redo & More	復原、重做及更多
+	Edit PDF	編輯 PDF
+	Add Text	新增文字
+	Add Image	新增圖片
+	From File…	從檔案中...
+	Add Signature	新增簽名
+	Delete Page	刪除頁面
+	Rotate Page (Clockwise)	輪替頁面(順時針)
+	Rotate Page (Counterclockwise)	旋轉頁面(逆時針方向)
+	Organize Pages	組織頁面
+	Prepare Form	準備表單
+	Protection	保護
+	Add Password	新增密碼
+	Special Characters…	特殊角色......
+	Rotate View	旋轉視圖
+	Clockwise	順時針方向
+	Counterclockwise	逆時針方向
+	Page Navigation	頁面導覽
+	All Tools	所有工具
+	Side Panels	側邊面板
+	Page Width	頁面寬度
+	Use Print Production	使用列印製作
+	Convert Colors…	轉換顏色...
+	Open Print Production Panel	開放式列印製作面板
+	Reading Mode	閱讀模式
+	Right Toolbar	右側工具列
+	Display Theme	顯示主題
+	Disable the New Interface	停用新介面
+	Tracker…	追蹤器...
+	Move & Resize	移動與調整大小
+	Move to Main Display	移至主顯示
+	How to Use the AI Assistant	如何使用人工智慧助理
+	“Edit a PDF” Help	「編輯PDF」說明
+	PdfCraft Help	PdfCraft 幫助
+	PdfCraft Tutorials	PdfCraft 教學
+	What’s New in PdfCraft	PdfCraft 的新功能
+	Manage My Account…	管理我的帳戶...
+	Check for Updates	檢查是否有更新
+	Read Aloud	大聲閱讀
+	Export notes as JSON…	將註解匯出為 JSON...
+	Share File by Email	透過電子郵件分享檔案
+	Move window to the left	向左移動視窗
+	Move window to the right	向右移動視窗
+	Tile horizontally	橫向瓷磚
+	Tile vertically	垂直瓷磚
+	Export notes	出口說明
+	Couldn't open a new window: {e}	無法開啟新視窗:{e}

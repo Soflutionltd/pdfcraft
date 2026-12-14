@@ -1,0 +1,69 @@
+# Soflution rows for PdfCraft (id): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Tentang PdfCraft Plug-in ...
+	Accessibility Setup Assistant…	Asisten Pengaturan Aksesibilitas ...
+	Quit	Berhenti
+	Open Recent Files	Buka File Terbaru
+	All Recent Files…	Semua File Terbaru ...
+	Create Blank Page	Buat Halaman Kosong
+	Combine Files	Menggabungkan File
+	Save As Other	Simpan Seperti Lain
+	Edited PDF	PDF yang diedit
+	Notes JSON	Catatan JSON
+	Compress a PDF File	Kompres file PDF
+	Edited PDF…	PDF yang diedit ...
+	Microsoft Word	Microsoft Word
+	Request E-signatures	Permintaan E-tanda tangan
+	Share File	Berbagi File
+	Advanced Search	Pencarian Lanjutan
+	Document Properties…	Dokumen Properti ...
+	Close File	Berkas Tutup
+	Undo, Redo & More	Undo, Redo & Lainnya
+	Edit PDF	Edit PDF
+	Add Text	Tambahkan Teks
+	Add Image	Tambahkan Gambar
+	From File…	Dari File ...
+	Add Signature	Tambahkan Tanda Tangan
+	Delete Page	Hapus Halaman
+	Rotate Page (Clockwise)	Halaman Putar (Clockwise)
+	Rotate Page (Counterclockwise)	Halaman Putar (Counterwruwise)
+	Organize Pages	Mengatur Halaman
+	Prepare Form	Siapkan Formulir
+	Protection	Perlindungan
+	Add Password	Tambahkan Password
+	Special Characters…	Karakter khusus ...
+	Rotate View	Putar Tampilan
+	Clockwise	Searah jarum jam
+	Counterclockwise	berlawanan arah jarum jam
+	Page Navigation	Navigasi Halaman
+	All Tools	Semua Alat
+	Side Panels	Panel Samping
+	Page Width	Halaman Lebar
+	Use Print Production	Gunakan Produksi Cetak
+	Convert Colors…	Konversi Warna ...
+	Open Print Production Panel	Panel Produksi Cetak Terbuka
+	Reading Mode	Mode Membaca
+	Show/Hide	Pertunjukan / Sembunyikan
+	Right Toolbar	Toolbar kanan
+	Display Theme	Menampilkan Tema
+	Disable the New Interface	Menonaktifkan Antarmuka Baru
+	Read Out Loud	Bacalah dengan keras
+	Tracker…	Pelacak ...
+	Move & Resize	Bergerak & Resize
+	Move to Main Display	Pindah ke Tampilan Utama
+	How to Use the AI Assistant	Cara Menggunakan Asisten AI
+	“Edit a PDF” Help	“Edit PDF” Bantuan
+	PdfCraft Help	PdfCraft Bantuan
+	PdfCraft Tutorials	Tutorial PdfCraft
+	What’s New in PdfCraft	Apa yang baru di PdfCraft
+	Manage My Account…	Mengelola Akun Saya ...
+	Check for Updates	Periksa Pembaruan
+	Read Aloud	Baca Aloud
+	Export notes as JSON…	Catatan ekspor sebagai JSON ...
+	Share File by Email	Berbagi File melalui Email
+	Move window to the left	Pindahkan jendela ke kiri
+	Move window to the right	Pindahkan jendela ke kanan
+	Tile horizontally	Ubin secara horizontal
+	Tile vertically	Ubin secara vertikal
+	Export notes	Catatan ekspor
+	Couldn't open a new window: {e}	Tidak bisa membuka jendela baru: {e}

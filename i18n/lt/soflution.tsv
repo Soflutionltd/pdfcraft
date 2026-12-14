@@ -1,0 +1,76 @@
+# Soflution rows for PdfCraft (lt): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Apie PdfCraft Plug-ins...
+	Accessibility Setup Assistant…	Prieinamumo sąrankos asistentas...
+	Open Recent Files	Atidarykite Naujausius Failus
+	All Recent Files…	Visi Naujausi Failai ...
+	Create Blank Page	Sukurkite Tuščią Puslapį
+	Combine Files	Sujungti failus
+	Save As…	Išsaugoti Kaip ...
+	Save a Copy…	Išsaugoti kopiją ...
+	Save As Other	Išsaugoti Kaip Kiti
+	Edited PDF	Redagavo PDF
+	Notes JSON	Pastabos JSON
+	Compress a PDF File	Suspauskite PDF failą
+	Edited PDF…	Redaguota PDF ...
+	Microsoft Word	Microsoft Word programų sąrašas
+	Request E-signatures	Prašyti E-parašų
+	Share File	Bendrinti failą
+	Advanced Search	Išplėstinė paieška
+	Document Properties…	Dokumentų savybės ...
+	Close File	Uždaryti Failas
+	Undo, Redo & More	Undo, Redo ir daugiau
+	Edit PDF	Redaguoti PDF
+	Add Text	Pridėti tekstą
+	Add Image	Pridėti paveikslėlį
+	From File…	Iš failo ...
+	Add Signature	Pridėti Parašą
+	Delete Page	Ištrinkite puslapį
+	Rotate Page (Clockwise)	Pasukti puslapį (pagal laikrodžio rodyklę)
+	Rotate Page (Counterclockwise)	Pasukti puslapį (Counterclockwise)
+	Organize Pages	Organizuoti Puslapius
+	Prepare Form	Paruoškite Formą
+	Protection	Apsauga nuo jų
+	Add Password	Pridėti slaptažodį
+	Special Characters…	Specialūs Personažai ...
+	Rotate View	Suktis vaizdas / Rotate View
+	Clockwise	Laikrodžio rodyklė
+	Counterclockwise	Prieš laikrodžio rodyklę
+	Page Navigation	Puslapis Navigacijos
+	Previous Page	Ankstesnis puslapis
+	Next Page	Kitas puslapis
+	All Tools	Visi įrankiai
+	Side Panels	Šoninės plokštės
+	Page Width	Puslapis Pločio
+	Zoom In	Zoom į
+	Zoom Out	Zoom iš
+	Use Print Production	Naudokite spausdintinę gamybą
+	Convert Colors…	Konvertuoti spalvas...
+	Open Print Production Panel	Atviras spausdinimas gamybos skydelis
+	Reading Mode	Skaitymo režimas
+	Full Screen Mode	Pilno ekrano režimas
+	Right Toolbar	Dešinė įrankių juosta
+	Display Theme	Ekrano tema
+	Disable the New Interface	Išjunkite naują sąsają
+	Tracker…	Sekimo priemonė ...
+	Move & Resize	Judėjimas ir keitimas
+	Move to Main Display	Perkelti į pagrindinį ekraną
+	New Window	Naujas langas
+	Cascade	Kaskadinis (Cascade)
+	Tile	Plytelės (anglų k.)
+	How to Use the AI Assistant	Kaip naudotis AI asistentu
+	“Edit a PDF” Help	„Redaguoti PDF“ Žinutė
+	PdfCraft Help	PdfCraft Pagalba
+	PdfCraft Tutorials	PdfCraft pamokos
+	What’s New in PdfCraft	Kas naujo PdfCraft
+	Manage My Account…	Tvarkyti mano sąskaitą...
+	Check for Updates	Patikrinkite, ar nėra atnaujinimų
+	Read Aloud	Skaityti garsiai
+	Export notes as JSON…	Eksporto užrašai kaip JSON...
+	Share File by Email	Dalintis failas el. paštu
+	Move window to the left	Perkelti langą į kairę
+	Move window to the right	Perkelti langą į dešinę
+	Tile horizontally	Plytelės horizontaliai
+	Tile vertically	Plytelių vertikaliai
+	Export notes	Eksporto užstatai
+	Couldn't open a new window: {e}	Negalėjo atidaryti naujo lango: {e}

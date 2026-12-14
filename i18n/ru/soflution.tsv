@@ -1,0 +1,65 @@
+# Soflution rows for PdfCraft (ru): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	О компании PdfCraft Plug-in...
+	Accessibility Setup Assistant…	Доступность Настройка Помощник...
+	Open Recent Files	Открыть Последние Файлы
+	All Recent Files…	Все Недавние Файлы...
+	Create Blank Page	Создать Пустую страницу
+	Combine Files	Комбинировать Файлы
+	Save As Other	Сохранить, Как Другое
+	Edited PDF	Отредактировано PDF
+	Notes JSON	Примечания JSON
+	Compress a PDF File	Сложите PDF-файл
+	Edited PDF…	Отредактированный PDF...
+	Microsoft Word	Microsoft Word
+	Request E-signatures	Запрос Электронных Подписей
+	Share File	Поделиться файлом
+	Advanced Search	Расширенный поиск
+	Document Properties…	Свойства Документов...
+	Close File	Закрыть файл
+	Undo, Redo & More	Undo, Редо и больше
+	Edit PDF	Редактирование PDF
+	Add Text	Добавить текст
+	Add Image	Добавить изображение
+	From File…	Из Файла...
+	Add Signature	Добавить подпись
+	Delete Page	Удалить страницу
+	Rotate Page (Clockwise)	Страница ротации (по часовой стрелке)
+	Rotate Page (Counterclockwise)	Страница ротации (Counterlockwise)
+	Organize Pages	Организовать страницы
+	Prepare Form	Подготовить Форму
+	Protection	Защита
+	Add Password	Добавить пароль
+	Special Characters…	Особые Персонажи...
+	Rotate View	Вращать Вид
+	Clockwise	По часовой стрелке
+	Counterclockwise	Против часовая стрелка
+	Page Navigation	Навигация по страницам
+	All Tools	Все инструменты
+	Side Panels	Боковые панели
+	Page Width	Ширина страницы
+	Use Print Production	Использование Печатного Производства
+	Convert Colors…	Перевести цвета...
+	Open Print Production Panel	Открытая печатная производственная панель
+	Reading Mode	Режим чтения
+	Right Toolbar	Правая панель инструментов
+	Display Theme	Отображение Темы
+	Disable the New Interface	Отключите новый интерфейс
+	Tracker…	Трекер...
+	Move & Resize	Переезд и переоборудование
+	Move to Main Display	Перейти к основному дисплею
+	How to Use the AI Assistant	Как пользоваться ИИ-помощником
+	“Edit a PDF” Help	«Редактировать PDF» Помощь
+	PdfCraft Help	PdfCraft Помощь
+	PdfCraft Tutorials	Учебники PdfCraft
+	What’s New in PdfCraft	Что нового в PdfCraft
+	Manage My Account…	Управляй Моим Учетным Записью...
+	Read Aloud	Читать вслух
+	Export notes as JSON…	Экспортные примечания как JSON...
+	Share File by Email	Поделиться файлом по электронной почте
+	Move window to the left	Двигайте окном влево
+	Move window to the right	Двигайте окно вправо
+	Tile horizontally	Плитка горизонтально
+	Tile vertically	Плитка по вертикали
+	Export notes	Экспортные банкноты
+	Couldn't open a new window: {e}	Не могу открыть новое окно: {e}

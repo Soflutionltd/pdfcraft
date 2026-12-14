@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (zh-hans): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	关于PdfCraft插件......
+	Accessibility Setup Assistant…	无障碍设置助理......
+	Open Recent Files	打开近期文件
+	All Recent Files…	所有近期文件...
+	Create Blank Page	创建空白页面
+	Combine Files	组合文件
+	Save As Other	另存
+	Edited PDF	编辑 PDF
+	Notes JSON	注意JSON
+	Compress a PDF File	压缩一个PDF文件
+	Edited PDF…	编辑 PDF...
+	Microsoft Word	微软Word
+	Request E-signatures	申请电子签名
+	Share File	共享文件
+	Advanced Search	高级搜索
+	Document Properties…	文档属性......
+	Close File	关闭文件
+	Undo, Redo & More	撤销、再开发及更多内容
+	Edit PDF	编辑 PDF
+	Add Text	添加文本
+	Add Image	添加图片
+	From File…	从文件......
+	Add Signature	添加签名
+	Delete Page	删除页面
+	Rotate Page (Clockwise)	旋转页面(顺时针方向)
+	Rotate Page (Counterclockwise)	旋转页面(逆时针方向)
+	Organize Pages	整理页面
+	Prepare Form	准备表格
+	Protection	保护
+	Add Password	添加密码
+	Special Characters…	特殊角色......
+	Rotate View	旋转视图
+	Clockwise	顺时针方向
+	Counterclockwise	逆时针
+	Page Navigation	页面导航
+	All Tools	所有工具
+	Side Panels	侧板
+	Page Width	页宽
+	Use Print Production	使用印刷生产
+	Convert Colors…	转换颜色......
+	Open Print Production Panel	开放式打印生产面板
+	Reading Mode	阅读模式
+	Right Toolbar	右工具栏
+	Display Theme	显示主题
+	Disable the New Interface	禁用新接口
+	Tracker…	追踪器......
+	Move & Resize	移动与调整
+	Move to Main Display	移至主显示
+	How to Use the AI Assistant	如何使用人工智能助手
+	“Edit a PDF” Help	“编辑PDF”帮助
+	PdfCraft Help	PDFCraft 帮助
+	PdfCraft Tutorials	PdfCraft 教程
+	What’s New in PdfCraft	PdfCraft 有什么新特性
+	Manage My Account…	管理我的账户......
+	Read Aloud	大声阅读
+	Export notes as JSON…	将注释导出为 JSON...
+	Share File by Email	通过电子邮件共享文件
+	Move window to the left	将窗口移到左侧
+	Move window to the right	将窗口向右移动
+	Tile horizontally	平整瓷砖
+	Tile vertically	垂直瓷砖
+	Export notes	出口说明
+	Couldn't open a new window: {e}	无法打开新窗口:{e}
+	Couldn't share {name}: {e}	无法分享 {name}:{e}

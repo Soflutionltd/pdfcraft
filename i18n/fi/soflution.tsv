@@ -1,0 +1,70 @@
+# Soflution rows for PdfCraft (fi): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Tietoja PdfCraft Plug-ins -laajennuksista...
+	Accessibility Setup Assistant…	Saavutettavuus Asennusavustaja...
+	Quit	Lopettaa
+	Open Recent Files	Avaa viimeisimmät tiedostot
+	All Recent Files…	Kaikki viimeisimmät tiedostot...
+	Create Blank Page	Luo Tyhjä sivu
+	Combine Files	Tiedostojen yhdistäminen
+	Save As Other	Tallenna Kuten Muu
+	Edited PDF	Muokattu PDF
+	Notes JSON	Huomautuksia JSON
+	Compress a PDF File	PDF-tiedoston pakkaaminen
+	Edited PDF…	Muokattu PDF...
+	Microsoft Word	Microsoft Word -ohjelma
+	Request E-signatures	Pyydä sähköisiä allekirjoituksia
+	Share File	Jaa tiedosto
+	Advanced Search	Tarkennettu haku
+	Document Properties…	Dokumentin ominaisuudet...
+	Close File	Sulje Tiedosto
+	Undo, Redo & More	Kumoa, Redo & Lisää
+	Edit PDF	Muokkaa PDF-tiedostoa
+	Add Text	Lisää teksti
+	Add Image	Lisää kuva
+	From File…	Tiedostosta...
+	Add Signature	Lisää allekirjoitus
+	Delete Page	Sivun poistaminen
+	Rotate Page (Clockwise)	Kierrä sivu (päivään)
+	Rotate Page (Counterclockwise)	Kiertosivu (Vastapäivään)
+	Organize Pages	Sivujen Järjestäminen
+	Prepare Form	Valmistele lomake
+	Protection	Suojaus
+	Add Password	Lisää salasana
+	Special Characters…	Erikoishahmot...
+	Rotate View	Rotate-näkymä
+	Clockwise	Myötäpäivään
+	Counterclockwise	Vastapäivään
+	Page Navigation	Sivun navigointi
+	All Tools	Kaikki työkalut
+	Side Panels	Sivupaneelit
+	Page Width	Sivun Leveys
+	Use Print Production	Käytä Print Productionia
+	Convert Colors…	Muunna värit...
+	Open Print Production Panel	Avaa Print-tuotantopaneeli
+	Reading Mode	Lukutila
+	Show/Hide	Näytä/piilota
+	Right Toolbar	Oikea työkalupalkki
+	Display Theme	Näytä teema
+	Disable the New Interface	Poista uusi käyttöliittymä käytöstä
+	Read Out Loud	Lue ääneen
+	Tracker…	Jäljitin...
+	Move & Resize	Siirrä ja muuta kokoa
+	Move to Main Display	Siirry päänäyttöön
+	How to Use the AI Assistant	Kuinka käyttää AI Assistantia
+	“Edit a PDF” Help	“Muokkaa PDF-tiedostoa” Ohje
+	PdfCraft Help	PdfCraft-ohje
+	PdfCraft Tutorials	PdfCraft-opetusohjelmat
+	What’s New in PdfCraft	Mitä uutta PdfCraftissa on
+	Manage My Account…	Hallitse Tiliäni...
+	Check for Updates	Tarkista päivitykset
+	Read Aloud	Lue ääneen
+	Export notes as JSON…	Vientiset merkille JSON:na...
+	Share File by Email	Jaa tiedosto sähköpostitse
+	Move window to the left	Siirrä ikkuna vasemmalle
+	Move window to the right	Siirrä ikkunaa oikealle
+	Tile horizontally	Laatta vaakasuoraan
+	Tile vertically	Laatta pystysuunnassa
+	Export notes	Vientisetelit
+	Couldn't open a new window: {e}	Ei voinut avata uutta ikkunaa: {e}
+	Couldn't share {name}: {e}	Ei voinut jakaa {name}: {e}

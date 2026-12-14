@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (ja): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	PdfCraftプラグインについて...
+	Accessibility Setup Assistant…	アクセシビリティ設定アシスタント...
+	Open Recent Files	最近のファイルを開く
+	All Recent Files…	すべての最近のファイル...
+	Create Blank Page	空白ページを作成する
+	Combine Files	ファイルを結合する
+	Save As Other	保存を他として保存
+	Edited PDF	編集済みPDF
+	Notes JSON	JSON ノート
+	Compress a PDF File	PDFファイルを圧縮する
+	Edited PDF…	編集済みPDF...
+	Microsoft Word	マイクロソフト ワード
+	Request E-signatures	電子署名をリクエストする
+	Share File	ファイルを共有
+	Advanced Search	高度な検索
+	Document Properties…	文書のプロパティ...
+	Close File	ファイルの閉じる
+	Undo, Redo & More	取り消し、再販およびその他
+	Edit PDF	PDFを編集
+	Add Text	テキストを追加
+	Add Image	画像を追加
+	From File…	ファイルから...
+	Add Signature	署名を追加
+	Delete Page	ページを削除する
+	Rotate Page (Clockwise)	ローテートページ(時計回り)
+	Rotate Page (Counterclockwise)	回転ページ(カウンタークロックワイズ)
+	Organize Pages	ページを整理する
+	Prepare Form	フォームを準備する
+	Protection	保護
+	Add Password	パスワードを追加
+	Special Characters…	特殊キャラクター...
+	Rotate View	回転ビュー
+	Clockwise	時計回りに
+	Counterclockwise	反時計回りに
+	Page Navigation	ページナビゲーション
+	All Tools	すべてのツール
+	Side Panels	サイドパネル
+	Page Width	ページ幅
+	Use Print Production	印刷制作を使用してください
+	Convert Colors…	色を変換...
+	Open Print Production Panel	オープンプリント制作パネル
+	Reading Mode	読み取りモード
+	Right Toolbar	右ツールバー
+	Display Theme	表示テーマ
+	Disable the New Interface	新しいインターフェースを無効にする
+	Tracker…	トラッカー...
+	Move & Resize	移動とサイズ変更
+	Move to Main Display	メインディスプレイへ移動します
+	How to Use the AI Assistant	AIアシスタントの使い方
+	“Edit a PDF” Help	PDFの編集 ヘルプ
+	PdfCraft Help	PdfCraftのヘルプ
+	PdfCraft Tutorials	PdfCraftのチュートリアル
+	What’s New in PdfCraft	PdfCraftの新機能
+	Manage My Account…	アカウントを管理...
+	Read Aloud	大声で読む
+	Export notes as JSON…	メモをJSONとしてエクスポート...
+	Share File by Email	電子メールでファイルを共有
+	Move window to the left	ウィンドウを左に移動します
+	Move window to the right	ウィンドウを右に移動
+	Tile horizontally	横にタイルを通す
+	Tile vertically	垂直にタイルを通す
+	Export notes	ノートをエクスポート
+	Couldn't open a new window: {e}	新しいウィンドウを開くことができなかった: {e}
+	Couldn't share {name}: {e}	{name}: {e} を共有できませんでした

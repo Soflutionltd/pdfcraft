@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (de): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Über PdfCraft Plug-Ins...
+	Accessibility Setup Assistant…	Assistent für Barrierefreiheitseinstellungen...
+	Open Recent Files	Letzte Dateien öffnen
+	All Recent Files…	Alle Letzten Dateien...
+	Create Blank Page	Leere Seite erstellen
+	Combine Files	Dateien kombinieren
+	Save As Other	Als Andere Speichern
+	Edited PDF	Bearbeitete PDF
+	Notes JSON	Anmerkungen JSON
+	Compress a PDF File	Komprimieren einer PDF-Datei
+	Edited PDF…	Bearbeitete PDF...
+	Microsoft Word	Microsoft Word
+	Request E-signatures	E-Signaturen anfordern
+	Share File	Datei freigeben
+	Advanced Search	Erweiterte Suche
+	Document Properties…	Dokumenteigenschaften...
+	Close File	Datei schließen
+	Undo, Redo & More	Rückgängig, Redo & Mehr
+	Edit PDF	PDF bearbeiten
+	Add Text	Text hinzufügen
+	Add Image	Bild hinzufügen
+	From File…	Aus Der Datei...
+	Add Signature	Signature hinzufügen
+	Delete Page	Seite löschen
+	Rotate Page (Clockwise)	Rotierte Seite (Uhrzeigersinn)
+	Rotate Page (Counterclockwise)	Rotierte Seite (gegen den Uhrzeigersinn)
+	Organize Pages	Seiten organisieren
+	Prepare Form	Formular vorbereiten
+	Protection	Schutz
+	Add Password	Passwort hinzufügen
+	Special Characters…	Sonderzeichen...
+	Rotate View	Drehbare Ansicht
+	Clockwise	Im Uhrzeigersinn
+	Counterclockwise	Gegen den Uhrzeigersinn
+	Page Navigation	Seitennavigation
+	All Tools	Alle Werkzeuge
+	Side Panels	Seitenteile
+	Page Width	Seitenbreite
+	Use Print Production	Verwenden Sie Printproduktion
+	Convert Colors…	Konvertieren Sie Farben...
+	Open Print Production Panel	Offene Druckproduktionsplatte
+	Reading Mode	Lesemodus
+	Right Toolbar	Rechte Toolbar
+	Display Theme	Anzeige Theme
+	Disable the New Interface	Deaktivieren Sie die neue Schnittstelle
+	Tracker…	Tracker...
+	Move & Resize	Bewegen & Ändern Der Größe
+	Move to Main Display	Wechseln zu Hauptanzeige
+	How to Use the AI Assistant	Wie man den KI-Assistenten benutzt
+	“Edit a PDF” Help	„PDF bearbeiten“ Hilfe
+	PdfCraft Help	PdfCraft Hilfe
+	PdfCraft Tutorials	PdfCraft Tutorials
+	What’s New in PdfCraft	Was ist neu in PdfCraft
+	Manage My Account…	Mein Konto verwalten...
+	Read Aloud	Lesen Sie laut
+	Export notes as JSON…	Export-Notizen als JSON...
+	Share File by Email	Datei per E-Mail freigeben
+	Move window to the left	Fenster nach links verschieben
+	Move window to the right	Fenster nach rechts verschieben
+	Tile horizontally	Fliesen horizontal
+	Tile vertically	Fliesen vertikal
+	Export notes	Exportscheine
+	Couldn't open a new window: {e}	Ein neues Fenster konnte nicht geöffnet werden: {e}
+	Couldn't share {name}: {e}	Konnte {name} nicht teilen: {e}

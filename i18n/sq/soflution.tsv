@@ -1,0 +1,80 @@
+# Soflution rows for PdfCraft (sq): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Rreth Plug-ins PdfCraft...
+	Accessibility Setup Assistant…	Asistenti i konfigurimit të aksesueshmërisë...
+	Quit	I qetë
+	Open Recent Files	Hapur Dosjet e fundit
+	All Recent Files…	Të Gjitha Dosjet E Fundit...
+	Create Blank Page	Krijoni Faqe Blank
+	Combine Files	Kombinoni skedarët
+	Save As…	Shpëtoni Si...
+	Save a Copy…	Shpëtoni një kopje...
+	Save As Other	Kurseni Si Të Tjera
+	Edited PDF	Redaktuar PDF
+	Notes JSON	Shënime JSON
+	Compress a PDF File	Kompresoni një skedar PDF
+	Edited PDF…	Redaktuar PDF...
+	Microsoft Word	Microsoft Word
+	Request E-signatures	Kërkesat E-nënshkrimeve
+	Share File	Share File
+	Advanced Search	Kërkim i avancuar
+	Document Properties…	Pronat e dokumenteve...
+	Close File	Dosje e ngushtë
+	Undo, Redo & More	Undo, Redo & More
+	Edit PDF	Edit PDF
+	Add Text	Shtoni Tekst
+	Add Image	Shtoni imazhin
+	From File…	Nga Dosja...
+	Add Signature	Shtoni Nënshkrimin
+	Delete Page	Fshini Faqen
+	Rotate Page (Clockwise)	Faqja e Rrotullave (Clockwise)
+	Rotate Page (Counterclockwise)	Faqe rrotulluese (Counterclockwise)
+	Organize Pages	Organizoni Faqet
+	Prepare Form	Përgatitja Formë
+	Protection	Mbrojtja
+	Add Password	Shtoni Fjalëkalimin
+	Special Characters…	Personazhe Të Veçanta...
+	Rotate View	Pamje rrotulluese
+	Clockwise	Orclockwise
+	Counterclockwise	Kundërortëclockwise
+	Page Navigation	Faqe Navigation
+	Previous Page	Faqja e mëparshme
+	Next Page	Faqja tjetër
+	All Tools	Të gjitha mjetet
+	Side Panels	Panelet anësore
+	Page Width	Gjerësia e faqes
+	Zoom In	Zoom Në
+	Zoom Out	Zmadhoni Jashtë
+	Use Print Production	Përdorni Prodhimin e Printimit
+	Convert Colors…	Konvertoni Ngjyrat...
+	Open Print Production Panel	Paneli i Prodhimit të Printimit të Hapur
+	Reading Mode	Modaliteti i leximit
+	Full Screen Mode	Modaliteti i ekranit të plotë
+	Show/Hide	Shfaqje/Fshesë
+	Right Toolbar	E djathtë Toolbar
+	Display Theme	Shfaq Temë
+	System	Sistemi
+	Disable the New Interface	Çaktivizoni Ndërfaqen e Re
+	Read Out Loud	Lexo Me Zë Të Lartë
+	Tracker…	Gjurmues...
+	Move & Resize	Lëviz & Resize
+	Move to Main Display	Lëvizni në Ekranin Kryesor
+	New Window	Dritare e re
+	Cascade	Kaskadë
+	Tile	Pllaka
+	How to Use the AI Assistant	Si të përdorni A Assistantin AI
+	“Edit a PDF” Help	“Redakto një PDF” Ndihmë
+	PdfCraft Help	PdfCraft Ndihmë
+	PdfCraft Tutorials	PdfCraft Tutorials
+	What’s New in PdfCraft	Çfarë ka të re në PdfCraft
+	Manage My Account…	Menaxhoni Llogarinë Time...
+	Check for Updates	Kontrolloni për Përditësimet
+	Read Aloud	Lexoni Me Zë Të Lartë
+	Export notes as JSON…	Shënime të eksportit si JSON...
+	Share File by Email	Share File me email
+	Move window to the left	Lëviz dritaren në të majtë
+	Move window to the right	Lëvizni dritaren në të djathtë
+	Tile horizontally	Pllaka horizontalisht
+	Tile vertically	Pllak vertikalisht
+	Export notes	Shënimet e eksportit
+	Couldn't open a new window: {e}	Nuk mund të hapja një dritare të re: {e}

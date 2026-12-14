@@ -1,0 +1,75 @@
+# Soflution rows for PdfCraft (ar): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	حول PdfCraft المكونات...
+	Accessibility Setup Assistant…	مساعد إعداد إمكانية الوصول...
+	Open Recent Files	فتح الملفات الحديثة
+	All Recent Files…	جميع الملفات الأخيرة...
+	Create Blank Page	إنشاء صفحة فارغة
+	Combine Files	الجمع بين الملفات
+	Save As…	احفظ كما...
+	Save a Copy…	حفظ نسخة...
+	Save As Other	حفظ كغيرها
+	Edited PDF	تحرير PDF
+	Notes JSON	ملاحظات JSON
+	Compress a PDF File	ضغط ملف PDF
+	Edited PDF…	تحرير PDF...
+	Microsoft Word	مايكروسوفت وورد
+	Request E-signatures	طلب التوقيعات الإلكترونية
+	Share File	مشاركة الملف
+	Advanced Search	البحث المتقدم
+	Document Properties…	وثائق الخصائص...
+	Close File	إغلاق الملف
+	Undo, Redo & More	التراجع، ريدو وأكثر
+	Edit PDF	تحرير PDF
+	Add Text	إضافة نص
+	Add Image	إضافة صورة
+	From File…	من ملف...
+	Add Signature	إضافة توقيع
+	Delete Page	حذف الصفحة
+	Rotate Page (Clockwise)	تدوير الصفحة (عقارب الساعة)
+	Rotate Page (Counterclockwise)	تدوير الصفحة (عكس اتجاه عقارب الساعة)
+	Organize Pages	تنظيم الصفحات
+	Prepare Form	إعداد النموذج
+	Protection	الحماية
+	Add Password	إضافة كلمة مرور
+	Special Characters…	شخصيات خاصة...
+	Rotate View	تدوير عرض
+	Clockwise	في اتجاه عقارب الساعة
+	Counterclockwise	عكس اتجاه عقارب الساعة
+	Page Navigation	صفحة الملاحة
+	Previous Page	الصفحة السابقة
+	Next Page	الصفحة التالية
+	All Tools	جميع الأدوات
+	Side Panels	الألواح الجانبية
+	Page Width	عرض الصفحة
+	Use Print Production	استخدام إنتاج الطباعة
+	Convert Colors…	تحويل الألوان...
+	Open Print Production Panel	لوحة إنتاج الطباعة المفتوحة
+	Reading Mode	وضع القراءة
+	Full Screen Mode	وضع ملء الشاشة
+	Right Toolbar	شريط الأدوات الأيمن
+	Display Theme	موضوع العرض
+	Disable the New Interface	تعطيل الواجهة الجديدة
+	Tracker…	المقتفي...
+	Move & Resize	نقل وتغيير الحجم
+	Move to Main Display	الانتقال إلى العرض الرئيسي
+	New Window	نافذة جديدة
+	Cascade	كاسكيد
+	Tile	البلاط
+	How to Use the AI Assistant	كيفية استخدام مساعد الذكاء الاصطناعي
+	“Edit a PDF” Help	“تحرير PDF” مساعدة
+	PdfCraft Help	مساعدة PdfCraft
+	PdfCraft Tutorials	دروس PdfCraft
+	What’s New in PdfCraft	ما الجديد في PdfCraft
+	Manage My Account…	إدارة حسابي...
+	Check for Updates	تحقق من وجود تحديثات
+	Read Aloud	اقرأ بصوت عال
+	Export notes as JSON…	تصدير الملاحظات باسم JSON...
+	Share File by Email	مشاركة الملف عن طريق البريد الإلكتروني
+	Move window to the left	نقل النافذة إلى اليسار
+	Move window to the right	نقل النافذة إلى اليمين
+	Tile horizontally	البلاط أفقيا
+	Tile vertically	البلاط عموديا
+	Export notes	مذكرات التصدير
+	Couldn't open a new window: {e}	لا يمكن فتح نافذة جديدة: {e}
+	Couldn't share {name}: {e}	لا يمكن مشاركة {name}: {e}
