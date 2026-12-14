@@ -954,6 +954,7 @@ impl PdfCraftApp {
         self.auto_ocr_scanned_page(ctx);
         self.poll_ocr(ctx);
         self.poll_optimize();
+        self.poll_read_aloud();
         self.poll_scan_clean();
         self.poll_action();
         // The OCR Verify screen's runs and re-reads may have finished while no frame was drawn.

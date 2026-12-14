@@ -592,7 +592,10 @@ impl PdfCraftApp {
 pub(crate) fn enabled(app: &PdfCraftApp, id: &str) -> bool {
     let has_doc = app.active.is_some_and(|i| i < app.views.len());
     match id {
-        SAVE_COPY | EXPORT_NOTES | SHARE | READ_ALOUD | PREPRESS_PANEL => has_doc,
+        SAVE_COPY | EXPORT_NOTES | PREPRESS_PANEL => has_doc,
+        SHARE => has_doc && cfg!(target_os = "macos"),
+        // Reading aloud runs a system voice on a thread of its own: not in the browser.
+        READ_ALOUD => app.read_aloud.active() || (has_doc && !cfg!(target_arch = "wasm32")),
         CASCADE => app.panes.split.is_some(),
         TILE_HORIZONTAL | TILE_VERTICAL => has_doc,
         SPECIAL_CHARACTERS | WINDOW_FILL | WINDOW_CENTER | WINDOW_LEFT | WINDOW_RIGHT | WINDOW_MAIN_DISPLAY => cfg!(target_os = "macos"),
@@ -606,7 +609,7 @@ pub(crate) fn checked(app: &PdfCraftApp, id: &str) -> Option<bool> {
     Some(match id {
         RIGHT_TOOLBAR => crate::side_panels::toolbar_visible(app),
         CLASSIC_INTERFACE => app.classic_interface,
-        READ_ALOUD => app.read_aloud.speaking(),
+        READ_ALOUD => app.read_aloud.active(),
         _ => return None,
     })
 }
@@ -747,7 +750,7 @@ impl PdfCraftApp {
 
     /// View ▸ Read Out Loud: reads the document from the current page to the end, or stops reading.
     fn toggle_read_aloud(&mut self) {
-        if self.read_aloud.speaking() {
+        if self.read_aloud.active() {
             self.read_aloud.stop();
             return;
         }
@@ -761,47 +764,97 @@ impl PdfCraftApp {
         let first = self.views.get(view).map_or(0, |v| v.current());
         let pages: Vec<usize> = (first..doc.info.pages.len()).collect();
         let source = doc.export_source();
-        let voice = Arc::clone(&self.read_aloud.child);
+        let voice = Arc::clone(&self.read_aloud.voice);
+        let turn = self.read_aloud.start();
         let wake = self.wake.clone();
         std::thread::spawn(move || {
-            let text = pdfcraft_engine::export::Exporter::from_source(source).text_of(&pages).unwrap_or_default();
-            if text.trim().is_empty() {
+            let outcome = pdfcraft_engine::export::Exporter::from_source(source)
+                .text_of(&pages)
+                .map_err(|e| e.to_string())
+                .and_then(|text| if text.trim().is_empty() { Err(String::new()) } else { Ok(text) });
+            let mut voice = voice.lock().unwrap_or_else(PoisonError::into_inner);
+            // Stopped, or started again, while the text was being read: this turn is over.
+            if voice.turn != turn || !voice.preparing {
                 return;
             }
-            if let Ok(child) = speak(&text) {
-                *voice.lock().unwrap_or_else(PoisonError::into_inner) = Some(child);
+            voice.preparing = false;
+            match outcome.and_then(|text| speak(&text).map_err(|e| e.to_string())) {
+                Ok(child) => voice.child = Some(child),
+                Err(e) => voice.failed = Some(e),
             }
+            drop(voice);
             wake.wake();
         });
     }
+
+    /// Shows why the voice could not read, once.
+    pub(crate) fn poll_read_aloud(&mut self) {
+        match self.read_aloud.take_failure() {
+            // An empty failure: the pages hold no text (scanned pages want OCR first).
+            Some(e) if e.is_empty() => self.notify(tl!("There is no text to read aloud on these pages.").to_string()),
+            Some(e) => self.notify_fmt("Couldn't read aloud: {e}", &[("e", &e)]),
+            None => {}
+        }
+    }
 }
 
-/// The voice reading the document aloud, while it speaks.
+/// The voice reading the document aloud: getting its text ready, then speaking.
 #[derive(Default)]
 pub(crate) struct ReadAloud {
-    child: Arc<Mutex<Option<Child>>>,
+    voice: Arc<Mutex<Voice>>,
+}
+
+#[derive(Default)]
+struct Voice {
+    /// Counts the readings started, so a stopped one never speaks.
+    turn: u64,
+    preparing: bool,
+    child: Option<Child>,
+    failed: Option<String>,
 }
 
 impl ReadAloud {
-    /// Whether the voice is still speaking.
-    pub(crate) fn speaking(&self) -> bool {
-        let mut child = self.child.lock().unwrap_or_else(PoisonError::into_inner);
-        match child.as_mut().map(Child::try_wait) {
+    fn lock(&self) -> std::sync::MutexGuard<'_, Voice> {
+        self.voice.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Whether a reading is getting ready or speaking.
+    pub(crate) fn active(&self) -> bool {
+        let mut voice = self.lock();
+        if voice.preparing {
+            return true;
+        }
+        match voice.child.as_mut().map(Child::try_wait) {
             Some(Ok(None)) => true,
             Some(_) => {
-                *child = None;
+                voice.child = None;
                 false
             }
             None => false,
         }
     }
 
-    /// Stops the voice.
+    /// Starts a new reading turn; returns its number.
+    fn start(&self) -> u64 {
+        let mut voice = self.lock();
+        voice.turn += 1;
+        voice.preparing = true;
+        voice.turn
+    }
+
+    /// Stops the voice, or the reading getting ready.
     pub(crate) fn stop(&self) {
-        if let Some(mut child) = self.child.lock().unwrap_or_else(PoisonError::into_inner).take() {
+        let mut voice = self.lock();
+        voice.turn += 1;
+        voice.preparing = false;
+        if let Some(mut child) = voice.child.take() {
             let _ = child.kill();
             let _ = child.wait();
         }
+    }
+
+    fn take_failure(&self) -> Option<String> {
+        self.lock().failed.take()
     }
 }
 
@@ -832,8 +885,12 @@ fn speak(text: &str) -> std::io::Result<Child> {
         c
     };
     let mut child = command.stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::null()).spawn()?;
-    if let Some(mut stdin) = child.stdin.take() {
-        stdin.write_all(text.as_bytes())?;
+    if let Some(mut stdin) = child.stdin.take()
+        && let Err(e) = stdin.write_all(text.as_bytes())
+    {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(e);
     }
     Ok(child)
 }
