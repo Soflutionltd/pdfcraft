@@ -130,3 +130,20 @@ slate menu	Read Aloud	大声朗读
 	Couldn't share {name}: {e}	无法共享 {name}：{e}
 	Couldn't read aloud: {e}	无法朗读：{e}
 	There is no text to read aloud on these pages.	这些页面中没有可朗读的文本。
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	创建日期
+	Document Tabs	文档标签页
+	Files you open show here.	你打开的文件会显示在这里。
+	Folder unavailable	文件夹不可用
+	Last Opened	上次打开
+	Looking for files…	正在查找文件…
+	No files	没有文件
+	Pin Folder…	固定文件夹…
+	Pin the folders you open often.	固定你经常打开的文件夹。
+	Pinned Folders	已固定的文件夹
+	Pinned folder	已固定的文件夹
+	Recent file	最近的文件
+	Show more	显示更多
+	The newest {shown} of {total}	{total} 个中最新的 {shown} 个
+	Title Bar	标题栏
+	Unpin {name}	取消固定 {name}

@@ -130,3 +130,20 @@ slate menu	Read Aloud	音声で読み上げる
 	Couldn't share {name}: {e}	{name} を共有できませんでした: {e}
 	Couldn't read aloud: {e}	読み上げできませんでした: {e}
 	There is no text to read aloud on these pages.	これらのページには読み上げるテキストがありません。
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	作成日
+	Document Tabs	ドキュメントタブ
+	Files you open show here.	開いたファイルがここに表示されます。
+	Folder unavailable	フォルダーを利用できません
+	Last Opened	最終オープン日
+	Looking for files…	ファイルを検索中…
+	No files	ファイルはありません
+	Pin Folder…	フォルダーをピン留め…
+	Pin the folders you open often.	よく開くフォルダーをピン留めしましょう。
+	Pinned Folders	ピン留めしたフォルダー
+	Pinned folder	ピン留めしたフォルダー
+	Recent file	最近使用したファイル
+	Show more	さらに表示
+	The newest {shown} of {total}	最新の {shown} 件 / {total} 件
+	Title Bar	タイトルバー
+	Unpin {name}	{name} のピン留めを外す

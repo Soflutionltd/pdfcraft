@@ -130,3 +130,20 @@ slate menu	Read Aloud	Leggi ad alta voce
 	Couldn't share {name}: {e}	Impossibile condividere {name}: {e}
 	Couldn't read aloud: {e}	Impossibile leggere ad alta voce: {e}
 	There is no text to read aloud on these pages.	Queste pagine non contengono testo da leggere ad alta voce.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Data di creazione
+	Document Tabs	Schede dei documenti
+	Files you open show here.	Qui compaiono i file che apri.
+	Folder unavailable	Cartella non disponibile
+	Last Opened	Ultima apertura
+	Looking for files…	Ricerca dei file…
+	No files	Nessun file
+	Pin Folder…	Fissa cartella…
+	Pin the folders you open often.	Fissa le cartelle che apri spesso.
+	Pinned Folders	Cartelle fissate
+	Pinned folder	Cartella fissata
+	Recent file	File recente
+	Show more	Mostra altro
+	The newest {shown} of {total}	I {shown} più recenti su {total}
+	Title Bar	Barra del titolo
+	Unpin {name}	Sblocca {name}

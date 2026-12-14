@@ -131,3 +131,20 @@ slate menu	Read Aloud	음성으로 읽기
 	Couldn't share {name}: {e}	{name}을(를) 공유할 수 없습니다: {e}
 	Couldn't read aloud: {e}	소리 내어 읽을 수 없습니다: {e}
 	There is no text to read aloud on these pages.	이 페이지에는 소리 내어 읽을 텍스트가 없습니다.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	만든 날짜
+	Document Tabs	문서 탭
+	Files you open show here.	열어 본 파일이 여기에 표시됩니다.
+	Folder unavailable	폴더를 사용할 수 없음
+	Last Opened	마지막으로 연 날짜
+	Looking for files…	파일 찾는 중…
+	No files	파일 없음
+	Pin Folder…	폴더 고정…
+	Pin the folders you open often.	자주 여는 폴더를 고정하세요.
+	Pinned Folders	고정된 폴더
+	Pinned folder	고정된 폴더
+	Recent file	최근 파일
+	Show more	더 보기
+	The newest {shown} of {total}	{total}개 중 최신 {shown}개
+	Title Bar	제목 표시줄
+	Unpin {name}	{name} 고정 해제

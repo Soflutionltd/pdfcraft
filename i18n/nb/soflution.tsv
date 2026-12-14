@@ -131,3 +131,20 @@ slate menu	Read Aloud	Les opp
 	Couldn't share {name}: {e}	Kunne ikke dele {name}: {e}
 	Couldn't read aloud: {e}	Kunne ikke lese høyt: {e}
 	There is no text to read aloud on these pages.	Det er ingen tekst å lese høyt på disse sidene.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Opprettet
+	Document Tabs	Dokumentfaner
+	Files you open show here.	Filer du åpner, vises her.
+	Folder unavailable	Mappen er utilgjengelig
+	Last Opened	Sist åpnet
+	Looking for files…	Leter etter filer…
+	No files	Ingen filer
+	Pin Folder…	Fest mappe…
+	Pin the folders you open often.	Fest mappene du ofte åpner.
+	Pinned Folders	Festede mapper
+	Pinned folder	Festet mappe
+	Recent file	Nylig fil
+	Show more	Vis mer
+	The newest {shown} of {total}	De {shown} nyeste av {total}
+	Title Bar	Tittellinje
+	Unpin {name}	Løsne {name}

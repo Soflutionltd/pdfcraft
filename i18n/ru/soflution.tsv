@@ -130,3 +130,20 @@ slate menu	Read Aloud	Прочитать вслух
 	Couldn't share {name}: {e}	Не удалось поделиться файлом {name}: {e}
 	Couldn't read aloud: {e}	Не удалось прочитать вслух: {e}
 	There is no text to read aloud on these pages.	На этих страницах нет текста для чтения вслух.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Дата создания
+	Document Tabs	Вкладки документов
+	Files you open show here.	Здесь появляются открытые вами файлы.
+	Folder unavailable	Папка недоступна
+	Last Opened	Последнее открытие
+	Looking for files…	Поиск файлов…
+	No files	Нет файлов
+	Pin Folder…	Закрепить папку…
+	Pin the folders you open often.	Закрепите папки, которые часто открываете.
+	Pinned Folders	Закреплённые папки
+	Pinned folder	Закреплённая папка
+	Recent file	Недавний файл
+	Show more	Показать больше
+	The newest {shown} of {total}	Новейшие {shown} из {total}
+	Title Bar	Строка заголовка
+	Unpin {name}	Открепить {name}

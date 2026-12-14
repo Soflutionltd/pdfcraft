@@ -130,3 +130,20 @@ slate menu	Read Aloud	大聲朗讀
 	Couldn't share {name}: {e}	無法分享 {name}：{e}
 	Couldn't read aloud: {e}	無法朗讀：{e}
 	There is no text to read aloud on these pages.	這些頁面中沒有可朗讀的文字。
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	建立日期
+	Document Tabs	文件分頁
+	Files you open show here.	你開啟的檔案會顯示在這裡。
+	Folder unavailable	無法使用資料夾
+	Last Opened	上次開啟
+	Looking for files…	正在尋找檔案…
+	No files	沒有檔案
+	Pin Folder…	釘選資料夾…
+	Pin the folders you open often.	釘選你經常開啟的資料夾。
+	Pinned Folders	已釘選的資料夾
+	Pinned folder	已釘選的資料夾
+	Recent file	最近的檔案
+	Show more	顯示更多
+	The newest {shown} of {total}	{total} 個中最新的 {shown} 個
+	Title Bar	標題列
+	Unpin {name}	取消釘選 {name}

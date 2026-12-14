@@ -133,3 +133,20 @@ slate menu	Read Aloud	اقرأ بصوت عالٍ
 	Couldn't share {name}: {e}	تعذّرت مشاركة {name}: {e}
 	Couldn't read aloud: {e}	تعذّرت القراءة بصوت عالٍ: {e}
 	There is no text to read aloud on these pages.	لا يوجد نص للقراءة بصوت عالٍ في هذه الصفحات.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	تاريخ الإنشاء
+	Document Tabs	علامات تبويب المستندات
+	Files you open show here.	تظهر هنا الملفات التي تفتحها.
+	Folder unavailable	المجلد غير متاح
+	Last Opened	آخر فتح
+	Looking for files…	جارٍ البحث عن الملفات…
+	No files	لا توجد ملفات
+	Pin Folder…	تثبيت مجلد…
+	Pin the folders you open often.	ثبّت المجلدات التي تفتحها كثيرًا.
+	Pinned Folders	المجلدات المثبتة
+	Pinned folder	مجلد مثبت
+	Recent file	ملف حديث
+	Show more	عرض المزيد
+	The newest {shown} of {total}	أحدث {shown} من {total}
+	Title Bar	شريط العنوان
+	Unpin {name}	إلغاء تثبيت {name}

@@ -130,3 +130,20 @@ slate menu	Read Aloud	Vorlesen
 	Couldn't share {name}: {e}	{name} konnte nicht geteilt werden: {e}
 	Couldn't read aloud: {e}	Vorlesen nicht möglich: {e}
 	There is no text to read aloud on these pages.	Auf diesen Seiten gibt es keinen Text zum Vorlesen.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Erstellt
+	Document Tabs	Dokument-Tabs
+	Files you open show here.	Hier erscheinen die Dateien, die Sie öffnen.
+	Folder unavailable	Ordner nicht verfügbar
+	Last Opened	Zuletzt geöffnet
+	Looking for files…	Dateien werden gesucht…
+	No files	Keine Dateien
+	Pin Folder…	Ordner anheften…
+	Pin the folders you open often.	Heften Sie Ordner an, die Sie oft öffnen.
+	Pinned Folders	Angeheftete Ordner
+	Pinned folder	Angehefteter Ordner
+	Recent file	Zuletzt verwendete Datei
+	Show more	Mehr anzeigen
+	The newest {shown} of {total}	Die neuesten {shown} von {total}
+	Title Bar	Titelleiste
+	Unpin {name}	{name} lösen

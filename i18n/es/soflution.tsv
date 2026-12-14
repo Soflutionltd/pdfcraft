@@ -130,3 +130,20 @@ slate menu	Read Aloud	Leer en voz alta
 	Couldn't share {name}: {e}	No se pudo compartir {name}: {e}
 	Couldn't read aloud: {e}	No se pudo leer en voz alta: {e}
 	There is no text to read aloud on these pages.	Estas páginas no tienen texto para leer en voz alta.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Fecha de creación
+	Document Tabs	Pestañas de documentos
+	Files you open show here.	Aquí aparecen los archivos que abre.
+	Folder unavailable	Carpeta no disponible
+	Last Opened	Última apertura
+	Looking for files…	Buscando archivos…
+	No files	Sin archivos
+	Pin Folder…	Anclar carpeta…
+	Pin the folders you open often.	Ancle las carpetas que abre a menudo.
+	Pinned Folders	Carpetas ancladas
+	Pinned folder	Carpeta anclada
+	Recent file	Archivo reciente
+	Show more	Mostrar más
+	The newest {shown} of {total}	Los {shown} más recientes de {total}
+	Title Bar	Barra de título
+	Unpin {name}	Desanclar {name}

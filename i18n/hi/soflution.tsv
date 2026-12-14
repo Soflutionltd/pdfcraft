@@ -134,3 +134,20 @@ slate menu	Read Aloud	ऊँची आवाज़ में पढ़ें
 	Couldn't share {name}: {e}	{name} शेयर नहीं किया जा सका: {e}
 	Couldn't read aloud: {e}	ज़ोर से नहीं पढ़ा जा सका: {e}
 	There is no text to read aloud on these pages.	इन पृष्ठों पर ज़ोर से पढ़ने के लिए कोई टेक्स्ट नहीं है।
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	बनाने की तिथि
+	Document Tabs	दस्तावेज़ टैब
+	Files you open show here.	आपकी खोली गई फ़ाइलें यहाँ दिखती हैं।
+	Folder unavailable	फ़ोल्डर उपलब्ध नहीं
+	Last Opened	अंतिम बार खोला गया
+	Looking for files…	फ़ाइलें खोजी जा रही हैं…
+	No files	कोई फ़ाइल नहीं
+	Pin Folder…	फ़ोल्डर पिन करें…
+	Pin the folders you open often.	जिन फ़ोल्डरों को आप अक्सर खोलते हैं, उन्हें पिन करें।
+	Pinned Folders	पिन किए गए फ़ोल्डर
+	Pinned folder	पिन किया गया फ़ोल्डर
+	Recent file	हाल की फ़ाइल
+	Show more	और दिखाएँ
+	The newest {shown} of {total}	{total} में से नवीनतम {shown}
+	Title Bar	शीर्षक पट्टी
+	Unpin {name}	{name} को अनपिन करें

@@ -130,3 +130,20 @@ slate menu	Read Aloud	Lire à voix haute
 	Couldn't share {name}: {e}	Impossible de partager {name} : {e}
 	Couldn't read aloud: {e}	Impossible de lire à voix haute : {e}
 	There is no text to read aloud on these pages.	Ces pages ne contiennent aucun texte à lire à voix haute.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Date de création
+	Document Tabs	Onglets de documents
+	Files you open show here.	Les fichiers que vous ouvrez apparaissent ici.
+	Folder unavailable	Dossier indisponible
+	Last Opened	Dernière ouverture
+	Looking for files…	Recherche de fichiers…
+	No files	Aucun fichier
+	Pin Folder…	Épingler un dossier…
+	Pin the folders you open often.	Épinglez les dossiers que vous ouvrez souvent.
+	Pinned Folders	Dossiers épinglés
+	Pinned folder	Dossier épinglé
+	Recent file	Fichier récent
+	Show more	Afficher plus
+	The newest {shown} of {total}	Les {shown} plus récents sur {total}
+	Title Bar	Barre de titre
+	Unpin {name}	Désépingler {name}
