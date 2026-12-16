@@ -330,8 +330,12 @@ impl PdfCraftApp {
         settings.duplex = duplex;
     }
 
-    fn answer_print(&mut self, answer: Result<(), Label>) {
+    pub(super) fn answer_print(&mut self, answer: Result<(), Label>) {
         if let Some(dialog) = self.dialogs.get_mut::<HostedPrint>() {
+            #[cfg(target_os = "macos")]
+            if answer.is_ok() {
+                self.finder_print.confirmed();
+            }
             dialog.answer_ok(answer);
         }
     }

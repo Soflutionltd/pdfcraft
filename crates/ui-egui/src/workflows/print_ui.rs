@@ -714,9 +714,7 @@ impl PdfCraftApp {
                     },
                 },
             };
-            if let Some(print) = app.dialogs.get_mut::<HostedPrint>() {
-                print.answer_ok(answer.map_err(Into::into));
-            }
+            app.answer_print(answer.map_err(Into::into));
         });
         Ok(PrintStart::Picking)
     }

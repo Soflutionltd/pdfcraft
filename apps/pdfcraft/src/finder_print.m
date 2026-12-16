@@ -36,18 +36,23 @@ static BOOL presenting;
     return [NSError errorWithDomain:NSCocoaErrorDomain code:code userInfo:url ? @{ NSURLErrorKey: url } : nil];
 }
 
-+ (NSPrintOperation *)operationForURL:(NSURL *)url error:(NSError **)error {
++ (BOOL)isPrintableFile:(NSURL *)url error:(NSError **)error {
     if (!url.isFileURL || (url.host.length && ![url.host isEqualToString:@"localhost"])) {
         if (error) *error = [self failure:NSFileReadUnsupportedSchemeError url:nil];
-        return nil;
+        return NO;
     }
     NSNumber *regular = nil;
-    if (![url getResourceValue:&regular forKey:NSURLIsRegularFileKey error:error]) return nil;
+    if (![url getResourceValue:&regular forKey:NSURLIsRegularFileKey error:error]) return NO;
     if (!regular.boolValue) {
         if (error) *error = [self failure:NSFileReadUnsupportedSchemeError url:url];
-        return nil;
+        return NO;
     }
 
+    return YES;
+}
+
++ (NSPrintOperation *)operationForURL:(NSURL *)url error:(NSError **)error {
+    if (![self isPrintableFile:url error:error]) return nil;
     PDFDocument *document = [[PDFDocument alloc] initWithURL:url];
     if (!document) {
         if (error) *error = [self failure:NSFileReadCorruptFileError url:url];
@@ -96,6 +101,38 @@ static BOOL presenting;
     return noErr;
 }
 
+// The PDF paths only live in this process, in a volatile domain shared with
+// the Rust UI on the main thread. The preference itself persists across launches.
++ (OSStatus)queueForEditor:(NSAppleEventDescriptor *)selection error:(NSError **)error {
+    BOOL list = selection.descriptorType == typeAEList;
+    NSInteger count = list ? selection.numberOfItems : 1;
+    if (!selection || count < 1) return errAEParamMissed;
+    NSMutableArray *paths = [NSMutableArray arrayWithCapacity:count];
+    for (NSInteger index = 1; index <= count; index++) {
+        NSAppleEventDescriptor *item = list ? [selection descriptorAtIndex:index] : selection;
+        NSURL *url = item.fileURLValue;
+        if (![self isPrintableFile:url error:error] || !url.path.length) return errAEEventFailed;
+        [paths addObject:url.path];
+    }
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    NSString *domain = @"PdfCraftPendingFinderPrint";
+    NSArray *pending = [defaults volatileDomainForName:domain][@"batches"] ?: @[];
+    [defaults removeVolatileDomainForName:domain];
+    [defaults setVolatileDomain:@{@"batches": [pending arrayByAddingObject:paths]} forName:domain];
+    // Wake a running winit window. At launch the first frame drains the queue.
+    for (NSWindow *window in NSApp.windows) {
+        if (!window.canBecomeMainWindow) continue;
+        if (window.miniaturized) [window deminiaturize:nil];
+        [window.contentView setNeedsDisplay:YES];
+    }
+    return noErr;
+}
+
++ (BOOL)useEditorForSender:(NSString *)identifier {
+    return [identifier isEqualToString:@"com.apple.finder"]
+        && [NSUserDefaults.standardUserDefaults boolForKey:@"PdfCraftPrintFromFinder"];
+}
+
 + (void)printDocuments:(NSAppleEventDescriptor *)event reply:(NSAppleEventDescriptor *)reply {
     // runOperation spins a nested AppKit loop. Do not stack print dialogs.
     if (presenting) {
@@ -104,9 +141,13 @@ static BOOL presenting;
     }
     presenting = YES;
     NSError *error = nil;
-    OSStatus status = [self runSelection:[event paramDescriptorForKeyword:keyDirectObject]
-                                 present:^BOOL(NSPrintOperation *operation) { return [operation runOperation]; }
-                                   error:&error];
+    NSAppleEventDescriptor *selection = [event paramDescriptorForKeyword:keyDirectObject];
+    pid_t pid = [event attributeDescriptorForKeyword:keySenderPIDAttr].int32Value;
+    NSRunningApplication *sender = pid > 0 ? [NSRunningApplication runningApplicationWithProcessIdentifier:pid] : nil;
+    BOOL inEditor = [self useEditorForSender:sender.bundleIdentifier];
+    OSStatus status = inEditor
+        ? [self queueForEditor:selection error:&error]
+        : [self runSelection:selection present:^BOOL(NSPrintOperation *operation) { return [operation runOperation]; } error:&error];
     if (error) [[NSAlert alertWithError:error] runModal];
     if (status != noErr) {
         [reply setParamDescriptor:[NSAppleEventDescriptor descriptorWithInt32:status] forKeyword:keyErrorNumber];
@@ -115,7 +156,7 @@ static BOOL presenting;
 
     // A print-only launch has no editor yet. Finish before winit creates one.
     // Once launched, leave every window and all unsaved work alone.
-    if (launching) [NSApp terminate:nil];
+    if (launching && !(inEditor && status == noErr)) [NSApp terminate:nil];
 }
 
 @end

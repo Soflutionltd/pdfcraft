@@ -239,6 +239,8 @@ struct PrefsDraft {
     update_check_at_start: bool,
     show_secured_notice: bool,
     recent_limit: usize,
+    #[cfg(target_os = "macos")]
+    finder_print: bool,
     system_title_bar: bool,
     show_page_edge_shadows: bool,
     reading_colors: pdfcraft_render::ReadingColors,
@@ -280,6 +282,8 @@ impl PrefsDraft {
             update_check_at_start: app.update_check_at_start,
             show_secured_notice: app.show_secured_notice,
             recent_limit: app.recent_limit,
+            #[cfg(target_os = "macos")]
+            finder_print: crate::platform::finder_print::enabled(),
             system_title_bar: app.title_bar_choice == TitleBarPref::System,
             show_page_edge_shadows: app.show_page_edge_shadows,
             reading_colors: app.reading_colors,
@@ -325,6 +329,8 @@ impl PrefsDraft {
             update_check_at_start: true,
             show_secured_notice: true,
             recent_limit: crate::RECENT_FILES_DEFAULT,
+            #[cfg(target_os = "macos")]
+            finder_print: false,
             system_title_bar: false,
             show_page_edge_shadows: true,
             reading_colors: Default::default(),
@@ -443,6 +449,10 @@ impl PdfCraftApp {
 
 /// Strings the pages borrow, built once per pass from the app and the draft.
 struct Texts {
+    #[cfg(target_os = "macos")]
+    finder_print: String,
+    #[cfg(target_os = "macos")]
+    finder_print_help: String,
     auto_scale: String,
     scale_ids: Vec<(String, String)>,
     date_samples: Vec<String>,
@@ -473,6 +483,10 @@ impl Texts {
             )
         };
         Self {
+            #[cfg(target_os = "macos")]
+            finder_print: format!("{} · Finder (⌘P) → PdfCraft", tl!("Printing")),
+            #[cfg(target_os = "macos")]
+            finder_print_help: format!("{} → macOS   ·   {} → PdfCraft", tl!("No"), tl!("Yes")),
             auto_scale: i18n::fmt(tl!("Auto ({percent}%)"), &[("percent", &auto_percent.to_string())]),
             scale_ids: ui_scale::PRESETS.iter().map(|p| (p.to_string(), format!("{p}%"))).collect(),
             date_samples: DATE_FORMATS.iter().map(|f| sample(f)).collect(),
@@ -673,6 +687,8 @@ impl PreferencesModel for Prefs<'_> {
             ("general.updates", PrefValue::Bool(v)) => d.update_check_at_start = v,
             ("general.secured_notice", PrefValue::Bool(v)) => d.show_secured_notice = v,
             ("general.recent", PrefValue::Int(v)) => d.recent_limit = usize::try_from(v).unwrap_or(0).min(crate::RECENT_FILES_MAX),
+            #[cfg(target_os = "macos")]
+            ("general.finder_print", PrefValue::Bool(v)) => d.finder_print = v,
             ("general.title_bar", PrefValue::Bool(v)) => d.system_title_bar = v,
             ("appearance.edge_shadows", PrefValue::Bool(v)) => d.show_page_edge_shadows = v,
             ("view.form_reminder", PrefValue::Bool(v)) => d.show_form_field_reminder = v,
@@ -812,6 +828,10 @@ impl PreferencesModel for Prefs<'_> {
                 d.update_check_at_start = fresh.update_check_at_start;
                 d.show_secured_notice = fresh.show_secured_notice;
                 d.recent_limit = fresh.recent_limit;
+                #[cfg(target_os = "macos")]
+                {
+                    d.finder_print = fresh.finder_print;
+                }
                 d.system_title_bar = fresh.system_title_bar;
             }
             "appearance" => {
@@ -908,6 +928,10 @@ impl PreferencesDraft for Prefs<'_> {
         crate::side_panels::set_rail_side(self.app, if d.rail_right { DockSide::End } else { DockSide::Start })?;
         self.app.rail_controls_top = d.controls_top;
         self.app.animation_effects = d.animation;
+        #[cfg(target_os = "macos")]
+        if d.finder_print != crate::platform::finder_print::enabled() {
+            crate::platform::finder_print::set_enabled(d.finder_print);
+        }
         self.app.reopen_last_session = d.reopen_last_session;
         self.app.restore_last_view = d.restore_last_view;
         self.app.reload_changed_files = d.reload_changed_files;
@@ -1009,6 +1033,8 @@ impl Prefs<'_> {
             rows.push(RowSpec::new("general.reload", tl!("Reload documents when their files change on disk"), RowKind::Bool(d.reload_changed_files)));
             rows.push(RowSpec::new("general.updates", tl!("Check for updates when PdfCraft starts"), RowKind::Bool(d.update_check_at_start)));
         }
+        #[cfg(target_os = "macos")]
+        rows.push(RowSpec::new("general.finder_print", &t.finder_print, RowKind::Bool(d.finder_print)).help(&t.finder_print_help));
         rows.push(RowSpec::new("general.secured_notice", tl!("Show a notice when a document is secured"), RowKind::Bool(d.show_secured_notice)));
         #[cfg(not(target_arch = "wasm32"))]
         rows.push(

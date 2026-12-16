@@ -66,6 +66,22 @@ int main(int argc, const char **argv) {
         check([PdfCraftFinderPrint runSelection:[NSAppleEventDescriptor descriptorWithFileURL:invalid] present:record error:&error]
               == errAEEventFailed && error.code == NSFileReadCorruptFileError, "malformed PDF");
         check(!jobs.count, "invalid input reached the printer");
+
+        // Use the test process's registration domain, without saving a preference.
+        NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+        NSString *domain = @"PdfCraftPendingFinderPrint";
+        check(![PdfCraftFinderPrint useEditorForSender:@"com.apple.finder"], "the default is the macOS panel");
+        [defaults registerDefaults:@{@"PdfCraftPrintFromFinder": @YES}];
+        check([PdfCraftFinderPrint useEditorForSender:@"com.apple.finder"], "Finder opt-in");
+        check(![PdfCraftFinderPrint useEditorForSender:@"com.example.Other"], "other senders keep the native panel");
+        check(![PdfCraftFinderPrint useEditorForSender:nil], "unknown senders keep the native panel");
+        error = nil;
+        check([PdfCraftFinderPrint queueForEditor:selection error:&error] == noErr && !error, "queue selected PDFs");
+        NSArray *batches = [defaults volatileDomainForName:domain][@"batches"];
+        check(batches.count == 1 && [batches.firstObject isEqualToArray:@[first.fileURLValue.path, second.fileURLValue.path]],
+              "the editor receives only the selected paths in order");
+        check(![defaults persistentDomainForName:domain], "no document paths on disk");
+        [defaults removeVolatileDomainForName:domain];
     }
     return 0;
 }

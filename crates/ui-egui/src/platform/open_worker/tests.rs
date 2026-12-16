@@ -677,6 +677,30 @@ fn a_new_file_from_the_os_brings_the_window_forward_before_it_is_prepared() {
     assert_eq!(rig.active_name(), Some(file.name()), "the new document is the selected tab");
 }
 
+#[cfg(target_os = "macos")]
+#[test]
+fn finder_print_waits_for_the_selected_pdf_and_reuses_its_tab() {
+    use craft::print::ui::HostedPrint;
+    let mut rig = Rig::new();
+    let file = TempFile::new("finder-print", "pdf", &fixture(2));
+    let ctx = rig.h.ctx.clone();
+    let app = rig.h.state_mut();
+    app.os_events = Some(Box::new(|| {}));
+    app.finder_print.enqueue([file.path()].into());
+    rig.h.step();
+    assert!(!rig.h.state().dialogs.is_open::<HostedPrint>(), "never print the previous tab");
+    rig.release();
+    assert_eq!(rig.active_name(), Some(file.name()));
+    assert!(rig.h.state().dialogs.is_open::<HostedPrint>());
+    rig.h.state_mut().dialogs.cancel::<HostedPrint>(&ctx);
+    rig.h.run_steps(2);
+    assert!(!rig.h.state().dialogs.is_open::<HostedPrint>());
+    rig.h.state_mut().finder_print.enqueue([file.path()].into());
+    rig.h.step();
+    assert!(rig.h.state().dialogs.is_open::<HostedPrint>());
+    assert_eq!(rig.tabs(), 2);
+}
+
 #[test]
 fn a_repeated_waiting_open_keeps_the_tool_it_brings() {
     let mut rig = Rig::empty();

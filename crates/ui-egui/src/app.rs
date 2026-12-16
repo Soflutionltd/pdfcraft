@@ -475,6 +475,8 @@ impl PdfCraftApp {
             host_save: None,
             host_dirty: None,
             os_events: None,
+            #[cfg(target_os = "macos")]
+            finder_print: Default::default(),
             close_guard: None,
             close_guard_dialog: None,
             props_session: None,
@@ -906,6 +908,10 @@ impl PdfCraftApp {
         self.process_picks(ctx);
         // PLAN: assumed PdfCraftApp::open_intake(&mut self, &egui::Context), which opens what the intake holds (pdf-shell-w13).
         self.open_intake(ctx);
+        #[cfg(target_os = "macos")]
+        if self.os_events.is_some() {
+            self.process_finder_print(ctx);
+        }
         self.present_portfolios(ctx);
         if let Some((_, id)) = self.active_ids() {
             let out = self.session.take_js_output(id);

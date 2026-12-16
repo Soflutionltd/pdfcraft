@@ -9,7 +9,8 @@
 //! that, an `NSAppleEventManager` handler registered before Finder's launch event that leaves
 //! winit's delegate alone, behind a safe main-thread API. This module forwards its events to the
 //! app's file intake and quit handling. The separate 'pdoc' event is handled by finder_print.m
-//! directly in AppKit, without sending the selected paths to the editor.
+//! in AppKit. By default it shows only the system panel. The opt-in mode hands
+//! the selection to the editor with its own print command, independently of 'odoc'.
 
 use craft::platform::open::IntakeSender;
 use fmv_macos_events::{Event, Inbox, Registration};
