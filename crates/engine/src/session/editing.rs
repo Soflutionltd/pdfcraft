@@ -153,6 +153,17 @@ impl Session {
         self.apply_reporting(id, edit).map(|_| ())
     }
 
+    /// Keep a synchronous preparation step undoable without turning a clean document
+    /// into unsaved work. A new, recovered or already edited file still needs saving.
+    pub(crate) fn prepare_for_viewing<T, E>(&mut self, id: DocId, prepare: impl FnOnce(&mut Self) -> Result<T, E>) -> Result<T, E> {
+        let clean = self.get(id).is_some_and(|doc| !doc.dirty);
+        let prepared = prepare(self)?;
+        if clean && let Ok(doc) = self.doc_mut(id) {
+            doc.dirty = false;
+        }
+        Ok(prepared)
+    }
+
     /// Edit a PDF ▸ Edit text: make the grouped text on `page` (0-based) editable, as one undoable
     /// [`Edit::PrepareText`], and say what it prepared, which fonts' maps it repaired and which
     /// groups it left as they were (and why). The counts are this edit's own, not a preview's.
@@ -413,7 +424,7 @@ impl Session {
         let previous = std::mem::replace(&mut editor.cos, next);
         let keys = keys_after(&edit).unwrap_or_else(|| editor.keys.clone());
         let previous_keys = std::mem::replace(&mut editor.keys, keys);
-        editor.undo.push((label, previous, previous_keys, scope));
+        editor.undo.push((label, previous, previous_keys, scope, doc.dirty));
         if editor.undo.len() > MAX_UNDO {
             editor.undo.remove(0);
         }
@@ -425,7 +436,7 @@ impl Session {
             discard_edit_callbacks(&cx);
             // Roll back: the edit produced something we cannot display.
             if let Some(ed) = doc.editor.as_mut()
-                && let Some((_, prev, keys, _)) = ed.undo.pop()
+                && let Some((_, prev, keys, ..)) = ed.undo.pop()
             {
                 ed.cos = prev;
                 ed.keys = keys;
@@ -466,19 +477,19 @@ impl Session {
     pub fn undo(&mut self, id: DocId) -> Result<Label, EditError> {
         let doc = self.doc_mut(id)?;
         let editor = doc.editor.as_mut().ok_or(EditError::NothingToUndo)?;
-        let (label, prev, keys, scope) = editor.undo.pop().ok_or(EditError::NothingToUndo)?;
+        let (label, prev, keys, scope, was_dirty) = editor.undo.pop().ok_or(EditError::NothingToUndo)?;
         let current = std::mem::replace(&mut editor.cos, prev);
         let current_keys = std::mem::replace(&mut editor.keys, keys);
-        editor.redo.push((label.clone(), current, current_keys, scope));
+        editor.redo.push((label.clone(), current, current_keys, scope, doc.dirty));
         Self::adopt_keys(doc);
         let refreshed = guard(|| Self::refresh_restored(doc, scope)).unwrap_or_else(|m| Err(EditError::Reopen(m)));
         if let Err(e) = refreshed {
             if let Some(ed) = doc.editor.as_mut()
-                && let Some((label, current, current_keys, scope)) = ed.redo.pop()
+                && let Some((label, current, current_keys, scope, _)) = ed.redo.pop()
             {
                 let prev = std::mem::replace(&mut ed.cos, current);
                 let keys = std::mem::replace(&mut ed.keys, current_keys);
-                ed.undo.push((label, prev, keys, scope));
+                ed.undo.push((label, prev, keys, scope, was_dirty));
             }
             Self::adopt_keys(doc);
             if !matches!(guard(|| Self::refresh(doc)), Ok(Ok(()))) {
@@ -487,9 +498,9 @@ impl Session {
             return Err(e);
         }
         doc.edit_notices.clear();
-        Self::sync_dirty(doc);
+        Self::sync_dirty(doc, was_dirty);
         if let Some(editor) = doc.editor.as_ref()
-            && let Some((_, previous, _, _)) = editor.redo.last()
+            && let Some((_, previous, ..)) = editor.redo.last()
         {
             sync_script_history(doc, previous, &editor.cos);
         }
@@ -503,19 +514,19 @@ impl Session {
     pub fn redo(&mut self, id: DocId) -> Result<Label, EditError> {
         let doc = self.doc_mut(id)?;
         let editor = doc.editor.as_mut().ok_or(EditError::NothingToRedo)?;
-        let (label, next, keys, scope) = editor.redo.pop().ok_or(EditError::NothingToRedo)?;
+        let (label, next, keys, scope, was_dirty) = editor.redo.pop().ok_or(EditError::NothingToRedo)?;
         let current = std::mem::replace(&mut editor.cos, next);
         let current_keys = std::mem::replace(&mut editor.keys, keys);
-        editor.undo.push((label.clone(), current, current_keys, scope));
+        editor.undo.push((label.clone(), current, current_keys, scope, doc.dirty));
         Self::adopt_keys(doc);
         let refreshed = guard(|| Self::refresh_restored(doc, scope)).unwrap_or_else(|m| Err(EditError::Reopen(m)));
         if let Err(e) = refreshed {
             if let Some(ed) = doc.editor.as_mut()
-                && let Some((label, current, current_keys, scope)) = ed.undo.pop()
+                && let Some((label, current, current_keys, scope, _)) = ed.undo.pop()
             {
                 let next = std::mem::replace(&mut ed.cos, current);
                 let keys = std::mem::replace(&mut ed.keys, current_keys);
-                ed.redo.push((label, next, keys, scope));
+                ed.redo.push((label, next, keys, scope, was_dirty));
             }
             Self::adopt_keys(doc);
             if !matches!(guard(|| Self::refresh(doc)), Ok(Ok(()))) {
@@ -524,9 +535,9 @@ impl Session {
             return Err(e);
         }
         doc.edit_notices.clear();
-        Self::sync_dirty(doc);
+        Self::sync_dirty(doc, was_dirty);
         if let Some(editor) = doc.editor.as_ref()
-            && let Some((_, previous, _, _)) = editor.undo.last()
+            && let Some((_, previous, ..)) = editor.undo.last()
         {
             sync_script_history(doc, previous, &editor.cos);
         }
@@ -536,11 +547,11 @@ impl Session {
         Ok(label)
     }
 
-    /// Unsaved when the working graph is not the last opened or saved file. Undo back to that
-    /// file is clean; undo past a later save is not, because the restored snapshot's own base
-    /// is an earlier revision.
-    pub(super) fn sync_dirty(doc: &mut Document) {
-        doc.dirty = doc.editor.as_ref().is_some_and(|e| e.unsaved_file || e.cos.is_modified() || !Arc::ptr_eq(e.cos.bytes(), &e.saved));
+    /// Automatic preparation can change the working graph without creating work to save.
+    /// That exemption belongs to this revision only. Undo past a save must still ask.
+    pub(super) fn sync_dirty(doc: &mut Document, was_dirty: bool) {
+        doc.dirty =
+            doc.editor.as_ref().is_some_and(|e| e.unsaved_file || !Arc::ptr_eq(e.cos.bytes(), &e.saved) || (was_dirty && e.cos.is_modified()));
     }
 
     /// Use the current state's password for viewing (protection edits change it).

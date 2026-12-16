@@ -1052,7 +1052,12 @@ impl PdfCraftApp {
         let skipped = found.len() - read;
         // The guard refuses a result that no longer fits its document (the user edited, or
         // redacted, while the worker was out); its reason says so.
-        match self.session.apply_ocr_checked(doc, &found, &guard) {
+        let recognized = if automatic {
+            self.session.apply_automatic_ocr_checked(doc, &found, &guard)
+        } else {
+            self.session.apply_ocr_checked(doc, &found, &guard)
+        };
+        match recognized {
             Ok(words) => {
                 if let Some(info) = self.session.get(doc).map(|d| d.info.clone())
                     && let Some(view) = self.views.iter_mut().find(|v| v.id == doc)
@@ -1368,6 +1373,38 @@ mod tests {
         app.poll_ocr(&egui::Context::default());
         assert!(label(&app).is_some(), "one undo step was added");
     }
+    #[test]
+    fn only_automatic_recognition_of_a_clean_scan_leaves_it_free_to_close() {
+        use craft::ui::dialog::UnsavedChangesDialog;
+        use craft::ui::shell::embed::CloseDecision;
+
+        let ctx = egui::Context::default();
+        for (automatic, prior_edit) in [(true, false), (false, false), (true, true)] {
+            let (mut app, jobs) = app_on_manual_jobs();
+            let id = app.active_ids().unwrap().1;
+            if prior_edit {
+                app.session.apply(id, Edit::SetInfo { key: "Title".into(), value: "Edited".into() }).unwrap();
+            }
+            app.ocr_run = Some(run_of(&app, automatic, false));
+            deliver(&app, &jobs, id, Ok(vec![one_word_page(None, Vec::new())]));
+            app.poll_ocr(&ctx);
+            assert_eq!(app.session.get(id).unwrap().can_undo(), Some("Recognize text"));
+            if automatic && !prior_edit {
+                assert!(!app.has_unsaved_work(0));
+                app.session.apply(id, Edit::SetInfo { key: "Title".into(), value: "Edited".into() }).unwrap();
+                assert!(app.has_unsaved_work(0));
+                app.session.undo(id).unwrap();
+                assert_eq!(app.close_requested(&ctx), CloseDecision::Close);
+                app.request_close_tab(&ctx, 0);
+                assert!(app.views.is_empty());
+                assert!(!app.dialogs.is_open::<UnsavedChangesDialog>());
+            } else {
+                assert_eq!(app.close_requested(&ctx), CloseDecision::Hold);
+                assert!(app.dialogs.is_open::<UnsavedChangesDialog>());
+            }
+        }
+    }
+
     /// A run's result is for the document as it was when the run started. Once the document has
     /// changed, a result of Edit's is dropped, not applied to whatever page now has its index, and
     /// the page may be judged again.

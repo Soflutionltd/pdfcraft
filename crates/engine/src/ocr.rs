@@ -1107,6 +1107,12 @@ impl Session {
         self.apply_ocr(id, found).map_err(|e| e.to_string())
     }
 
+    /// Add the text layer prepared automatically for viewing a scan. Explicit recognition
+    /// uses `apply_ocr_checked` directly and remains an edit the user is asked to save.
+    pub fn apply_automatic_ocr_checked(&mut self, id: DocId, found: &[OcrPage], guard: &OcrGuard) -> Result<usize, String> {
+        self.prepare_for_viewing(id, |session| session.apply_ocr_checked(id, found, guard))
+    }
+
     /// The editable-text output: a NEW document with the recognized words as VISIBLE text at
     /// their original boxes and no scan image — one page per source page, blank where nothing
     /// was recognized, each page the displayed size of its source. The open document is never
