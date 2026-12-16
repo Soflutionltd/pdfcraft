@@ -83,7 +83,35 @@ mod native {
 
     pub(super) fn libreoffice() -> Option<PathBuf> {
         let defaults = default_locations(&|key| std::env::var_os(key));
-        candidates(std::env::var_os("PDFCRAFT_SOFFICE"), std::env::var_os("PATH"), defaults).into_iter().find(|p| p.is_file())
+        candidates(std::env::var_os("PDFCRAFT_SOFFICE"), std::env::var_os("PATH"), defaults).into_iter().find(|p| {
+            if !p.is_file() {
+                return false;
+            }
+            #[cfg(target_os = "macos")]
+            if stale_homebrew_launcher(p) {
+                return false;
+            }
+            true
+        })
+    }
+
+    /// Removing the app in Finder can leave Homebrew's launcher in PATH. Only
+    /// skip a known wrapper with a missing target, never a failed conversion.
+    #[cfg(target_os = "macos")]
+    pub(super) fn stale_homebrew_launcher(path: &Path) -> bool {
+        let Ok(wrapper) = path.canonicalize() else { return false };
+        if !wrapper.ends_with(".homebrew-command-wrappers/soffice") || !wrapper.metadata().is_ok_and(|m| m.len() <= 4096) {
+            return false;
+        }
+        let Ok(script) = std::fs::read_to_string(wrapper) else { return false };
+        let Some((target, args)) = script.lines().nth(1).and_then(|line| line.strip_prefix("exec \"")?.split_once('"')) else {
+            return false;
+        };
+        let target = Path::new(target);
+        args.trim() == "\"$@\""
+            && target.is_absolute()
+            && target.ends_with("LibreOffice.app/Contents/MacOS/soffice")
+            && matches!(target.try_exists(), Ok(false))
     }
 
     /// Where to look, in order: the override, each `PATH` folder, then `defaults`.
@@ -386,6 +414,22 @@ mod tests {
             assert_eq!(file_url(Path::new("/tmp/a b/profile")), "file:///tmp/a%20b/profile");
             assert_eq!(file_url(Path::new(r"C:\Users\Jo Ann\profile")), "file:///C:/Users/Jo%20Ann/profile");
             assert_eq!(file_url(Path::new("/tmp/é")), "file:///tmp/%C3%A9");
+        }
+
+        #[cfg(target_os = "macos")]
+        #[test]
+        fn a_homebrew_launcher_does_not_outlive_its_app() {
+            let dir = WorkDir::new().unwrap();
+            let wrapper = dir.0.join(".homebrew-command-wrappers/soffice");
+            let target = dir.0.canonicalize().unwrap().join("LibreOffice.app/Contents/MacOS/soffice");
+            std::fs::create_dir_all(wrapper.parent().unwrap()).unwrap();
+            std::fs::write(&wrapper, format!("#!/bin/bash\nexec \"{}\"  \"$@\"\n", target.display())).unwrap();
+            let link = dir.0.join("soffice");
+            std::os::unix::fs::symlink(&wrapper, &link).unwrap();
+            assert!(stale_homebrew_launcher(&link));
+            std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+            std::fs::write(&target, b"").unwrap();
+            assert!(!stale_homebrew_launcher(&link));
         }
 
         #[test]
