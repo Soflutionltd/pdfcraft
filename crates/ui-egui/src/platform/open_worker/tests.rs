@@ -663,6 +663,68 @@ fn flagged_startup_opens_wait_for_password_ownership_before_the_first_frame() {
 }
 
 #[test]
+fn reading_a_scan_from_the_os_leaves_the_tab_and_window_free_to_close() {
+    use craft::ui::dialog::UnsavedChangesDialog;
+    use craft::ui::shell::embed::CloseDecision;
+
+    let mut rig = Rig::empty();
+    let image = craft_image_codecs::Image::from_u8(40, 60, craft_image_codecs::ChannelLayout::Rgb, [245, 245, 245].repeat(40 * 60)).unwrap();
+    let png = craft_image_codecs::encode(&image, craft_image_codecs::Format::Png, &craft_image_codecs::EncodeOptions::default()).unwrap();
+    let scan = rig.h.state().session.create_from_images(&[("page.png".into(), png)]).unwrap();
+    let file = TempFile::new("view-scan", "pdf", &scan);
+    let ctx = rig.h.ctx.clone();
+    rig.intake.open(vec![file.0.clone()]);
+    rig.h.step();
+    rig.release();
+    for _ in 0..3 {
+        rig.jobs.run_all();
+        rig.h.run_steps(2);
+    }
+    assert_eq!(rig.active_name(), Some(file.name()));
+    let app = rig.h.state_mut();
+    let doc = app.session.get(app.views[0].id).unwrap();
+    assert!(!doc.dirty, "read-only viewing recorded {:?}", doc.can_undo());
+    assert_eq!(app.close_requested(&ctx), CloseDecision::Close);
+    app.request_close_tab(&ctx, 0);
+    assert!(!app.dialogs.is_open::<UnsavedChangesDialog>());
+    assert!(app.views.is_empty());
+    assert_eq!(std::fs::read(&file.0).unwrap().as_slice(), scan.as_slice());
+}
+
+#[test]
+fn an_image_named_pdf_opens_clean_and_keeps_edits_separate_from_the_source() {
+    use craft::ui::shell::embed::CloseDecision;
+
+    let image = craft_image_codecs::Image::from_u8(40, 60, craft_image_codecs::ChannelLayout::Rgb, [245, 245, 245].repeat(40 * 60)).unwrap();
+    let jpeg = craft_image_codecs::encode(&image, craft_image_codecs::Format::Jpeg, &craft_image_codecs::EncodeOptions::default()).unwrap();
+
+    let mut rig = Rig::empty();
+    let file = TempFile::new("view-image", "pdf", &jpeg);
+    let ctx = rig.h.ctx.clone();
+    rig.intake.open(vec![file.0.clone()]);
+    rig.h.step();
+    rig.release();
+    for _ in 0..3 {
+        rig.jobs.run_all();
+        rig.h.run_steps(2);
+    }
+    assert_eq!(rig.active_name(), Some(file.name()));
+    let app = rig.h.state_mut();
+    let id = app.views[0].id;
+    let doc = app.session.get(id).unwrap();
+    assert!(doc.path.is_none(), "Save must not overwrite an image with PDF bytes");
+    assert!(!doc.dirty, "viewing an existing scan is not a user edit");
+    assert_eq!(app.close_requested(&ctx), CloseDecision::Close);
+    assert!(app.apply_edit(&ctx, pdfcraft_engine::Edit::RotatePages { pages: vec![0], degrees: 90 }));
+    assert_eq!(app.first_dirty(), Some(0));
+    app.session.undo(id).unwrap();
+    assert!(app.first_dirty().is_none());
+    app.request_close_tab(&ctx, 0);
+    assert!(app.views.is_empty());
+    assert_eq!(std::fs::read(&file.0).unwrap(), jpeg);
+}
+
+#[test]
 fn a_new_file_from_the_os_brings_the_window_forward_before_it_is_prepared() {
     let mut rig = Rig::new();
     let file = TempFile::new("os-open", "pdf", &fixture(2));

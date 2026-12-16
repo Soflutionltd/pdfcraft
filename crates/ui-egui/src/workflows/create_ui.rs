@@ -95,11 +95,20 @@ impl PdfCraftApp {
     /// worker instead ([`Self::open_converted_pdf`]), leaving this for startup and inline opens.
     pub(crate) fn open_converted(&mut self, name: &str, bytes: &[u8]) -> Option<Result<(), String>> {
         use pdfcraft_engine::SourceKind;
-        if !matches!(pdfcraft_engine::source_kind(name, bytes), Some(SourceKind::Image | SourceKind::Text | SourceKind::Office)) {
+        let kind = pdfcraft_engine::source_kind(name, bytes)?;
+        if kind == SourceKind::Pdf {
             return None;
         }
-        let created = self.session.convert_to_pdf(name, &Arc::new(bytes.to_vec())).map(|(_, pdf)| pdf);
-        Some(self.open_converted_pdf(name, created.map_err(|e| e.to_string())))
+        let created = self.session.convert_to_pdf(name, &Arc::new(bytes.to_vec())).map(|(_, pdf)| pdf).map_err(|e| e.to_string());
+        // Some scanners write image bytes under a PDF name. Wrapping them for reading
+        // is not an edit. Leave the path unset so a later Save cannot overwrite the image.
+        if kind == SourceKind::Image && Path::new(name).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("pdf")) {
+            return Some(created.and_then(|pdf| {
+                let id = self.session.open(name, None, pdf, None).map_err(|e| e.to_string())?;
+                self.show_created_tab(id)
+            }));
+        }
+        Some(self.open_converted_pdf(name, created))
     }
 
     /// Open `created`, the PDF converted from the file `name`, as a new, unsaved tab named after
@@ -111,6 +120,10 @@ impl PdfCraftApp {
     /// Open `bytes`, a PDF the app just made, as a new, unsaved tab called `name`.
     pub(crate) fn open_new_document(&mut self, name: &str, bytes: Arc<Vec<u8>>) -> Result<(), String> {
         let id = self.session.open_new(name, bytes).map_err(|e| e.to_string())?;
+        self.show_created_tab(id)
+    }
+
+    fn show_created_tab(&mut self, id: pdfcraft_engine::DocId) -> Result<(), String> {
         // The reading-colours preference is app-wide: the newly created document starts with it.
         self.session.set_reading_colors(id, self.reading_colors);
         let info = &self.session.get(id).ok_or_else(|| tl!("the new document could not be opened").to_string())?.info;
