@@ -105,6 +105,7 @@ impl Rig {
                 let host = Host::builder(AppInfo { id: "pdfcraft", name: "PdfCraft", version: "0" })
                     .jobs(host_jobs.clone())
                     .files(host_files.clone())
+                    .i18n(crate::i18n::host_catalogs())
                     .build();
                 let clipboard = Clipboard::new(SystemClipboard::new());
                 let services = AppServices::new(Wake::none(), clipboard, None, None, intake, FileWatch::new(Wake::none()).inline());
@@ -722,6 +723,35 @@ fn an_image_named_pdf_opens_clean_and_keeps_edits_separate_from_the_source() {
     app.request_close_tab(&ctx, 0);
     assert!(app.views.is_empty());
     assert_eq!(std::fs::read(&file.0).unwrap(), jpeg);
+}
+
+#[test]
+fn quitting_after_an_edit_names_the_document_in_the_interface_language() {
+    let mut rig = Rig::new();
+    let ctx = rig.h.ctx.clone();
+    let french = crate::i18n::Lang::from_code("fr").is_some();
+    if french {
+        rig.h.state_mut().set_option(&ctx, "language", "fr").unwrap();
+    }
+    rig.h.run_steps(3);
+    assert!(rig.h.state().first_dirty().is_none());
+    assert!(rig.h.state_mut().apply_edit(&ctx, pdfcraft_engine::Edit::RotatePages { pages: vec![0], degrees: 90 }));
+    rig.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Q);
+    rig.h.run_steps(4);
+    let question = if french { "avant de quitter" } else { "before quitting" };
+    for label in if french { ["Annuler", "Enregistrer"] } else { ["Cancel", "Save"] } {
+        assert!(rig.h.query_all_by_label(label).next().is_some(), "missing {label}");
+    }
+    assert!(
+        rig.h
+            .query_all_by(|n| n.label().or(n.value()).is_some_and(|label| label.contains(question) && label.contains("existing.pdf")))
+            .next()
+            .is_some()
+    );
+    rig.h.key_press(egui::Key::Escape);
+    rig.h.run_steps(3);
+    assert!(rig.h.query_all_by_label_contains(question).next().is_none());
+    assert_eq!(rig.h.state().first_dirty(), Some(0), "cancelling keeps the edit");
 }
 
 #[test]
