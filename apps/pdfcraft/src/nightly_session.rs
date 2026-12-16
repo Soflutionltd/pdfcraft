@@ -12,10 +12,21 @@ const LEASE: &str = "nightly-session.lock";
 const MAX_METADATA_BYTES: usize = 256;
 
 pub struct Session {
-    _lease: File,
+    lease: File,
     path: PathBuf,
     own_record: Vec<u8>,
     previous_unclean: bool,
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        // Release ownership before a new launch tries the lock. A descriptor
+        // inherited briefly by a child can delay an implicit unlock on close.
+        // Leave the health record to finish() so crashes are still reported.
+        if let Err(error) = self.lease.unlock() {
+            log::warn!("Failed to unlock the Nightly session lease: {error}");
+        }
+    }
 }
 
 fn regular_or_missing(path: &Path) -> io::Result<bool> {
@@ -104,7 +115,7 @@ impl Session {
         }))
         .map_err(io::Error::other)?;
         write_atomic_no_follow(&path, &own_record)?;
-        Ok(Some(Self { _lease: lease, path, own_record, previous_unclean }))
+        Ok(Some(Self { lease, path, own_record, previous_unclean }))
     }
 
     pub fn previous_unclean(&self) -> bool {
