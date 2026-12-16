@@ -1341,7 +1341,12 @@ impl Session {
         }
         edits.extend(pages);
         if !edits.is_empty() {
-            self.apply(id, Edit::Batch { label: "Run JavaScript".into(), edits })?;
+            let edit = Edit::Batch { label: "Run JavaScript".into(), edits };
+            if opening {
+                self.prepare_for_viewing(id, |session| session.apply(id, edit))?;
+            } else {
+                self.apply(id, edit)?;
+            }
         }
         // The timers the script left, the layers it turned, and how fields show (#169).
         self.after_script(id, &o, &written);

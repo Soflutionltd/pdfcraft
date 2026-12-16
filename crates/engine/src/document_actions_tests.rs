@@ -61,6 +61,29 @@ fn the_open_action_runs_once_on_opening_in_the_document_realm() {
     assert_eq!(s.run_javascript(id, "opened;", None).unwrap().result.as_deref(), Some("1"));
 }
 
+#[test]
+fn automatic_form_initialization_is_not_an_unsaved_user_edit() {
+    let bytes = form("/OpenAction << /S /JavaScript /JS (getField\\('log'\\).value = 'ready';) >>", &[]);
+    let mut session = Session::new();
+    let id = session.open("form.pdf", None, Arc::new(bytes), None).unwrap();
+    assert_eq!(log(&session, id), "ready");
+    assert!(!session.get(id).unwrap().dirty);
+    assert!(session.recovery_snapshot(id).is_none());
+    session.run_javascript(id, "getField('log').value = 'typed';", None).unwrap();
+    assert!(session.get(id).unwrap().dirty);
+    session.undo(id).unwrap();
+    assert_eq!(log(&session, id), "ready");
+    assert!(!session.get(id).unwrap().dirty);
+    session.redo(id).unwrap();
+    assert!(session.get(id).unwrap().dirty);
+    let saved = session.save_bytes(id).unwrap();
+    session.mark_saved(id, saved, None).unwrap();
+    session.undo(id).unwrap();
+    assert!(session.get(id).unwrap().dirty, "undo past a save must ask");
+    session.redo(id).unwrap();
+    assert!(!session.get(id).unwrap().dirty);
+}
+
 /// An open action chain runs in order through `/Next` (a dictionary or an array), skipping
 /// actions of other types, and a cycle in it runs each action once.
 #[test]
