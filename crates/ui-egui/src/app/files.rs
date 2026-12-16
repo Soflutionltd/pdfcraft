@@ -284,7 +284,11 @@ impl PdfCraftApp {
                         self.execute(ctx, command);
                     }
                 }
-                Err(error) => self.notify_fmt("Couldn't open {name}: {e}", &[("name", &pending.name), ("e", &error)]),
+                Err(error) => {
+                    // Office conversion errors already include the source file name.
+                    let reason = error.strip_prefix(&pending.name).and_then(|tail| tail.strip_prefix(": ")).unwrap_or(&error);
+                    self.notify_fmt("Couldn't open {name}: {e}", &[("name", &pending.name), ("e", reason)]);
+                }
             },
             open_worker::ResultKind::Prepared { bytes, result, named } => match *result {
                 Ok(prepared) => match self.finish_open(ctx, &pending.name, pending.path.clone(), bytes.len(), prepared, pending.activate) {
