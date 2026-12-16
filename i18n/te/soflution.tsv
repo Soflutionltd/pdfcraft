@@ -1,0 +1,78 @@
+# Soflution rows for PdfCraft (te): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	PdfCraft ప్లగ్-ఇన్ల గురించి…
+	Accessibility Setup Assistant…	యాక్సెస్బిలిటీ సెటప్ అసిస్టెంట్…
+	Open Recent Files	ఇటీవలి ఫైళ్ళను తెరవండి
+	All Recent Files…	ఇటీవల జరిగిన అన్ని ఫైల్లు. . .…
+	Create Blank Page	ఖాళీ పేజీని సృష్టించు
+	Combine Files	ఫైళ్ళను కలపండి
+	Save As…	సేవ్ . .…
+	Save a Copy…	ఒక కాపీని సేవ్ చేయండి…
+	Save As Other	ఇతర వంటి సేవ్
+	Edited PDF	సవరించిన PDF
+	Notes JSON	గమనికలు JSON
+	Compress a PDF File	PDF ఫైల్ను కుదించండి
+	Edited PDF…	PDF సవరించబడింది…
+	Microsoft Word	మైక్రోసాఫ్ట్ వర్డ్
+	Request E-signatures	ఇ-సిగ్నేచర్లను అభ్యర్థించండి
+	Share File	ఫైల్ షేర్
+	Advanced Search	అధునాతన శోధన
+	Document Properties…	డాక్యుమెంట్ లక్షణాలు…
+	Close File	ఫైల్ను మూసివేయి
+	Undo, Redo & More	రద్దు, Redo & మరిన్ని
+	Edit PDF	PDF ను సవరించండి
+	Add Text	వచనము జతచేయుము
+	Add Image	చిత్రాన్ని జోడించు
+	From File…	ఫైల్ నుండి. .…
+	Add Signature	సంతకం జోడించండి
+	Delete Page	పేజీని తొలగించు
+	Rotate Page (Clockwise)	రోటేట్ పేజీ (సవ్యదిశలో)
+	Rotate Page (Counterclockwise)	రోటేట్ పేజీ (కౌంటర్ సవ్యదిశలో)
+	Organize Pages	పేజీలను నిర్వహించండి
+	Prepare Form	రూపం సిద్ధం
+	Protection	రక్షణ
+	Add Password	సంకేతపదమును జతచేయుము
+	Special Characters…	ప్రత్యేక పాత్రలు. .…
+	Rotate View	రోటేట్ వ్యూ
+	Clockwise	సవ్యదిశలో
+	Counterclockwise	ఎదురుదాడి
+	Page Navigation	పేజీ నావిగేషన్
+	Previous Page	మునుపటి పేజీ
+	Next Page	తదుపరి పేజీ
+	All Tools	అన్ని ఉపకరణాలు
+	Side Panels	సైడ్ ప్యానెల్స్
+	Page Width	పేజీ వెడల్పు
+	Zoom In	జూమ్ ఇన్
+	Zoom Out	జూమ్ అవుట్
+	Use Print Production	ముద్రణ ఉత్పత్తి ఉపయోగించండి
+	Convert Colors…	రంగులను మార్చండి…
+	Open Print Production Panel	ముద్రణ ఉత్పత్తి ప్యానెల్ తెరువు
+	Reading Mode	పఠనం మోడ్
+	Full Screen Mode	పూర్తి స్క్రీన్ మోడ్
+	Right Toolbar	కుడి టూల్బార్
+	Display Theme	థీమ్ను ప్రదర్శించు
+	System	వ్యవస్థ
+	Disable the New Interface	కొత్త ఇంటర్ఫేస్ను నిలిపివేయండి
+	Tracker…	ట్రాకర్…
+	Move & Resize	తరలించు & పునఃపరిమాణం
+	Move to Main Display	ప్రధాన ప్రదర్శనకు తరలించండి
+	New Window	కొత్త విండో
+	Cascade	క్యాస్కేడ్
+	Tile	టైల్
+	How to Use the AI Assistant	AI అసిస్టెంట్ను ఎలా ఉపయోగించాలి
+	“Edit a PDF” Help	“ఒక PDF సవరించు” సహాయం
+	PdfCraft Help	PdfCraft సహాయం
+	PdfCraft Tutorials	PdfCraft ట్యుటోరియల్స్
+	What’s New in PdfCraft	PdfCraft లో కొత్త ఏమిటి
+	Manage My Account…	నా అకౌంట్ను మేనేజ్ చేయండి. . .…
+	Check for Updates	నవీకరణల కోసం తనిఖీ చేయండి
+	Read Aloud	బిగ్గరగా చదవండి
+	Export notes as JSON…	JSON వంటి ఎగుమతి గమనికలు…
+	Share File by Email	ఇమెయిల్ ద్వారా ఫైల్ భాగస్వామ్యం
+	Move window to the left	విండోను ఎడమ వైపుకు తరలించండి
+	Move window to the right	కుడి వైపు విండోను తరలించండి
+	Tile horizontally	టైల్ అడ్డంగా
+	Tile vertically	నిలువుగా టైల్
+	Export notes	ఎగుమతి గమనికలు
+	Couldn't open a new window: {e}	నేను క్రొత్త విండోను తెరవలేనుః {e}
+	Couldn't share {name}: {e}	{name}: {e} భాగస్వామ్యం కాలేదు

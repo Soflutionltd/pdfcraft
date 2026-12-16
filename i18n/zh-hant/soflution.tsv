@@ -1,0 +1,149 @@
+# Soflution rows for PdfCraft (zh-hant): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	關於 PdfCraft
+slate menu	About PdfCraft Plug-ins…	關於 PdfCraft 增效模組…
+slate menu	Preferences…	偏好設定…
+slate menu	Accessibility Setup Assistant…	輔助使用設定助理…
+slate menu	Quit	結束
+slate menu	File	檔案
+slate menu	Open…	開啟…
+slate menu	Open Recent Files	開啟最近使用的檔案
+slate menu	All Recent Files…	所有最近使用的檔案…
+slate menu	Create	建立
+slate menu	Create PDF	建立 PDF
+slate menu	Create Blank Page	建立空白頁面
+slate menu	Combine Files	合併檔案
+slate menu	Save	儲存
+slate menu	Save As…	另存新檔…
+slate menu	Save a Copy…	儲存副本…
+slate menu	Save As Other	另存為其他格式
+slate menu	Edited PDF	已編輯的 PDF
+slate menu	Notes JSON	JSON 格式備註
+slate menu	Compress a PDF File	壓縮 PDF 檔案
+slate menu	Export a PDF	轉存 PDF
+slate menu	Edited PDF…	已編輯的 PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	影像
+slate menu	Protect Using Password	使用密碼保護
+slate menu	Request E-signatures	要求電子簽名
+slate menu	Share File	分享檔案
+slate menu	Print…	列印…
+slate menu	Search	搜尋
+slate menu	Advanced Search	進階搜尋
+slate menu	Document Properties…	文件內容…
+slate menu	Close File	關閉檔案
+slate menu	Protect	保護
+slate menu	Edit	編輯
+slate menu	Cut	剪下
+slate menu	Copy	拷貝
+slate menu	Paste	貼上
+slate menu	Select All	全選
+slate menu	Undo, Redo & More	還原、重做及其他
+slate menu	Undo	還原
+slate menu	Redo	重做
+slate menu	Edit PDF	編輯 PDF
+slate menu	Add Text	新增文字
+slate menu	Add Image	新增影像
+slate menu	From File…	從檔案…
+slate menu	Add Signature	新增簽名
+slate menu	Delete Page	刪除頁面
+slate menu	Rotate Page (Clockwise)	旋轉頁面（順時針）
+slate menu	Rotate Page (Counterclockwise)	旋轉頁面（逆時針）
+slate menu	Organize Pages	組織頁面
+slate menu	Redact a PDF	塗銷 PDF
+slate menu	Scan & OCR	掃描和 OCR
+slate menu	Prepare Form	準備表單
+slate menu	Protection	安全保護
+slate menu	Add Password	新增密碼
+slate menu	Special Characters…	特殊字元…
+slate menu	Pages	頁面
+slate menu	Sign	簽署
+slate menu	Fill & Sign	填寫和簽署
+slate menu	View	檢視
+slate menu	Rotate View	旋轉檢視
+slate menu	Clockwise	順時針
+slate menu	Counterclockwise	逆時針
+slate menu	Page Navigation	頁面導覽
+slate menu	Previous Page	上一頁
+slate menu	Next Page	下一頁
+slate menu	Display	顯示
+slate menu	All Tools	所有工具
+slate menu	Side Panels	側邊面板
+slate menu	Zoom	縮放
+slate menu	Page Width	頁面寬度
+slate menu	Zoom In	放大
+slate menu	Zoom Out	縮小
+slate menu	Use Print Production	使用列印作品
+slate menu	Convert Colors…	轉換色彩…
+slate menu	Open Print Production Panel	開啟列印作品面板
+slate menu	Reading Mode	閱讀模式
+slate menu	Full Screen Mode	全螢幕模式
+slate menu	Show/Hide	顯示/隱藏
+slate menu	Right Toolbar	右側工具列
+slate menu	Display Theme	顯示主題
+slate menu	System	系統
+slate menu	Light	淺色
+slate menu	Dark	深色
+slate menu	Disable the New Interface	停用新介面
+slate menu	Read Out Loud	朗讀
+slate menu	Tracker…	追蹤程式…
+slate menu	Window	視窗
+slate menu	Fill	填滿
+slate menu	Center	置中
+slate menu	Move & Resize	移動與調整大小
+slate menu	Left	左側
+slate menu	Right	右側
+slate menu	Move to Main Display	移至主顯示器
+slate menu	New Window	新增視窗
+slate menu	Cascade	層疊
+slate menu	Tile	並排
+slate menu	Horizontal	水平
+slate menu	Vertical	垂直
+slate menu	Minimize	縮到最小
+slate menu	Help	說明
+slate menu	How to Use the AI Assistant	如何使用 AI 助理
+slate menu	“Edit a PDF” Help	「編輯 PDF」說明
+slate menu	PdfCraft Help	PdfCraft 說明
+slate menu	PdfCraft Tutorials	PdfCraft 教學
+slate menu	What’s New in PdfCraft	PdfCraft 新功能
+slate menu	Manage My Account…	管理我的帳戶…
+slate menu	Check for Updates	檢查更新
+slate menu	Read Aloud	大聲朗讀
+	About PdfCraft Plug-ins…	關於 PdfCraft 增效模組…
+	Accessibility Setup Assistant…	輔助使用設定助理…
+	All Recent Files…	所有最近使用的檔案…
+	Export notes as JSON…	將備註轉存為 JSON…
+	Share File by Email	透過電子郵件分享檔案
+	Special Characters…	特殊字元…
+	Open Print Production Panel	開啟列印作品面板
+	Right Toolbar	右側工具列
+	Disable the New Interface	停用新介面
+	Move window to the left	將視窗移到左側
+	Move window to the right	將視窗移到右側
+	Move to Main Display	移至主顯示器
+	Tile horizontally	水平並排視窗
+	Tile vertically	垂直並排視窗
+	How to Use the AI Assistant	如何使用 AI 助理
+	PdfCraft Tutorials	PdfCraft 教學
+	What’s New in PdfCraft	PdfCraft 新功能
+	Couldn't open a new window: {e}	無法開啟新視窗：{e}
+	Couldn't share {name}: {e}	無法分享 {name}：{e}
+	Couldn't read aloud: {e}	無法朗讀：{e}
+	There is no text to read aloud on these pages.	這些頁面中沒有可朗讀的文字。
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	建立日期
+	Document Tabs	文件分頁
+	Files you open show here.	你開啟的檔案會顯示在這裡。
+	Folder unavailable	無法使用資料夾
+	Last Opened	上次開啟
+	Looking for files…	正在尋找檔案…
+	No files	沒有檔案
+	Pin Folder…	釘選資料夾…
+	Pin the folders you open often.	釘選你經常開啟的資料夾。
+	Pinned Folders	已釘選的資料夾
+	Pinned folder	已釘選的資料夾
+	Recent file	最近的檔案
+	Show more	顯示更多
+	The newest {shown} of {total}	{total} 個中最新的 {shown} 個
+	Title Bar	標題列
+	Unpin {name}	取消釘選 {name}

@@ -1,0 +1,79 @@
+# Soflution rows for PdfCraft (ca): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Sobre PdfCraft Plug-ins…
+	Accessibility Setup Assistant…	Assistent de configuració d'accessibilitat…
+	Quit	Deixar de fumar
+	Open Recent Files	Obriu els fitxers recents
+	All Recent Files…	Tots Els Arxius Recents…
+	Create Blank Page	Crea una pàgina en blanc
+	Combine Files	Combinar arxius
+	Save As…	Estalvia Com…
+	Save a Copy…	Desa una còpia…
+	Save As Other	Desar Com Altres
+	Edited PDF	PDF editat
+	Notes JSON	Notes JSON
+	Compress a PDF File	Comprimir un arxiu PDF
+	Edited PDF…	PDF editat…
+	Microsoft Word	Microsoft Word
+	Request E-signatures	Sol·licitar signatures electròniques
+	Share File	Compartir Arxiu
+	Advanced Search	Cerca avançada
+	Document Properties…	Propietats del document…
+	Close File	Tanca el fitxer
+	Undo, Redo & More	Desfer, Refer i més
+	Edit PDF	Edita el PDF
+	Add Text	Afegir Text
+	Add Image	Afegeix Imatge
+	From File…	Des de l'arxiu…
+	Add Signature	Afegeix Signatura
+	Delete Page	Elimina la pàgina
+	Rotate Page (Clockwise)	Pàgina de rotació (en el sentit de les agulles del rellotge)
+	Rotate Page (Counterclockwise)	Pàgina de rotació (en sentit contrari a les agulles del rellotge)
+	Organize Pages	Organitzar Pàgines
+	Prepare Form	Preparar el formulari
+	Protection	Protecció
+	Add Password	Afegeix una contrasenya
+	Special Characters…	Personatges Especials…
+	Rotate View	Vista de rotació
+	Clockwise	En sentit horari
+	Counterclockwise	En sentit contrari a les agulles del rellotge
+	Page Navigation	Navegació per la pàgina
+	Previous Page	Pàgina anterior
+	Next Page	Pàgina següent
+	All Tools	Totes les eines
+	Side Panels	Panells laterals
+	Page Width	Amplada de pàgina
+	Zoom In	Zoom En
+	Zoom Out	Zoom Out
+	Use Print Production	Utilitzeu la producció d'impressió
+	Convert Colors…	Converteix Colors…
+	Open Print Production Panel	Panell de producció d'impressió oberta
+	Reading Mode	Mode de lectura
+	Full Screen Mode	Mode de pantalla completa
+	Show/Hide	Espectacle/Amaga
+	Right Toolbar	Barra d'eines dreta
+	Display Theme	Tema de visualització
+	Disable the New Interface	Desactiva la nova interfície
+	Read Out Loud	Llegir en veu alta
+	Tracker…	Rastrejador…
+	Move & Resize	Moure i canviar la mida
+	Move to Main Display	Mou-te a la pantalla principal
+	New Window	Nova finestra
+	Cascade	cascada
+	Tile	Rajola
+	How to Use the AI Assistant	Com utilitzar l'assistent d'IA
+	“Edit a PDF” Help	“Edita un PDF” Ajuda
+	PdfCraft Help	Ajuda PdfCraft
+	PdfCraft Tutorials	PdfCraft Tutorials
+	What’s New in PdfCraft	Què hi ha de nou a PdfCraft
+	Manage My Account…	Gestiona el meu compte…
+	Check for Updates	Comprovar si hi ha actualitzacions
+	Read Aloud	Llegir en veu alta
+	Export notes as JSON…	Notes d'exportació com JSON…
+	Share File by Email	Compartir arxiu per correu electrònic
+	Move window to the left	Mou la finestra cap a l'esquerra
+	Move window to the right	Mou la finestra cap a la dreta
+	Tile horizontally	Rajola horitzontalment
+	Tile vertically	Rajola verticalment
+	Export notes	Notes d'exportació
+	Couldn't open a new window: {e}	No s' ha pogut obrir una finestra nova: {e}

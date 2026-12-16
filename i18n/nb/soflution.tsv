@@ -1,0 +1,150 @@
+# Soflution rows for PdfCraft (nb): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	Om PdfCraft
+slate menu	About PdfCraft Plug-ins…	Om PdfCraft-plugin-moduler…
+slate menu	Preferences…	Innstillinger…
+slate menu	Accessibility Setup Assistant…	Assistent for tilgjengelighetsoppsett…
+slate menu	Quit	Avslutt
+slate menu	File	Fil
+slate menu	Open…	Åpne…
+slate menu	Open Recent Files	Åpne nylige filer
+slate menu	All Recent Files…	Alle nylige filer…
+slate menu	Create	Opprett
+slate menu	Create PDF	Opprett PDF
+slate menu	Create Blank Page	Opprett tom side
+slate menu	Combine Files	Kombiner filer
+slate menu	Save	Lagre
+slate menu	Save As…	Lagre som…
+slate menu	Save a Copy…	Lagre en kopi…
+slate menu	Save As Other	Lagre som annet
+slate menu	Edited PDF	Redigert PDF
+slate menu	Notes JSON	Notater som JSON
+slate menu	Compress a PDF File	Komprimer en PDF-fil
+slate menu	Export a PDF	Eksporter en PDF
+slate menu	Edited PDF…	Redigert PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Bilde
+slate menu	Protect Using Password	Beskytt med passord
+slate menu	Request E-signatures	Be om e-signaturer
+slate menu	Share File	Del fil
+slate menu	Print…	Skriv ut…
+slate menu	Search	Søk
+slate menu	Advanced Search	Avansert søk
+slate menu	Document Properties…	Dokumentegenskaper…
+slate menu	Close File	Lukk fil
+slate menu	Protect	Beskytt
+slate menu	Edit	Rediger
+slate menu	Cut	Klipp ut
+slate menu	Copy	Kopier
+slate menu	Paste	Lim inn
+slate menu	Select All	Merk alt
+slate menu	Undo, Redo & More	Angre, gjør om og mer
+slate menu	Undo	Angre
+slate menu	Redo	Gjør om
+slate menu	Edit PDF	Rediger PDF
+slate menu	Add Text	Legg til tekst
+slate menu	Add Image	Legg til bilde
+slate menu	From File…	Fra fil…
+slate menu	Add Signature	Legg til signatur
+slate menu	Delete Page	Slett side
+slate menu	Rotate Page (Clockwise)	Roter side (med klokken)
+slate menu	Rotate Page (Counterclockwise)	Roter side (mot klokken)
+slate menu	Organize Pages	Organiser sider
+slate menu	Redact a PDF	Sladd en PDF
+slate menu	Scan & OCR	Skann og OCR
+slate menu	Prepare Form	Klargjør skjema
+slate menu	Protection	Beskyttelse
+slate menu	Add Password	Legg til passord
+slate menu	Special Characters…	Spesialtegn…
+slate menu	Pages	Sider
+slate menu	Sign	Signer
+slate menu	Fill & Sign	Fyll ut og signer
+slate menu	View	Vis
+slate menu	Rotate View	Roter visning
+slate menu	Clockwise	Med klokken
+slate menu	Counterclockwise	Mot klokken
+slate menu	Page Navigation	Sidenavigering
+slate menu	Previous Page	Forrige side
+slate menu	Next Page	Neste side
+slate menu	Display	Visning
+slate menu	All Tools	Alle verktøy
+slate menu	Side Panels	Sidepaneler
+slate menu	Zoom	Zoom
+slate menu	Page Width	Sidebredde
+slate menu	Zoom In	Zoom inn
+slate menu	Zoom Out	Zoom ut
+slate menu	Use Print Production	Bruk trykkproduksjon
+slate menu	Convert Colors…	Konverter farger…
+slate menu	Open Print Production Panel	Åpne panelet for trykkproduksjon
+slate menu	Reading Mode	Lesemodus
+slate menu	Full Screen Mode	Fullskjermmodus
+slate menu	Show/Hide	Vis/skjul
+slate menu	Right Toolbar	Høyre verktøylinje
+slate menu	Display Theme	Visningstema
+slate menu	System	System
+slate menu	Light	Lyst
+slate menu	Dark	Mørkt
+slate menu	Disable the New Interface	Deaktiver det nye grensesnittet
+slate menu	Read Out Loud	Les høyt
+slate menu	Tracker…	Sporing…
+slate menu	Window	Vindu
+slate menu	Fill	Fyll
+slate menu	Center	Midtstill
+slate menu	Move & Resize	Flytt og endre størrelse
+slate menu	Left	Venstre
+slate menu	Right	Høyre
+slate menu	Move to Main Display	Flytt til hovedskjermen
+slate menu	New Window	Nytt vindu
+slate menu	Cascade	Overlappende
+slate menu	Tile	Side ved side
+slate menu	Horizontal	Vannrett
+slate menu	Vertical	Loddrett
+slate menu	Minimize	Minimer
+slate menu	Help	Hjelp
+slate menu	How to Use the AI Assistant	Slik bruker du AI-assistenten
+slate menu	“Edit a PDF” Help	Hjelp for «Rediger en PDF»
+slate menu	PdfCraft Help	PdfCraft-hjelp
+slate menu	PdfCraft Tutorials	PdfCraft-veiledninger
+slate menu	What’s New in PdfCraft	Nytt i PdfCraft
+slate menu	Manage My Account…	Administrer kontoen min…
+slate menu	Check for Updates	Se etter oppdateringer
+slate menu	Read Aloud	Les opp
+	About PdfCraft Plug-ins…	Om PdfCraft-plugin-moduler…
+	Accessibility Setup Assistant…	Assistent for tilgjengelighetsoppsett…
+	All Recent Files…	Alle nylige filer…
+	Export notes as JSON…	Eksporter notater som JSON…
+	Share File by Email	Del fil via e-post
+	Special Characters…	Spesialtegn…
+	Open Print Production Panel	Åpne panelet for trykkproduksjon
+	Right Toolbar	Høyre verktøylinje
+	Disable the New Interface	Deaktiver det nye grensesnittet
+	Read Out Loud	Les høyt
+	Move window to the left	Flytt vinduet til venstre
+	Move window to the right	Flytt vinduet til høyre
+	Move to Main Display	Flytt til hovedskjermen
+	Tile horizontally	Ordne vinduer vannrett
+	Tile vertically	Ordne vinduer loddrett
+	How to Use the AI Assistant	Slik bruker du AI-assistenten
+	PdfCraft Tutorials	PdfCraft-veiledninger
+	What’s New in PdfCraft	Nytt i PdfCraft
+	Couldn't open a new window: {e}	Kunne ikke åpne et nytt vindu: {e}
+	Couldn't share {name}: {e}	Kunne ikke dele {name}: {e}
+	Couldn't read aloud: {e}	Kunne ikke lese høyt: {e}
+	There is no text to read aloud on these pages.	Det er ingen tekst å lese høyt på disse sidene.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Opprettet
+	Document Tabs	Dokumentfaner
+	Files you open show here.	Filer du åpner, vises her.
+	Folder unavailable	Mappen er utilgjengelig
+	Last Opened	Sist åpnet
+	Looking for files…	Leter etter filer…
+	No files	Ingen filer
+	Pin Folder…	Fest mappe…
+	Pin the folders you open often.	Fest mappene du ofte åpner.
+	Pinned Folders	Festede mapper
+	Pinned folder	Festet mappe
+	Recent file	Nylig fil
+	Show more	Vis mer
+	The newest {shown} of {total}	De {shown} nyeste av {total}
+	Title Bar	Tittellinje
+	Unpin {name}	Løsne {name}

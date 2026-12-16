@@ -97,7 +97,6 @@ mod agent_settings;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod agents;
 mod app;
-pub(crate) mod brand;
 pub(crate) mod colour_picker;
 pub mod confined_files;
 pub(crate) mod credits_data;
@@ -366,6 +365,10 @@ pub struct PdfCraftApp {
     pub show_page_edge_shadows: bool,
     /// View ▸ Show/Hide ▸ Rulers: horizontal and vertical rulers around the page area.
     pub show_rulers: bool,
+    /// View ▸ Disable the New Interface: the framework's own Comfortable sizes, without Soflution's roomier ones.
+    pub classic_interface: bool,
+    /// View ▸ Read Out Loud: the system voice reading the document, while it speaks.
+    pub(crate) read_aloud: crate::menus::slate::ReadAloud,
     /// How far a mouse-wheel notch scrolls.
     pub scroll_speed: scroll_speed::ScrollSpeed,
     /// Preferences ▸ Invert middle-button drag: the middle button's pan or auto-scroll moves the

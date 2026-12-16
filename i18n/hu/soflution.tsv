@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (hu): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	A PdfCraft Plug-ins-ről…
+	Accessibility Setup Assistant…	Kisegítő lehetőségek beállítási asszisztens…
+	Open Recent Files	Legutóbbi fájlok megnyitása
+	All Recent Files…	Az összes legutóbbi fájl…
+	Create Blank Page	Üres oldal létrehozása
+	Combine Files	Fájlok kombinálása
+	Save As Other	Mentés, Mint Más
+	Edited PDF	Szerkesztett PDF
+	Notes JSON	Megjegyzések JSON
+	Compress a PDF File	PDF fájl tömörítése
+	Edited PDF…	Szerkesztett PDF…
+	Microsoft Word	Microsoft Word
+	Request E-signatures	E-aláírások kérése
+	Share File	Fájl megosztása
+	Advanced Search	Részletes keresés
+	Document Properties…	Dokumentum tulajdonságai…
+	Close File	Fájl bezárása
+	Undo, Redo & More	Visszavonás, ismétlés és egyebek
+	Edit PDF	PDF szerkesztése
+	Add Text	Szöveg hozzáadása
+	Add Image	Kép hozzáadása
+	From File…	A Fájlból…
+	Add Signature	Aláírás hozzáadása
+	Delete Page	Oldal törlése
+	Rotate Page (Clockwise)	Oldal Elforgatása (Az Óramutató Járásával Megfelelően)
+	Rotate Page (Counterclockwise)	Oldal elforgatása (az óramutató járásával ellentétes irányban)
+	Organize Pages	Oldalak rendszerezése
+	Prepare Form	Készítsen formanyomtatványt
+	Protection	Védelem
+	Add Password	Jelszó hozzáadása
+	Special Characters…	Különleges karakterek…
+	Rotate View	Forgatási nézet
+	Clockwise	Az óramutató járásával megegyező irányban
+	Counterclockwise	Az óramutató járásával ellentétes irányban
+	Page Navigation	Oldal Navigáció
+	All Tools	Minden Eszköz
+	Side Panels	Oldalsó panelek
+	Page Width	Oldal szélessége
+	Use Print Production	Használjon nyomtatási gyártást
+	Convert Colors…	Színek konvertálása…
+	Open Print Production Panel	Nyílt nyomtatási gyártópanel
+	Reading Mode	Olvasási mód
+	Right Toolbar	Jobb oldali eszköztár
+	Display Theme	Megjelenítési téma
+	Disable the New Interface	Tiltsa le az új interfészt
+	Tracker…	Nyomkövető…
+	Move & Resize	Áthelyezés és átméretezés
+	Move to Main Display	Ugrás a fő kijelzőre
+	How to Use the AI Assistant	Hogyan kell használni az AI asszisztenst
+	“Edit a PDF” Help	„PDF szerkesztése” Súgó
+	PdfCraft Help	PdfCraft Segítség
+	PdfCraft Tutorials	PdfCraft oktatóanyagok
+	What’s New in PdfCraft	Újdonságok a PdfCraftban
+	Manage My Account…	A Fiókom Kezelése…
+	Read Aloud	Olvasd Hangosan
+	Export notes as JSON…	Export jegyzetek JSON-ként…
+	Share File by Email	Fájl megosztása e-mailben
+	Move window to the left	Az ablak áthelyezése balra
+	Move window to the right	Az ablak mozgatása jobbra
+	Tile horizontally	Csempe vízszintesen
+	Tile vertically	Csempe függőlegesen
+	Export notes	Export megjegyzések
+	Couldn't open a new window: {e}	Új ablakot nem sikerült megnyitni: {e}
+	Couldn't share {name}: {e}	Nem sikerült megosztani {name}: {e}

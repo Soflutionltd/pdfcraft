@@ -1,0 +1,149 @@
+# Soflution rows for PdfCraft (fr): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	À propos de PdfCraft
+slate menu	About PdfCraft Plug-ins…	À propos des modules externes PdfCraft…
+slate menu	Preferences…	Préférences…
+slate menu	Accessibility Setup Assistant…	Assistant de configuration d’accessibilité…
+slate menu	Quit	Quitter
+slate menu	File	Fichier
+slate menu	Open…	Ouvrir…
+slate menu	Open Recent Files	Ouvrir les fichiers récents
+slate menu	All Recent Files…	Tous les fichiers récents…
+slate menu	Create	Créer
+slate menu	Create PDF	Créer un PDF
+slate menu	Create Blank Page	Créer une page vierge
+slate menu	Combine Files	Combiner les fichiers
+slate menu	Save	Enregistrer
+slate menu	Save As…	Enregistrer sous…
+slate menu	Save a Copy…	Enregistrer une copie…
+slate menu	Save As Other	Enregistrer sous un autre
+slate menu	Edited PDF	PDF modifié
+slate menu	Notes JSON	Notes JSON
+slate menu	Compress a PDF File	Compresser un fichier PDF
+slate menu	Export a PDF	Exporter un PDF
+slate menu	Edited PDF…	PDF modifié…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Image
+slate menu	Protect Using Password	Protéger à l’aide d’un mot de passe
+slate menu	Request E-signatures	Demander des signatures électroniques
+slate menu	Share File	Partager le fichier
+slate menu	Print…	Imprimer…
+slate menu	Search	Rechercher
+slate menu	Advanced Search	Recherche avancée
+slate menu	Document Properties…	Propriétés du document…
+slate menu	Close File	Fermer le fichier
+slate menu	Protect	Protéger
+slate menu	Edit	Édition
+slate menu	Cut	Couper
+slate menu	Copy	Copier
+slate menu	Paste	Coller
+slate menu	Select All	Tout sélectionner
+slate menu	Undo, Redo & More	Annuler, rétablir et plus encore
+slate menu	Undo	Annuler
+slate menu	Redo	Rétablir
+slate menu	Edit PDF	Modifier le PDF
+slate menu	Add Text	Ajouter du texte
+slate menu	Add Image	Ajouter une image
+slate menu	From File…	Depuis un fichier…
+slate menu	Add Signature	Ajouter une signature
+slate menu	Delete Page	Supprimer la page
+slate menu	Rotate Page (Clockwise)	Faire pivoter la page (horaire)
+slate menu	Rotate Page (Counterclockwise)	Faire pivoter la page (antihoraire)
+slate menu	Organize Pages	Organiser les pages
+slate menu	Redact a PDF	Biffer un PDF
+slate menu	Scan & OCR	Scan et OCR
+slate menu	Prepare Form	Préparer le formulaire
+slate menu	Protection	Protection
+slate menu	Add Password	Ajouter un mot de passe
+slate menu	Special Characters…	Caractères spéciaux…
+slate menu	Pages	Pages
+slate menu	Sign	Signer
+slate menu	Fill & Sign	Remplir et signer
+slate menu	View	Affichage
+slate menu	Rotate View	Faire pivoter la vue
+slate menu	Clockwise	Horaire
+slate menu	Counterclockwise	Antihoraire
+slate menu	Page Navigation	Navigation de pages
+slate menu	Previous Page	Page précédente
+slate menu	Next Page	Page suivante
+slate menu	Display	Affichage
+slate menu	All Tools	Tous les outils
+slate menu	Side Panels	Panneaux latéraux
+slate menu	Zoom	Zoom
+slate menu	Page Width	Largeur page
+slate menu	Zoom In	Zoom avant
+slate menu	Zoom Out	Zoom arrière
+slate menu	Use Print Production	Utiliser le prépresse
+slate menu	Convert Colors…	Convertir les couleurs…
+slate menu	Open Print Production Panel	Ouvrir le panneau prépresse
+slate menu	Reading Mode	Mode Lecture
+slate menu	Full Screen Mode	Mode plein écran
+slate menu	Show/Hide	Afficher/Masquer
+slate menu	Right Toolbar	Barre d’outils droite
+slate menu	Display Theme	Thème d’affichage
+slate menu	System	Système
+slate menu	Light	Clair
+slate menu	Dark	Sombre
+slate menu	Disable the New Interface	Désactiver la nouvelle interface
+slate menu	Read Out Loud	Lecture audio
+slate menu	Tracker…	Dispositif de suivi…
+slate menu	Window	Fenêtre
+slate menu	Fill	Remplir
+slate menu	Center	Centrer
+slate menu	Move & Resize	Déplacer et redimensionner
+slate menu	Left	Vers la gauche
+slate menu	Right	Vers la droite
+slate menu	Move to Main Display	Déplacer vers l’écran principal
+slate menu	New Window	Nouvelle fenêtre
+slate menu	Cascade	Cascade
+slate menu	Tile	Mosaïque
+slate menu	Horizontal	Horizontale
+slate menu	Vertical	Verticale
+slate menu	Minimize	Réduire
+slate menu	Help	Aide
+slate menu	How to Use the AI Assistant	Comment utiliser l’Assistant IA
+slate menu	“Edit a PDF” Help	Aide “Modifier un PDF”
+slate menu	PdfCraft Help	Aide PdfCraft
+slate menu	PdfCraft Tutorials	Tutoriels PdfCraft
+slate menu	What’s New in PdfCraft	Nouveautés de PdfCraft
+slate menu	Manage My Account…	Gérer mon compte…
+slate menu	Check for Updates	Rechercher les mises à jour
+slate menu	Read Aloud	Lire à voix haute
+	About PdfCraft Plug-ins…	À propos des modules externes PdfCraft…
+	Accessibility Setup Assistant…	Assistant de configuration d’accessibilité…
+	All Recent Files…	Tous les fichiers récents…
+	Export notes as JSON…	Exporter les notes en JSON…
+	Share File by Email	Partager le fichier par e-mail
+	Special Characters…	Caractères spéciaux…
+	Open Print Production Panel	Ouvrir le panneau prépresse
+	Right Toolbar	Barre d’outils droite
+	Disable the New Interface	Désactiver la nouvelle interface
+	Move window to the left	Déplacer la fenêtre vers la gauche
+	Move window to the right	Déplacer la fenêtre vers la droite
+	Move to Main Display	Déplacer vers l’écran principal
+	Tile horizontally	Mosaïque horizontale
+	Tile vertically	Mosaïque verticale
+	How to Use the AI Assistant	Comment utiliser l’Assistant IA
+	PdfCraft Tutorials	Tutoriels PdfCraft
+	What’s New in PdfCraft	Nouveautés de PdfCraft
+	Couldn't open a new window: {e}	Impossible d’ouvrir une nouvelle fenêtre : {e}
+	Couldn't share {name}: {e}	Impossible de partager {name} : {e}
+	Couldn't read aloud: {e}	Impossible de lire à voix haute : {e}
+	There is no text to read aloud on these pages.	Ces pages ne contiennent aucun texte à lire à voix haute.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Date de création
+	Document Tabs	Onglets de documents
+	Files you open show here.	Les fichiers que vous ouvrez apparaissent ici.
+	Folder unavailable	Dossier indisponible
+	Last Opened	Dernière ouverture
+	Looking for files…	Recherche de fichiers…
+	No files	Aucun fichier
+	Pin Folder…	Épingler un dossier…
+	Pin the folders you open often.	Épinglez les dossiers que vous ouvrez souvent.
+	Pinned Folders	Dossiers épinglés
+	Pinned folder	Dossier épinglé
+	Recent file	Fichier récent
+	Show more	Afficher plus
+	The newest {shown} of {total}	Les {shown} plus récents sur {total}
+	Title Bar	Barre de titre
+	Unpin {name}	Désépingler {name}

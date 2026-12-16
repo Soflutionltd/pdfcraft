@@ -1,28 +1,21 @@
-//! Home tab: recommended tools, pinned tools, recent files and pinned folders (local only, never
+//! Home tab: recommended tools, recent files and pinned folders (local only, never
 //! another app's list), on the framework's start screen.
 
 use std::cell::RefCell;
 
 use craft::behavior::IconId;
 use craft::behavior::{DisplayOrder, ItemSource, SizeHint};
-use craft::keymap::CommandRef;
 use craft::theme::TypeRole;
-use craft::theme::variant::{Tone, Variant};
-use craft::ui::buttons::{Button, IconButton};
-use craft::ui::contract::Gap;
-use craft::ui::contract::{ActivateOn, CollectionEvent, Pad, Props as _, RowAlign, Show as _, ShowCollection as _, ShowContainer as _, clicked};
-use craft::ui::display::{PictureSize, Text};
-use craft::ui::layout_components::{Row, Stack};
-use craft::ui::list::ThumbSize;
-use craft::ui::notices::Notice;
+use craft::ui::contract::{ActivateOn, CollectionEvent, Pad, Props as _, Show as _, ShowCollection as _, ShowContainer as _};
+use craft::ui::display::Text;
+use craft::ui::layout_components::Stack;
 use craft::ui::runtime::env::Env;
-use craft::ui::sections::{HeaderStrength, Section};
 use craft::ui::shell::{RecentFile, StartAction, StartPlace, StartScreen};
 use craft::ui::style::{DataColor, SurfaceKind};
-use craft::ui::tile_grid::{CaptionPlace, GridZoom, Tile, TileGrid, TilePartEvent};
+use craft::ui::tile_grid::{CaptionPlace, GridZoom, Tile, TileGrid};
 use pdfcraft_engine::catalog::{self, ToolGroup};
 
-use crate::{PdfCraftApp, brand, panels::human_size};
+use crate::{PdfCraftApp, panels::human_size};
 
 pub mod folders_ui;
 
@@ -32,10 +25,6 @@ const RECOMMENDED: [&str; 5] = ["organize", "comment", "form", "edit", "protect"
 enum Asked {
     Select(&'static str),
     Open,
-    Unpin(&'static str),
-    PinTools,
-    CloseCommunityCard,
-    Link(&'static str),
 }
 
 /// Recommended actions use the compact cards, followed by the file picker.
@@ -51,7 +40,7 @@ fn recommended_grid(ui: &mut egui::Ui, groups: &[&'static ToolGroup], asked: &Re
             if let Some(g) = groups.get(*key) {
                 let description =
                     g.sections.first().map(|s| s.items.iter().take(3).map(|i| tl!(i.label)).collect::<Vec<_>>().join(" · ")).unwrap_or_default();
-                tool_tile(g, false).accessible_name(tl!(g.label).to_string()).detail(description).summary_action(tl!("Use now").to_string())
+                tool_tile(g).accessible_name(tl!(g.label).to_string()).detail(description).summary_action(tl!("Use now").to_string())
             } else {
                 Tile::new(tl!("Open file").to_string()).icon(IconId::new("folder_open")).summary_action("")
             }
@@ -90,40 +79,14 @@ impl ItemSource<usize> for Tools {
     }
 }
 
-/// The tile of tool group `g`; `unpinnable` adds the hover action that takes it off Home.
-fn tool_tile(g: &'static ToolGroup, unpinnable: bool) -> Tile<'static> {
+/// The tile of tool group `g`.
+fn tool_tile(g: &'static ToolGroup) -> Tile<'static> {
     let hue = DataColor::new(egui::Color32::from_rgb(g.hue[0], g.hue[1], g.hue[2]));
-    let tile = Tile::new(tl!(g.label).to_string()).icon(IconId::new(g.icon)).hue(hue);
-    if unpinnable { tile.action(IconId::new("close"), CommandRef::new("home.unpin_tool")) } else { tile }
+    Tile::new(tl!(g.label).to_string()).icon(IconId::new(g.icon)).hue(hue)
 }
 
-/// A grid of the tools `groups`; a click selects a tool and, with `unpinnable`, the hover action unpins it.
-///
-/// The start page scrolls as a whole, so the grid takes the height of its rows and owns no scroll.
-fn tool_grid(ui: &mut egui::Ui, name: &str, groups: &[&'static ToolGroup], unpinnable: bool, asked: &RefCell<Vec<Asked>>) {
-    let out = TileGrid::<usize>::new(name.to_string()).activate(ActivateOn::Click).natural_height(true).show_items(
-        ui,
-        &Tools(groups.len()),
-        &mut |key, _| tool_tile(groups[*key], unpinnable),
-    );
-    for event in out.response.events {
-        match event {
-            CollectionEvent::Activate(key) => {
-                if let Some(g) = groups.get(key) {
-                    asked.borrow_mut().push(Asked::Select(g.id));
-                }
-            }
-            CollectionEvent::Item(key, TilePartEvent::Action(0)) => {
-                if let Some(g) = groups.get(key) {
-                    asked.borrow_mut().push(Asked::Unpin(g.id));
-                }
-            }
-            _ => {}
-        }
-    }
-}
-
-/// Draw the Home page: the welcome text, community card, tools, recent files and pinned folders.
+/// Draw the Home page: the welcome text, the recommended tools, the pinned folders and the recent files.
+/// Soflution: no ArtCraft community card and no Pinned Tools section (tools stay pinnable in the Tools panel).
 pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     #[cfg(not(target_arch = "wasm32"))]
     app.refresh_pinned(ui.input(|i| i.time));
@@ -139,10 +102,7 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     #[cfg(not(target_arch = "wasm32"))]
     let pinned_folders = app.pinned_folders(&Env::of(ui));
 
-    let pinned_tools: Vec<&'static ToolGroup> = app.pinned_tools.iter().filter_map(|id| catalog::group(id)).collect();
-    let recommended: Vec<&'static ToolGroup> = RECOMMENDED.iter().filter(|id| !app.is_tool_pinned(id)).filter_map(|id| catalog::group(id)).collect();
-    // Embedded mode (#2490) leaves the community card out, as closing it does.
-    let community_card = !app.community_card_closed && !app.embedded;
+    let recommended: Vec<&'static ToolGroup> = RECOMMENDED.iter().filter_map(|id| catalog::group(id)).collect();
     let asked = RefCell::new(Vec::new());
 
     // PLAN: assumed fields `recent_view: RecentView` and `recent_sort: RecentSort` on PdfCraftApp (pdf-hub-w1).
@@ -162,63 +122,12 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
             let _ = Text::new(tl!("Welcome to PdfCraft").to_string()).role(TypeRole::Display).show(ui);
             let _ = Text::new(tl!("An open-source PDF workbench — local, private, and scriptable.").to_string()).show(ui);
         });
-    if community_card {
-        screen = screen.section(StartPlace::BeforeRecent, |ui, _| {
-            Stack::new().label(tl!("Join the ArtCraft community")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Roomy).show(ui, |ui, _| {
-                Row::new().fill_width().align(RowAlign::SpaceBetween).show(ui, |ui, _| {
-                    Row::new().show(ui, |ui, _| {
-                        brand::mark(ui, PictureSize::Thumb(ThumbSize::Medium));
-                        let _ = Text::new(tl!("Join the ArtCraft community").to_string()).role(TypeRole::Heading).show(ui);
-                    });
-                    if clicked(&IconButton::new(IconId::new("close")).id_salt("community-close").label(tl!("Close")).show(ui)) {
-                        asked.borrow_mut().push(Asked::CloseCommunityCard);
-                    }
-                });
-                let _ = Text::new(tl!("Get help, share feedback and follow development on Discord.").to_string()).show(ui);
-                Row::new().wrap(true).show(ui, |ui, _| {
-                    for (i, link) in pdfcraft_engine::links::LINKS.iter().enumerate() {
-                        let label = if i == 0 { tl!("Join our Discord") } else { tl!(link.label) };
-                        let variant = if i == 0 { craft::theme::Variant::PRIMARY } else { craft::theme::Variant::SECONDARY };
-                        if clicked(&Button::new(label.to_string()).variant(variant).icon(IconId::new(link.icon)).show(ui)) {
-                            asked.borrow_mut().push(Asked::Link(link.command));
-                        }
-                    }
-                });
-            });
-        });
-    }
     screen = screen
         .section(StartPlace::BeforeRecent, |ui, _| {
             Stack::new().label(tl!("Recommended tools")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Roomy).show(ui, |ui, _| {
                 let _ = Text::new(tl!("Recommended tools").to_string()).role(TypeRole::Heading).show(ui);
                 recommended_grid(ui, &recommended, &asked);
             });
-        })
-        .section(StartPlace::BeforeRecent, |ui, _| {
-            // The heading is the page's, with "Pin a tool…" at its end, as the framework's own sections show theirs.
-            let _ = Section::fixed(tl!("Pinned Tools").to_string())
-                .strength(HeaderStrength::Heading)
-                .quiet_header()
-                .header_gap(Gap::Section)
-                .controls(|ui, _| {
-                    if Button::new(tl!("Pin a tool…").to_string())
-                        .id_salt("pin-a-tool")
-                        .variant(Variant::GHOST)
-                        .icon(IconId::new("pin"))
-                        .show(ui)
-                        .clicks
-                        > 0
-                    {
-                        asked.borrow_mut().push(Asked::PinTools);
-                    }
-                })
-                .show(ui, |ui, _| {
-                    if pinned_tools.is_empty() {
-                        let _ = Notice::new(Tone::Neutral, tl!("Pin your favorite tools here for quick access.").to_string()).show(ui);
-                    } else {
-                        tool_grid(ui, tl!("Pinned Tools"), &pinned_tools, true, &asked);
-                    }
-                });
         })
         .section(StartPlace::AfterSections, |ui, _| {
             let _ = Text::new(tl!("Privacy").to_uppercase()).role(TypeRole::Label).show(ui);
@@ -258,13 +167,6 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         match ask {
             Asked::Select(id) => app.select_tool(ui.ctx(), id),
             Asked::Open => app.open_dialog(),
-            Asked::Unpin(id) => app.unpin_tool(id),
-            // PLAN: assumed `PdfCraftApp::open_pin_tools(&mut self)` (pdf-dialogs-w9).
-            Asked::PinTools => app.open_pin_tools(),
-            Asked::CloseCommunityCard => app.community_card_closed = true,
-            Asked::Link(id) => {
-                app.execute(ui.ctx(), id);
-            }
         }
     }
 }

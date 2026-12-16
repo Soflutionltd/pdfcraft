@@ -1,0 +1,66 @@
+# Soflution rows for PdfCraft (cs): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	O PdfCraft Pluginy…
+	Accessibility Setup Assistant…	Asistent pro nastavení přístupnosti…
+	Open Recent Files	Otevření Posledních Souborů
+	All Recent Files…	Všechny Nedávné Soubory…
+	Create Blank Page	Vytvořit prázdnou stránku
+	Combine Files	Kombinovat soubory
+	Save As Other	Ušetřete Jako Ostatní
+	Edited PDF	Upraveno PDF
+	Notes JSON	Poznámky JSON
+	Compress a PDF File	Komprimovat soubor PDF
+	Edited PDF…	Upraveno PDF…
+	Microsoft Word	aplikace Microsoft Word
+	Request E-signatures	Zaslat E-podpisy
+	Share File	Sdílet soubor
+	Advanced Search	Rozšířené vyhledávání
+	Document Properties…	Vlastnosti dokumentu…
+	Close File	Zavřít soubor
+	Undo, Redo & More	Zpět, Redo a další
+	Edit PDF	Upravit PDF
+	Add Text	Přidat text
+	Add Image	Přidat obrázek
+	From File…	Ze Souboru…
+	Add Signature	Přidat podpis
+	Delete Page	Odstranit stránku
+	Rotate Page (Clockwise)	Otočit stránku (ve směru hodinových ručiček)
+	Rotate Page (Counterclockwise)	Otočit stránku (Counterclockwise)
+	Organize Pages	Organizovat stránky
+	Prepare Form	Připravte formulář
+	Protection	Ochrana
+	Add Password	Přidat heslo
+	Special Characters…	Speciální postavy…
+	Rotate View	Otočit zobrazení
+	Clockwise	Ve směru hodinových ručiček
+	Counterclockwise	Proti směru hodinových ručiček
+	Page Navigation	Page Navigace
+	All Tools	Všechny nástroje
+	Side Panels	Boční panely
+	Page Width	Šířka stránky
+	Use Print Production	Použití tiskové výroby
+	Convert Colors…	Převést barvy…
+	Open Print Production Panel	Otevřete panel pro výrobu tisku
+	Reading Mode	Režim čtení
+	Right Toolbar	Pravý panel nástrojů
+	Display Theme	Zobrazit téma
+	Disable the New Interface	Zakázat nové rozhraní
+	Tracker…	Sledovač…
+	Move & Resize	Přesunout a změnit velikost
+	Move to Main Display	Přesunout na hlavní displej
+	How to Use the AI Assistant	Jak používat AI Assistant
+	“Edit a PDF” Help	Nápověda „Upravit PDF“
+	PdfCraft Help	Nápověda PdfCraft
+	PdfCraft Tutorials	PdfCraft Výukové programy
+	What’s New in PdfCraft	Co je nového v PdfCraft
+	Manage My Account…	Spravujte Můj Účet…
+	Read Aloud	Čtěte nahlas
+	Export notes as JSON…	Exportní poznámky jako JSON…
+	Share File by Email	Sdílet soubor e-mailem
+	Move window to the left	Přesunout okno doleva
+	Move window to the right	Přesunout okno doprava
+	Tile horizontally	Dlaždice horizontálně
+	Tile vertically	Dlaždice svisle
+	Export notes	Exportní poznámky
+	Couldn't open a new window: {e}	Nelze otevřít nové okno: {e}
+	Couldn't share {name}: {e}	Nemohu sdílet {name}: {e}

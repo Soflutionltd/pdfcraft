@@ -1,0 +1,65 @@
+# Soflution rows for PdfCraft (el): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	Σχετικά με το PdfCraft Plug-ins…
+	Accessibility Setup Assistant…	Βοηθός ρύθμισης προσβασιμότητας…
+	Open Recent Files	Ανοιχτά Πρόσφατα Αρχεία
+	All Recent Files…	Όλα τα πρόσφατα αρχεία…
+	Create Blank Page	Δημιουργία Κενού σελίδας
+	Combine Files	Συνδυάστε τα αρχεία
+	Save As Other	Αποθηκεύστε Ως Άλλο
+	Edited PDF	Επεξεργασμένο PDF
+	Notes JSON	Σημειώσεις JSON
+	Compress a PDF File	Συμπίεση αρχείου PDF
+	Edited PDF…	Επεξεργασμένο PDF…
+	Microsoft Word	Microsoft Word
+	Request E-signatures	Ζητήστε ΕΟ-υπογραφές
+	Share File	Αρχείο μετοχών
+	Advanced Search	Προηγμένη Αναζήτηση
+	Document Properties…	Ακίνητα εγγράφων…
+	Close File	Κλείσιμο Αρχείο
+	Undo, Redo & More	Undo, Redo & Περισσότερα
+	Edit PDF	Επεξεργασία PDF
+	Add Text	Προσθήκη κειμένου
+	Add Image	Προσθήκη εικόνας
+	From File…	Από Το Αρχείο…
+	Add Signature	Προσθήκη Υπογραφής
+	Delete Page	Διαγραφή Σελίδα
+	Rotate Page (Clockwise)	Περιστρεφόμενη σελίδα (Clockwise)
+	Rotate Page (Counterclockwise)	Περιστρεφόμενη Σελίδα (Αντικοπικά)
+	Organize Pages	Οργανώστε Σελίδες
+	Prepare Form	Προετοιμαστείτε Φόρμα
+	Protection	Προστασία
+	Add Password	Προσθήκη κωδικού πρόσβασης
+	Special Characters…	Ειδικοί Χαρακτήρες…
+	Rotate View	Περιστρεφόμενη Θέα
+	Clockwise	Δεξιόστροφα
+	Counterclockwise	Αντιπλημμυρικά
+	Page Navigation	Πλοήγηση σελίδας
+	All Tools	Όλα Τα Εργαλεία
+	Side Panels	Πλευρικά Πάνελ
+	Page Width	Πλάτος σελίδας
+	Use Print Production	Χρήση Παραγωγή Εκτύπωσης
+	Convert Colors…	Μετατροπή Χρωμάτων…
+	Open Print Production Panel	Εναρκτήριο πάνελ παραγωγής εκτυπώσεων
+	Reading Mode	Λειτουργία ανάγνωσης
+	Right Toolbar	Δεξιά Toolbar
+	Display Theme	Θέμα Εμφάνισης
+	Disable the New Interface	Απενεργοποιήστε τη νέα διεπαφή
+	Tracker…	Ιχνηλατητής…
+	Move & Resize	Κίνηση & Υψόμετρο
+	Move to Main Display	Μετακίνηση στην κύρια επίδειξη
+	How to Use the AI Assistant	Πώς να χρησιμοποιήσετε τον Βοηθό AI
+	“Edit a PDF” Help	“Επεξεργασία ενός PDF” Βοήθεια
+	PdfCraft Help	Βοήθεια PdfCraft
+	PdfCraft Tutorials	PdfCraft Tutorials
+	What’s New in PdfCraft	Τι νέο υπάρχει στο PdfCraft
+	Manage My Account…	Διαχειριστείτε Το Λογαριασμό Μου…
+	Read Aloud	Διαβάστε Συγγνώμη
+	Export notes as JSON…	Εξαγωγικά σημειώματα ως JSON…
+	Share File by Email	Αρχείο Share από Email
+	Move window to the left	Μετακινήστε το παράθυρο προς τα αριστερά
+	Move window to the right	Μετακινήστε το παράθυρο στα δεξιά
+	Tile horizontally	Τα πλακίδιο οριζόντια
+	Tile vertically	Ταλάντημα κάθετα
+	Export notes	Χαρτονομίσματα εξαγωγής
+	Couldn't open a new window: {e}	Δεν θα μπορούσε να ανοίξει ένα νέο παράθυρο: {e}

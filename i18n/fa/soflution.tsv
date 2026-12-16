@@ -1,0 +1,69 @@
+# Soflution rows for PdfCraft (fa): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	About PdfCraft Plug-ins…	درباره PdfCraft پلاگین در…
+	Accessibility Setup Assistant…	دستیار راه اندازی دسترسی…
+	Quit	ترک
+	Open Recent Files	باز کردن فایل های اخیر
+	All Recent Files…	تمام فایل های اخیر…
+	Create PDF	ایجاد PDF
+	Create Blank Page	ایجاد صفحه خالی
+	Combine Files	ترکیب فایل ها
+	Save As Other	ذخیره به عنوان دیگر
+	Edited PDF	PDF ویرایش شده
+	Notes JSON	یادداشت ها JSON
+	Compress a PDF File	فشرده سازی یک فایل PDF
+	Edited PDF…	ویرایش PDF…
+	Microsoft Word	مایکروسافت ورد
+	Request E-signatures	درخواست امضای الکترونیکی
+	Share File	اشتراک گذاری فایل
+	Advanced Search	جستجوی پیشرفته
+	Document Properties…	اسناد خواص…
+	Close File	بستن فایل
+	Undo, Redo & More	Undo، Redo و بیشتر
+	Edit PDF	ویرایش PDF
+	Add Text	اضافه کردن متن
+	Add Image	اضافه کردن تصویر
+	From File…	از فایل…
+	Add Signature	اضافه کردن امضا
+	Delete Page	حذف صفحه
+	Rotate Page (Clockwise)	صفحه چرخش (ساعت در حال وقوع)
+	Rotate Page (Counterclockwise)	صفحه چرخش (در جهت عقربه های ساعت)
+	Organize Pages	سازماندهی صفحات
+	Prepare Form	فرم آماده سازی
+	Protection	حفاظت
+	Add Password	اضافه کردن رمز عبور
+	Special Characters…	شخصیت های ویژه…
+	Rotate View	Rotate View
+	Clockwise	جهت عقربه های ساعت
+	Counterclockwise	در برابر صنف
+	Page Navigation	ناوبری صفحه
+	All Tools	همه ابزارها
+	Side Panels	پنل های جانبی
+	Page Width	عرض صفحه
+	Use Print Production	استفاده از تولید چاپ
+	Convert Colors…	تبدیل رنگ ها…
+	Open Print Production Panel	پنل تولید چاپ باز
+	Reading Mode	حالت خواندن
+	Show/Hide	نمایش/پنهان
+	Right Toolbar	نوار ابزار درست
+	Display Theme	تم نمایش
+	Disable the New Interface	غیرفعال کردن رابط جدید
+	Read Out Loud	با صدای بلند بخوانید
+	Tracker…	ردیاب…
+	Move & Resize	حرکت و تغییر اندازه
+	Move to Main Display	حرکت به صفحه اصلی
+	How to Use the AI Assistant	نحوه استفاده از دستیار هوش مصنوعی
+	“Edit a PDF” Help	“ویرایش یک PDF”
+	PdfCraft Help	PdfCraft کمک
+	PdfCraft Tutorials	آموزش های PdfCraft
+	What’s New in PdfCraft	چه چیزی در PdfCraft جدید است
+	Manage My Account…	مدیریت حساب من…
+	Read Aloud	با صدای بلند بخوانید
+	Export notes as JSON…	یادداشت های صادرات به عنوان JSON…
+	Share File by Email	اشتراک گذاری فایل از طریق ایمیل
+	Move window to the left	حرکت پنجره به سمت چپ
+	Move window to the right	حرکت پنجره به سمت راست
+	Tile horizontally	کاشی به صورت افقی
+	Tile vertically	کاشی عمودی
+	Export notes	یادداشت های صادراتی
+	Couldn't open a new window: {e}	نتوانست پنجره جدیدی را باز کند: {e}

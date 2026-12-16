@@ -8,13 +8,14 @@
 //! (`commands::catalog`), fired once per click, whichever bar it came from.
 
 use craft::keymap::{Key, Mods};
-use craft::menu::{Chord, CommandRef, Document, Gate, Item, ItemRole, ItemState, Layout, LayoutOptions, Menu, MenuBar, MenuRole, Node, Target};
+use craft::menu::{Chord, CommandRef, Document, Gate, Item, ItemState, Layout, LayoutOptions, MenuBar, Node, Target};
 use craft::ui::runtime::commands::{FireSource, fire, resolve};
 use pdfcraft_engine::catalog::{Availability, TOOL_GROUPS};
 use pdfcraft_engine::commands::{self, Shortcut};
 
 use crate::{PdfCraftApp, RightPanel};
 
+pub(crate) mod slate;
 pub(super) mod tab_context;
 
 /// The app's name in the menus the layouts write (About, Hide, Quit).
@@ -95,61 +96,8 @@ const TITLES: &[&str] = &[
 /// Separator.
 const SEP: &str = "---";
 
-const FILE: &[&str] = &[
-    "create.blank",
-    "file.open",
-    "file.open_recent",
-    "file.pin_folder",
-    SEP,
-    "page.combine",
-    SEP,
-    "file.save",
-    "file.save_as",
-    "file.revert",
-    SEP,
-    "file.close",
-    "file.close_all",
-    SEP,
-    "optimize.reduce",
-    "optimize.advanced",
-    SEP,
-    "file.properties",
-    "file.word_count",
-    SEP,
-    "print.dialog",
-    QUIT,
-];
-const CREATE: &[&str] = &["create.file", "create.multiple", "create.multiple_separate", "create.images", "create.clipboard"];
 const EXPORT: &[&str] = &["export.docx", "export.pptx", "export.rtf", "export.html", "export.text", SEP, "export.image", "export.all_images"];
 const PROTECT: &[&str] = &["protect.password", "protect.remove", "protect.unlock", SEP, "protect.properties"];
-const EDIT: &[&str] = &[
-    "edit.undo",
-    "edit.redo",
-    SEP,
-    CUT,
-    "edit.copy",
-    PASTE,
-    DELETE,
-    SEP,
-    "comment.copy",
-    "comment.paste",
-    SEP,
-    SELECT_ALL,
-    SEP,
-    "edit.find",
-    "edit.replace",
-    "edit.advanced_search",
-    SEP,
-    "edit.column_select",
-    "edit.snapshot",
-    SEP,
-    "edit.attach",
-    "form.clear",
-    SEP,
-    "app.preferences",
-];
-const ZOOM: &[&str] = &[ACTUAL_SIZE, PAGE_LEVEL, FIT_WIDTH, FIT_HEIGHT, "view.fit_visible", SEP, ZOOM_IN, ZOOM_OUT, SEP, "view.marquee_zoom"];
-const NAVIGATION: &[&str] = &["view.focus_page_input", SEP, "view.previous_view", "view.next_view"];
 const DISPLAY: &[&str] = &[
     "view.layout.single",
     "view.layout.two_up",
@@ -162,10 +110,6 @@ const DISPLAY: &[&str] = &[
     "view.fit_one_page",
 ];
 const THEMES: &[&str] = &["view.theme.system", "view.theme.light", "view.theme.dark"];
-const SHOW_HIDE: &[&str] = &["view.rulers"];
-const PANES: &[&str] = &["view.side_panel", "view.tools_pane", "view.split"];
-const PANE_COMMANDS: &[&str] = &["comment.list", "form.fields", "ui.dock.reset"];
-const MODES: &[&str] = &["view.full_screen", "view.full_screen_with_menu_bar", "view.read_mode", crate::viewer_prefs::TOGGLE];
 const PAGES: &[&str] = &[
     "page.organize",
     SEP,
@@ -218,40 +162,12 @@ const SIGN: &[&str] = &[
     "sign.panel",
 ];
 const WINDOW: &[&str] = &["view.next_tab", "view.previous_tab"];
-const HELP: &[&str] =
-    &["help.shortcuts", SEP, "help.app_page", "help.github", "help.website", "help.discord", SEP, "help.check_updates", SEP, "help.about"];
 
 /// Where the menu bar lists command `id`: the English titles of its menu and submenu, top menu first,
 /// as [`MenuBar`] builds them. The shortcuts window groups its rows by them. `None` for a command
 /// the bar lists by something other than its id (tools, documents, side panels) or not at all.
 pub(crate) fn menu_path(id: &str) -> Option<&'static [&'static str]> {
-    const PLACES: &[(&[&str], &[&str])] = &[
-        (FILE, &["File"]),
-        (CREATE, &["File", "Create"]),
-        (EXPORT, &["File", "Export"]),
-        (PROTECT, &["File", "Protect"]),
-        (EDIT, &["Edit"]),
-        (PAGES, &["Edit", "Pages"]),
-        (SIGN, &["Sign"]),
-        (WINDOW, &["Window"]),
-        (HELP, &["Help"]),
-        (ZOOM, &["View", "Zoom"]),
-        (&[ROTATE_CW, ROTATE_CCW], &["View", "Rotate view"]),
-        (NAVIGATION, &["View", "Page navigation"]),
-        (DISPLAY, &["View", "Page display"]),
-        (PANES, &["View"]),
-        (PANE_COMMANDS, &["View"]),
-        (MODES, &["View"]),
-        (THEMES, &["View", "Display theme"]),
-        (&["view.palette"], &["View"]),
-    ];
-    if id == SEP {
-        return None;
-    }
-    if FILL.iter().any(|(fill, _)| *fill == id) {
-        return Some(&["Sign", "Fill & Sign"]);
-    }
-    PLACES.iter().find(|(ids, _)| ids.contains(&id)).map(|(_, path)| *path)
+    slate::path(id)
 }
 
 /// A registry shortcut as a craft-keymap chord: `command` is ⌘ (Ctrl elsewhere) and `mac_ctrl`
@@ -273,6 +189,9 @@ fn english_label(command: &CommandRef) -> Option<String> {
     if let Some((_, label, _)) = extra(&command.id) {
         return Some((*label).to_owned());
     }
+    if let Some(label) = slate::english(&command.id) {
+        return Some(label.to_owned());
+    }
     FILL.iter().find(|(id, _)| *id == command.id).map(|(_, label)| (*label).to_owned())
 }
 
@@ -280,9 +199,11 @@ fn english_label(command: &CommandRef) -> Option<String> {
 fn name_in_english(nodes: &mut [Node]) {
     for node in nodes {
         match node {
-            Node::Item(item) => item.english = english_label(&item.command),
+            Node::Item(item) if item.english.is_none() => item.english = english_label(&item.command),
             Node::Submenu { label, english, children, .. } => {
-                *english = TITLES.iter().find(|t| tl!(t) == label.as_str()).map(|t| (*t).to_owned());
+                if english.is_none() {
+                    *english = TITLES.iter().find(|t| tl!(t) == label.as_str()).map(|t| (*t).to_owned());
+                }
                 name_in_english(children);
             }
             _ => {}
@@ -319,115 +240,18 @@ pub(crate) fn text_editing(ctx: &egui::Context) -> bool {
 }
 
 impl PdfCraftApp {
-    /// The app's menus for this frame, before the platform layout: every item's label, shortcut,
-    /// enabled and checked state follow the item's command (`commands::catalog::command_input`). A
-    /// modal dialog doesn't grey anything here; the command gate there does.
+    /// The app's menus for this frame, before the platform layout, laid out as Slate's ([`slate`]):
+    /// every item's label, shortcut, enabled and checked state follow the item's command
+    /// (`commands::catalog::command_input`). A modal dialog doesn't grey anything here; the command
+    /// gate there does.
     pub fn menu_bar(&self, ctx: &egui::Context) -> MenuBar {
-        let mac = crate::commands::mac_shortcuts(ctx);
-        let mut used: Vec<&str> = Vec::new();
-        let list = |ids: &[&'static str], used: &mut Vec<&'static str>| -> Vec<Node> {
-            ids.iter()
-                .map(|&id| {
-                    if id == SEP {
-                        return Node::Separator;
-                    }
-                    used.push(id);
-                    self.menu_item(id, None, mac)
-                })
-                .collect()
-        };
-        let mut file = {
-            let mut nodes = Vec::new();
-            for node in list(FILE, &mut used) {
-                // Open Recent is the live recent list; Create, Export and Protect follow Combine,
-                // Optimize and Close.
-                let recent = matches!(&node, Node::Item(it) if it.command.id == "file.open_recent");
-                if recent {
-                    nodes.push(self.recent_menu(mac));
-                    continue;
-                }
-                let after = match &node {
-                    Node::Item(it) => it.command.id.clone(),
-                    _ => String::new(),
-                };
-                nodes.push(node);
-                match after.as_str() {
-                    "page.combine" => nodes.push(Node::submenu(tl!("Create"), list(CREATE, &mut used))),
-                    "optimize.advanced" => {
-                        nodes.push(Node::submenu(tl!("Export"), list(EXPORT, &mut used)));
-                        nodes.push(Node::Separator);
-                        nodes.push(Node::submenu(tl!("Protect"), list(PROTECT, &mut used)));
-                    }
-                    _ => {}
-                }
-            }
-            nodes
-        };
-        // Edit ▸ Pages follows Select All.
-        let mut edit = Vec::new();
-        for node in list(EDIT, &mut used) {
-            let select_all = matches!(&node, Node::Item(it) if it.command.id == SELECT_ALL);
-            edit.push(node);
-            if select_all {
-                edit.push(Node::submenu(tl!("Pages"), list(PAGES, &mut used)));
-            }
-        }
-        let mut sign = vec![Node::submenu(
-            tl!("Fill & Sign"),
-            FILL.iter()
-                .map(|&(id, label)| {
-                    used.push(id);
-                    self.menu_item(id, Some(tl!(label)), mac)
-                })
-                .collect(),
-        )];
-        sign.extend(list(SIGN, &mut used));
-        let window = list(WINDOW, &mut used);
-        let mut help = list(HELP, &mut used);
-        let mut view = vec![
-            Node::submenu(tl!("Zoom"), list(ZOOM, &mut used)),
-            Node::submenu(tl!("Rotate view"), list(&[ROTATE_CW, ROTATE_CCW], &mut used)),
-            Node::submenu(tl!("Page navigation"), list(NAVIGATION, &mut used)),
-            Node::submenu(tl!("Page display"), list(DISPLAY, &mut used)),
-            Node::submenu(tl!("Show/Hide"), list(SHOW_HIDE, &mut used)),
-            Node::Separator,
-        ];
-        view.extend(list(PANES, &mut used));
-        view.push(Node::submenu(
-            tl!("Side panels"),
-            PANELS
-                .iter()
-                .map(|(_, name, label)| {
-                    Item::new(CommandRef::with_params(PANEL, serde_json::json!({ "panel": name })), tl!(label)).radio(false).into()
-                })
-                .collect(),
-        ));
-        view.extend(list(PANE_COMMANDS, &mut used));
-        view.push(Node::Separator);
-        view.extend(list(MODES, &mut used));
-        view.push(Node::submenu(tl!("Display theme"), list(THEMES, &mut used)));
-        view.push(Node::Separator);
-        view.push(Node::submenu(tl!("Tools"), self.tools_menu(&used, mac)));
-        view.extend(list(&["view.palette"], &mut used));
-        for nodes in [&mut file, &mut edit, &mut view, &mut sign, &mut help] {
-            craft::menu::tidy(nodes);
-        }
-        let mut bar = MenuBar::new(vec![
-            Menu::new(tl!("File"), file).role(MenuRole::File),
-            Menu::new(tl!("Edit"), edit).role(MenuRole::Edit),
-            Menu::new(tl!("View"), view).role(MenuRole::View),
-            Menu::new(tl!("Sign"), sign),
-            Menu::new(tl!("Window"), window).role(MenuRole::Window),
-            Menu::new(tl!("Help"), help).role(MenuRole::Help),
-        ])
-        .documents(self.menu_documents());
+        let mut bar = self.slate_menu_bar(ctx);
         for menu in &mut bar.menus {
-            menu.english = TITLES.iter().find(|t| tl!(t) == menu.title.as_str()).map(|t| (*t).to_owned());
+            if menu.english.is_none() {
+                menu.english = TITLES.iter().find(|t| tl!(t) == menu.title.as_str()).map(|t| (*t).to_owned());
+            }
             name_in_english(&mut menu.children);
         }
-        bar.tag_item(&CommandRef::new("help.about"), ItemRole::About);
-        bar.tag_item(&CommandRef::new("app.preferences"), ItemRole::Settings);
-        bar.tag_item(&CommandRef::new(QUIT), ItemRole::Quit);
         bar
     }
 
@@ -635,7 +459,11 @@ mod tests {
         for it in items {
             let id = it.command.id.as_str();
             assert!(
-                commands::command(id).is_some() || extra(id).is_some() || [PANEL, DOCUMENT].contains(&id) || Builtin::of(&it.command).is_some(),
+                commands::command(id).is_some()
+                    || extra(id).is_some()
+                    || slate::owns(id)
+                    || [PANEL, DOCUMENT].contains(&id)
+                    || Builtin::of(&it.command).is_some(),
                 "{id} runs something"
             );
         }
@@ -649,7 +477,7 @@ mod tests {
         for (i, name) in ["one.pdf", "two.pdf"].into_iter().enumerate() {
             assert_eq!(item(&bar, &CommandRef::with_params("file.open_recent", serde_json::json!({ "index": i }))).label, name);
         }
-        let window = bar.menu(MenuRole::Window).unwrap();
+        let window = bar.menu(craft::menu::MenuRole::Window).unwrap();
         let documents: Vec<&str> = window
             .children
             .iter()

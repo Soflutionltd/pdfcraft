@@ -1,0 +1,150 @@
+# Soflution rows for PdfCraft (ko): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	PdfCraft 정보
+slate menu	About PdfCraft Plug-ins…	PdfCraft 플러그인 정보…
+slate menu	Preferences…	환경 설정…
+slate menu	Accessibility Setup Assistant…	접근성 설정 도우미…
+slate menu	Quit	종료
+slate menu	File	파일
+slate menu	Open…	열기…
+slate menu	Open Recent Files	최근 파일 열기
+slate menu	All Recent Files…	모든 최근 파일…
+slate menu	Create	만들기
+slate menu	Create PDF	PDF 만들기
+slate menu	Create Blank Page	빈 페이지 만들기
+slate menu	Combine Files	파일 결합
+slate menu	Save	저장
+slate menu	Save As…	다른 이름으로 저장…
+slate menu	Save a Copy…	사본 저장…
+slate menu	Save As Other	기타 형식으로 저장
+slate menu	Edited PDF	편집된 PDF
+slate menu	Notes JSON	주석 JSON
+slate menu	Compress a PDF File	PDF 파일 압축
+slate menu	Export a PDF	PDF 내보내기
+slate menu	Edited PDF…	편집된 PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	이미지
+slate menu	Protect Using Password	암호를 사용하여 보호
+slate menu	Request E-signatures	전자 서명 요청
+slate menu	Share File	파일 공유
+slate menu	Print…	인쇄…
+slate menu	Search	검색
+slate menu	Advanced Search	고급 검색
+slate menu	Document Properties…	문서 속성…
+slate menu	Close File	파일 닫기
+slate menu	Protect	보호
+slate menu	Edit	편집
+slate menu	Cut	잘라내기
+slate menu	Copy	복사
+slate menu	Paste	붙여넣기
+slate menu	Select All	모두 선택
+slate menu	Undo, Redo & More	실행 취소, 다시 실행 및 기타
+slate menu	Undo	실행 취소
+slate menu	Redo	다시 실행
+slate menu	Edit PDF	PDF 편집
+slate menu	Add Text	텍스트 추가
+slate menu	Add Image	이미지 추가
+slate menu	From File…	파일에서…
+slate menu	Add Signature	서명 추가
+slate menu	Delete Page	페이지 삭제
+slate menu	Rotate Page (Clockwise)	페이지 회전(시계 방향)
+slate menu	Rotate Page (Counterclockwise)	페이지 회전(시계 반대 방향)
+slate menu	Organize Pages	페이지 구성
+slate menu	Redact a PDF	PDF 교정
+slate menu	Scan & OCR	스캔 및 OCR
+slate menu	Prepare Form	양식 준비
+slate menu	Protection	보호
+slate menu	Add Password	암호 추가
+slate menu	Special Characters…	특수 문자…
+slate menu	Pages	페이지
+slate menu	Sign	서명
+slate menu	Fill & Sign	채우기 및 서명
+slate menu	View	보기
+slate menu	Rotate View	보기 회전
+slate menu	Clockwise	시계 방향
+slate menu	Counterclockwise	시계 반대 방향
+slate menu	Page Navigation	페이지 탐색
+slate menu	Previous Page	이전 페이지
+slate menu	Next Page	다음 페이지
+slate menu	Display	표시
+slate menu	All Tools	모든 도구
+slate menu	Side Panels	측면 패널
+slate menu	Zoom	확대/축소
+slate menu	Page Width	페이지 너비
+slate menu	Zoom In	확대
+slate menu	Zoom Out	축소
+slate menu	Use Print Production	인쇄 작업 사용
+slate menu	Convert Colors…	색상 변환…
+slate menu	Open Print Production Panel	인쇄 작업 패널 열기
+slate menu	Reading Mode	읽기 모드
+slate menu	Full Screen Mode	전체 화면 모드
+slate menu	Show/Hide	표시/숨기기
+slate menu	Right Toolbar	오른쪽 도구 모음
+slate menu	Display Theme	표시 테마
+slate menu	System	시스템
+slate menu	Light	밝게
+slate menu	Dark	어둡게
+slate menu	Disable the New Interface	새 인터페이스 비활성화
+slate menu	Read Out Loud	소리 내어 읽기
+slate menu	Tracker…	추적기…
+slate menu	Window	창
+slate menu	Fill	채우기
+slate menu	Center	가운데
+slate menu	Move & Resize	이동 및 크기 조절
+slate menu	Left	왼쪽
+slate menu	Right	오른쪽
+slate menu	Move to Main Display	주 디스플레이로 이동
+slate menu	New Window	새 창
+slate menu	Cascade	계단식 배열
+slate menu	Tile	바둑판식 배열
+slate menu	Horizontal	가로
+slate menu	Vertical	세로
+slate menu	Minimize	최소화
+slate menu	Help	도움말
+slate menu	How to Use the AI Assistant	AI 도우미 사용 방법
+slate menu	“Edit a PDF” Help	“PDF 편집” 도움말
+slate menu	PdfCraft Help	PdfCraft 도움말
+slate menu	PdfCraft Tutorials	PdfCraft 튜토리얼
+slate menu	What’s New in PdfCraft	PdfCraft의 새로운 기능
+slate menu	Manage My Account…	내 계정 관리…
+slate menu	Check for Updates	업데이트 확인
+slate menu	Read Aloud	음성으로 읽기
+	About PdfCraft Plug-ins…	PdfCraft 플러그인 정보…
+	Accessibility Setup Assistant…	접근성 설정 도우미…
+	All Recent Files…	모든 최근 파일…
+	Export notes as JSON…	주석을 JSON으로 내보내기…
+	Share File by Email	이메일로 파일 공유
+	Special Characters…	특수 문자…
+	Open Print Production Panel	인쇄 작업 패널 열기
+	Right Toolbar	오른쪽 도구 모음
+	Disable the New Interface	새 인터페이스 비활성화
+	Read Out Loud	소리 내어 읽기
+	Move window to the left	창을 왼쪽으로 이동
+	Move window to the right	창을 오른쪽으로 이동
+	Move to Main Display	주 디스플레이로 이동
+	Tile horizontally	가로로 바둑판식 배열
+	Tile vertically	세로로 바둑판식 배열
+	How to Use the AI Assistant	AI 도우미 사용 방법
+	PdfCraft Tutorials	PdfCraft 튜토리얼
+	What’s New in PdfCraft	PdfCraft의 새로운 기능
+	Couldn't open a new window: {e}	새 창을 열 수 없습니다: {e}
+	Couldn't share {name}: {e}	{name}을(를) 공유할 수 없습니다: {e}
+	Couldn't read aloud: {e}	소리 내어 읽을 수 없습니다: {e}
+	There is no text to read aloud on these pages.	이 페이지에는 소리 내어 읽을 텍스트가 없습니다.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	만든 날짜
+	Document Tabs	문서 탭
+	Files you open show here.	열어 본 파일이 여기에 표시됩니다.
+	Folder unavailable	폴더를 사용할 수 없음
+	Last Opened	마지막으로 연 날짜
+	Looking for files…	파일 찾는 중…
+	No files	파일 없음
+	Pin Folder…	폴더 고정…
+	Pin the folders you open often.	자주 여는 폴더를 고정하세요.
+	Pinned Folders	고정된 폴더
+	Pinned folder	고정된 폴더
+	Recent file	최근 파일
+	Show more	더 보기
+	The newest {shown} of {total}	{total}개 중 최신 {shown}개
+	Title Bar	제목 표시줄
+	Unpin {name}	{name} 고정 해제

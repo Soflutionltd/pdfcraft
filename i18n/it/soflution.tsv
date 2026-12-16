@@ -1,0 +1,149 @@
+# Soflution rows for PdfCraft (it): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	Informazioni su PdfCraft
+slate menu	About PdfCraft Plug-ins…	Informazioni sui plug-in di PdfCraft…
+slate menu	Preferences…	Preferenze…
+slate menu	Accessibility Setup Assistant…	Assistente impostazione accessibilità…
+slate menu	Quit	Esci
+slate menu	File	File
+slate menu	Open…	Apri…
+slate menu	Open Recent Files	Apri file recenti
+slate menu	All Recent Files…	Tutti i file recenti…
+slate menu	Create	Crea
+slate menu	Create PDF	Crea PDF
+slate menu	Create Blank Page	Crea pagina vuota
+slate menu	Combine Files	Combina file
+slate menu	Save	Salva
+slate menu	Save As…	Salva con nome…
+slate menu	Save a Copy…	Salva una copia…
+slate menu	Save As Other	Salva come altro
+slate menu	Edited PDF	PDF modificato
+slate menu	Notes JSON	Note in JSON
+slate menu	Compress a PDF File	Comprimi un file PDF
+slate menu	Export a PDF	Esporta un PDF
+slate menu	Edited PDF…	PDF modificato…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Immagine
+slate menu	Protect Using Password	Proteggi tramite password
+slate menu	Request E-signatures	Richiedi firme elettroniche
+slate menu	Share File	Condividi file
+slate menu	Print…	Stampa…
+slate menu	Search	Cerca
+slate menu	Advanced Search	Ricerca avanzata
+slate menu	Document Properties…	Proprietà documento…
+slate menu	Close File	Chiudi file
+slate menu	Protect	Proteggi
+slate menu	Edit	Modifica
+slate menu	Cut	Taglia
+slate menu	Copy	Copia
+slate menu	Paste	Incolla
+slate menu	Select All	Seleziona tutto
+slate menu	Undo, Redo & More	Annulla, ripeti e altro
+slate menu	Undo	Annulla
+slate menu	Redo	Ripeti
+slate menu	Edit PDF	Modifica PDF
+slate menu	Add Text	Aggiungi testo
+slate menu	Add Image	Aggiungi immagine
+slate menu	From File…	Da file…
+slate menu	Add Signature	Aggiungi firma
+slate menu	Delete Page	Elimina pagina
+slate menu	Rotate Page (Clockwise)	Ruota pagina (in senso orario)
+slate menu	Rotate Page (Counterclockwise)	Ruota pagina (in senso antiorario)
+slate menu	Organize Pages	Organizza pagine
+slate menu	Redact a PDF	Oscura un PDF
+slate menu	Scan & OCR	Scansione e OCR
+slate menu	Prepare Form	Prepara modulo
+slate menu	Protection	Protezione
+slate menu	Add Password	Aggiungi password
+slate menu	Special Characters…	Caratteri speciali…
+slate menu	Pages	Pagine
+slate menu	Sign	Firma
+slate menu	Fill & Sign	Compila e firma
+slate menu	View	Visualizza
+slate menu	Rotate View	Ruota vista
+slate menu	Clockwise	In senso orario
+slate menu	Counterclockwise	In senso antiorario
+slate menu	Page Navigation	Navigazione pagine
+slate menu	Previous Page	Pagina precedente
+slate menu	Next Page	Pagina successiva
+slate menu	Display	Visualizzazione
+slate menu	All Tools	Tutti gli strumenti
+slate menu	Side Panels	Pannelli laterali
+slate menu	Zoom	Zoom
+slate menu	Page Width	Larghezza pagina
+slate menu	Zoom In	Ingrandisci
+slate menu	Zoom Out	Riduci
+slate menu	Use Print Production	Usa produzione di stampa
+slate menu	Convert Colors…	Converti colori…
+slate menu	Open Print Production Panel	Apri il pannello Produzione di stampa
+slate menu	Reading Mode	Modalità di lettura
+slate menu	Full Screen Mode	Modalità a schermo intero
+slate menu	Show/Hide	Mostra/nascondi
+slate menu	Right Toolbar	Barra degli strumenti destra
+slate menu	Display Theme	Tema di visualizzazione
+slate menu	System	Sistema
+slate menu	Light	Chiaro
+slate menu	Dark	Scuro
+slate menu	Disable the New Interface	Disattiva la nuova interfaccia
+slate menu	Read Out Loud	Lettura ad alta voce
+slate menu	Tracker…	Tracker…
+slate menu	Window	Finestra
+slate menu	Fill	Riempi
+slate menu	Center	Centra
+slate menu	Move & Resize	Sposta e ridimensiona
+slate menu	Left	A sinistra
+slate menu	Right	A destra
+slate menu	Move to Main Display	Sposta sul monitor principale
+slate menu	New Window	Nuova finestra
+slate menu	Cascade	Sovrapponi
+slate menu	Tile	Affianca
+slate menu	Horizontal	Orizzontale
+slate menu	Vertical	Verticale
+slate menu	Minimize	Riduci a icona
+slate menu	Help	Aiuto
+slate menu	How to Use the AI Assistant	Come usare l’assistente IA
+slate menu	“Edit a PDF” Help	Guida a “Modifica un PDF”
+slate menu	PdfCraft Help	Guida di PdfCraft
+slate menu	PdfCraft Tutorials	Tutorial di PdfCraft
+slate menu	What’s New in PdfCraft	Novità di PdfCraft
+slate menu	Manage My Account…	Gestisci il mio account…
+slate menu	Check for Updates	Verifica aggiornamenti
+slate menu	Read Aloud	Leggi ad alta voce
+	About PdfCraft Plug-ins…	Informazioni sui plug-in di PdfCraft…
+	Accessibility Setup Assistant…	Assistente impostazione accessibilità…
+	All Recent Files…	Tutti i file recenti…
+	Export notes as JSON…	Esporta note come JSON…
+	Share File by Email	Condividi file via e-mail
+	Special Characters…	Caratteri speciali…
+	Open Print Production Panel	Apri il pannello Produzione di stampa
+	Right Toolbar	Barra degli strumenti destra
+	Disable the New Interface	Disattiva la nuova interfaccia
+	Move window to the left	Sposta la finestra a sinistra
+	Move window to the right	Sposta la finestra a destra
+	Move to Main Display	Sposta sul monitor principale
+	Tile horizontally	Affianca orizzontalmente
+	Tile vertically	Affianca verticalmente
+	How to Use the AI Assistant	Come usare l’assistente IA
+	PdfCraft Tutorials	Tutorial di PdfCraft
+	What’s New in PdfCraft	Novità di PdfCraft
+	Couldn't open a new window: {e}	Impossibile aprire una nuova finestra: {e}
+	Couldn't share {name}: {e}	Impossibile condividere {name}: {e}
+	Couldn't read aloud: {e}	Impossibile leggere ad alta voce: {e}
+	There is no text to read aloud on these pages.	Queste pagine non contengono testo da leggere ad alta voce.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Data di creazione
+	Document Tabs	Schede dei documenti
+	Files you open show here.	Qui compaiono i file che apri.
+	Folder unavailable	Cartella non disponibile
+	Last Opened	Ultima apertura
+	Looking for files…	Ricerca dei file…
+	No files	Nessun file
+	Pin Folder…	Fissa cartella…
+	Pin the folders you open often.	Fissa le cartelle che apri spesso.
+	Pinned Folders	Cartelle fissate
+	Pinned folder	Cartella fissata
+	Recent file	File recente
+	Show more	Mostra altro
+	The newest {shown} of {total}	I {shown} più recenti su {total}
+	Title Bar	Barra del titolo
+	Unpin {name}	Sblocca {name}

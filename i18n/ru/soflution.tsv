@@ -1,0 +1,149 @@
+# Soflution rows for PdfCraft (ru): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	О программе PdfCraft
+slate menu	About PdfCraft Plug-ins…	О внешних модулях PdfCraft…
+slate menu	Preferences…	Настройки…
+slate menu	Accessibility Setup Assistant…	Мастер настройки специальных возможностей…
+slate menu	Quit	Завершить
+slate menu	File	Файл
+slate menu	Open…	Открыть…
+slate menu	Open Recent Files	Открыть недавние файлы
+slate menu	All Recent Files…	Все недавние файлы…
+slate menu	Create	Создать
+slate menu	Create PDF	Создать PDF
+slate menu	Create Blank Page	Создать пустую страницу
+slate menu	Combine Files	Объединить файлы
+slate menu	Save	Сохранить
+slate menu	Save As…	Сохранить как…
+slate menu	Save a Copy…	Сохранить копию…
+slate menu	Save As Other	Сохранить как другой
+slate menu	Edited PDF	Отредактированный PDF
+slate menu	Notes JSON	Заметки в JSON
+slate menu	Compress a PDF File	Сжать файл PDF
+slate menu	Export a PDF	Экспорт PDF
+slate menu	Edited PDF…	Отредактированный PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	Изображение
+slate menu	Protect Using Password	Защитить паролем
+slate menu	Request E-signatures	Запросить электронные подписи
+slate menu	Share File	Поделиться файлом
+slate menu	Print…	Печать…
+slate menu	Search	Поиск
+slate menu	Advanced Search	Расширенный поиск
+slate menu	Document Properties…	Свойства документа…
+slate menu	Close File	Закрыть файл
+slate menu	Protect	Защитить
+slate menu	Edit	Правка
+slate menu	Cut	Вырезать
+slate menu	Copy	Копировать
+slate menu	Paste	Вставить
+slate menu	Select All	Выбрать все
+slate menu	Undo, Redo & More	Отменить, повторить и другое
+slate menu	Undo	Отменить
+slate menu	Redo	Повторить
+slate menu	Edit PDF	Редактировать PDF
+slate menu	Add Text	Добавить текст
+slate menu	Add Image	Добавить изображение
+slate menu	From File…	Из файла…
+slate menu	Add Signature	Добавить подпись
+slate menu	Delete Page	Удалить страницу
+slate menu	Rotate Page (Clockwise)	Повернуть страницу (по часовой стрелке)
+slate menu	Rotate Page (Counterclockwise)	Повернуть страницу (против часовой стрелки)
+slate menu	Organize Pages	Систематизировать страницы
+slate menu	Redact a PDF	Скрыть конфиденциальные данные в PDF
+slate menu	Scan & OCR	Сканирование и OCR
+slate menu	Prepare Form	Подготовить форму
+slate menu	Protection	Защита
+slate menu	Add Password	Добавить пароль
+slate menu	Special Characters…	Специальные символы…
+slate menu	Pages	Страницы
+slate menu	Sign	Подписать
+slate menu	Fill & Sign	Заполнить и подписать
+slate menu	View	Просмотр
+slate menu	Rotate View	Повернуть вид
+slate menu	Clockwise	По часовой стрелке
+slate menu	Counterclockwise	Против часовой стрелки
+slate menu	Page Navigation	Навигация по страницам
+slate menu	Previous Page	Предыдущая страница
+slate menu	Next Page	Следующая страница
+slate menu	Display	Отображение
+slate menu	All Tools	Все инструменты
+slate menu	Side Panels	Боковые панели
+slate menu	Zoom	Масштаб
+slate menu	Page Width	По ширине страницы
+slate menu	Zoom In	Увеличить
+slate menu	Zoom Out	Уменьшить
+slate menu	Use Print Production	Использовать допечатную подготовку
+slate menu	Convert Colors…	Преобразовать цвета…
+slate menu	Open Print Production Panel	Открыть панель допечатной подготовки
+slate menu	Reading Mode	Режим чтения
+slate menu	Full Screen Mode	Полноэкранный режим
+slate menu	Show/Hide	Показать/скрыть
+slate menu	Right Toolbar	Правая панель инструментов
+slate menu	Display Theme	Тема оформления
+slate menu	System	Системная
+slate menu	Light	Светлая
+slate menu	Dark	Темная
+slate menu	Disable the New Interface	Отключить новый интерфейс
+slate menu	Read Out Loud	Чтение вслух
+slate menu	Tracker…	Средство отслеживания…
+slate menu	Window	Окно
+slate menu	Fill	Заполнить
+slate menu	Center	По центру
+slate menu	Move & Resize	Переместить и изменить размер
+slate menu	Left	Слева
+slate menu	Right	Справа
+slate menu	Move to Main Display	Переместить на основной дисплей
+slate menu	New Window	Новое окно
+slate menu	Cascade	Каскадом
+slate menu	Tile	Мозаикой
+slate menu	Horizontal	По горизонтали
+slate menu	Vertical	По вертикали
+slate menu	Minimize	Свернуть
+slate menu	Help	Справка
+slate menu	How to Use the AI Assistant	Как пользоваться ИИ-помощником
+slate menu	“Edit a PDF” Help	Справка «Редактирование PDF»
+slate menu	PdfCraft Help	Справка PdfCraft
+slate menu	PdfCraft Tutorials	Обучающие материалы PdfCraft
+slate menu	What’s New in PdfCraft	Что нового в PdfCraft
+slate menu	Manage My Account…	Управление учетной записью…
+slate menu	Check for Updates	Проверить наличие обновлений
+slate menu	Read Aloud	Прочитать вслух
+	About PdfCraft Plug-ins…	О внешних модулях PdfCraft…
+	Accessibility Setup Assistant…	Мастер настройки специальных возможностей…
+	All Recent Files…	Все недавние файлы…
+	Export notes as JSON…	Экспортировать заметки в JSON…
+	Share File by Email	Отправить файл по электронной почте
+	Special Characters…	Специальные символы…
+	Open Print Production Panel	Открыть панель допечатной подготовки
+	Right Toolbar	Правая панель инструментов
+	Disable the New Interface	Отключить новый интерфейс
+	Move window to the left	Переместить окно влево
+	Move window to the right	Переместить окно вправо
+	Move to Main Display	Переместить на основной дисплей
+	Tile horizontally	Расположить окна по горизонтали
+	Tile vertically	Расположить окна по вертикали
+	How to Use the AI Assistant	Как пользоваться ИИ-помощником
+	PdfCraft Tutorials	Обучающие материалы PdfCraft
+	What’s New in PdfCraft	Что нового в PdfCraft
+	Couldn't open a new window: {e}	Не удалось открыть новое окно: {e}
+	Couldn't share {name}: {e}	Не удалось поделиться файлом {name}: {e}
+	Couldn't read aloud: {e}	Не удалось прочитать вслух: {e}
+	There is no text to read aloud on these pages.	На этих страницах нет текста для чтения вслух.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	Дата создания
+	Document Tabs	Вкладки документов
+	Files you open show here.	Здесь появляются открытые вами файлы.
+	Folder unavailable	Папка недоступна
+	Last Opened	Последнее открытие
+	Looking for files…	Поиск файлов…
+	No files	Нет файлов
+	Pin Folder…	Закрепить папку…
+	Pin the folders you open often.	Закрепите папки, которые часто открываете.
+	Pinned Folders	Закреплённые папки
+	Pinned folder	Закреплённая папка
+	Recent file	Недавний файл
+	Show more	Показать больше
+	The newest {shown} of {total}	Новейшие {shown} из {total}
+	Title Bar	Строка заголовка
+	Unpin {name}	Открепить {name}

@@ -1,0 +1,153 @@
+# Soflution rows for PdfCraft (hi): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	PdfCraft के बारे में
+slate menu	About PdfCraft Plug-ins…	PdfCraft प्लग-इन के बारे में…
+slate menu	Preferences…	प्राथमिकताएँ…
+slate menu	Accessibility Setup Assistant…	सुलभता सेटअप सहायक…
+slate menu	Quit	छोड़ें
+slate menu	File	फ़ाइल
+slate menu	Open…	खोलें…
+slate menu	Open Recent Files	हाल की फ़ाइलें खोलें
+slate menu	All Recent Files…	सभी हाल की फ़ाइलें…
+slate menu	Create	बनाएँ
+slate menu	Create PDF	PDF बनाएँ
+slate menu	Create Blank Page	खाली पृष्ठ बनाएँ
+slate menu	Combine Files	फ़ाइलें संयोजित करें
+slate menu	Save	सहेजें
+slate menu	Save As…	इस रूप में सहेजें…
+slate menu	Save a Copy…	एक कॉपी सहेजें…
+slate menu	Save As Other	अन्य रूप में सहेजें
+slate menu	Edited PDF	संपादित PDF
+slate menu	Notes JSON	नोट्स JSON
+slate menu	Compress a PDF File	PDF फ़ाइल कंप्रेस करें
+slate menu	Export a PDF	PDF एक्सपोर्ट करें
+slate menu	Edited PDF…	संपादित PDF…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	छवि
+slate menu	Protect Using Password	पासवर्ड से सुरक्षित करें
+slate menu	Request E-signatures	ई-हस्ताक्षर का अनुरोध करें
+slate menu	Share File	फ़ाइल शेयर करें
+slate menu	Print…	प्रिंट करें…
+slate menu	Search	खोजें
+slate menu	Advanced Search	उन्नत खोज
+slate menu	Document Properties…	दस्तावेज़ गुण…
+slate menu	Close File	फ़ाइल बंद करें
+slate menu	Protect	सुरक्षित करें
+slate menu	Edit	संपादित करें
+slate menu	Cut	काटें
+slate menu	Copy	कॉपी करें
+slate menu	Paste	पेस्ट करें
+slate menu	Select All	सभी चुनें
+slate menu	Undo, Redo & More	पूर्ववत करें, फिर से करें और अधिक
+slate menu	Undo	पूर्ववत करें
+slate menu	Redo	फिर से करें
+slate menu	Edit PDF	PDF संपादित करें
+slate menu	Add Text	टेक्स्ट जोड़ें
+slate menu	Add Image	छवि जोड़ें
+slate menu	From File…	फ़ाइल से…
+slate menu	Add Signature	हस्ताक्षर जोड़ें
+slate menu	Delete Page	पृष्ठ हटाएँ
+slate menu	Rotate Page (Clockwise)	पृष्ठ घुमाएँ (दक्षिणावर्त)
+slate menu	Rotate Page (Counterclockwise)	पृष्ठ घुमाएँ (वामावर्त)
+slate menu	Organize Pages	पृष्ठ व्यवस्थित करें
+slate menu	Redact a PDF	PDF रिडैक्ट करें
+slate menu	Scan & OCR	स्कैन और OCR
+slate menu	Prepare Form	फ़ॉर्म तैयार करें
+slate menu	Protection	सुरक्षा
+slate menu	Add Password	पासवर्ड जोड़ें
+slate menu	Special Characters…	विशेष वर्ण…
+slate menu	Pages	पृष्ठ
+slate menu	Sign	हस्ताक्षर करें
+slate menu	Fill & Sign	भरें और हस्ताक्षर करें
+slate menu	View	दृश्य
+slate menu	Rotate View	दृश्य घुमाएँ
+slate menu	Clockwise	दक्षिणावर्त
+slate menu	Counterclockwise	वामावर्त
+slate menu	Page Navigation	पृष्ठ नेविगेशन
+slate menu	Previous Page	पिछला पृष्ठ
+slate menu	Next Page	अगला पृष्ठ
+slate menu	Display	प्रदर्शन
+slate menu	All Tools	सभी टूल
+slate menu	Side Panels	साइड पैनल
+slate menu	Zoom	ज़ूम
+slate menu	Page Width	पृष्ठ की चौड़ाई
+slate menu	Zoom In	ज़ूम इन
+slate menu	Zoom Out	ज़ूम आउट
+slate menu	Use Print Production	प्रिंट प्रोडक्शन का उपयोग करें
+slate menu	Convert Colors…	रंग रूपांतरित करें…
+slate menu	Open Print Production Panel	प्रिंट प्रोडक्शन पैनल खोलें
+slate menu	Reading Mode	पठन मोड
+slate menu	Full Screen Mode	पूर्ण स्क्रीन मोड
+slate menu	Show/Hide	दिखाएँ/छिपाएँ
+slate menu	Right Toolbar	दायाँ टूलबार
+slate menu	Display Theme	डिस्प्ले थीम
+slate menu	System	सिस्टम
+slate menu	Light	लाइट
+slate menu	Dark	डार्क
+slate menu	Disable the New Interface	नया इंटरफ़ेस बंद करें
+slate menu	Read Out Loud	ज़ोर से पढ़ें
+slate menu	Tracker…	ट्रैकर…
+slate menu	Window	विंडो
+slate menu	Fill	भरें
+slate menu	Center	केंद्र में रखें
+slate menu	Move & Resize	ले जाएँ और आकार बदलें
+slate menu	Left	बाएँ
+slate menu	Right	दाएँ
+slate menu	Move to Main Display	मुख्य डिस्प्ले पर ले जाएँ
+slate menu	New Window	नई विंडो
+slate menu	Cascade	कैस्केड
+slate menu	Tile	टाइल करें
+slate menu	Horizontal	क्षैतिज
+slate menu	Vertical	लंबवत
+slate menu	Minimize	छोटा करें
+slate menu	Help	सहायता
+slate menu	How to Use the AI Assistant	AI असिस्टेंट का उपयोग कैसे करें
+slate menu	“Edit a PDF” Help	“PDF संपादित करें” सहायता
+slate menu	PdfCraft Help	PdfCraft सहायता
+slate menu	PdfCraft Tutorials	PdfCraft ट्यूटोरियल
+slate menu	What’s New in PdfCraft	PdfCraft में नया क्या है
+slate menu	Manage My Account…	मेरा खाता प्रबंधित करें…
+slate menu	Check for Updates	अपडेट की जाँच करें
+slate menu	Read Aloud	ऊँची आवाज़ में पढ़ें
+	About PdfCraft Plug-ins…	PdfCraft प्लग-इन के बारे में…
+	Accessibility Setup Assistant…	सुलभता सेटअप सहायक…
+	All Recent Files…	सभी हाल की फ़ाइलें…
+	Save a Copy…	एक कॉपी सहेजें…
+	Export notes as JSON…	नोट्स को JSON के रूप में एक्सपोर्ट करें…
+	Share File by Email	फ़ाइल ईमेल से शेयर करें
+	Special Characters…	विशेष वर्ण…
+	Open Print Production Panel	प्रिंट प्रोडक्शन पैनल खोलें
+	Right Toolbar	दायाँ टूलबार
+	Disable the New Interface	नया इंटरफ़ेस बंद करें
+	Read Out Loud	ज़ोर से पढ़ें
+	Move window to the left	विंडो को बाईं ओर ले जाएँ
+	Move window to the right	विंडो को दाईं ओर ले जाएँ
+	Move to Main Display	मुख्य डिस्प्ले पर ले जाएँ
+	New Window	नई विंडो
+	Cascade	कैस्केड
+	Tile horizontally	क्षैतिज रूप से टाइल करें
+	Tile vertically	लंबवत रूप से टाइल करें
+	How to Use the AI Assistant	AI असिस्टेंट का उपयोग कैसे करें
+	PdfCraft Tutorials	PdfCraft ट्यूटोरियल
+	What’s New in PdfCraft	PdfCraft में नया क्या है
+	Couldn't open a new window: {e}	नई विंडो नहीं खोली जा सकी: {e}
+	Couldn't share {name}: {e}	{name} शेयर नहीं किया जा सका: {e}
+	Couldn't read aloud: {e}	ज़ोर से नहीं पढ़ा जा सका: {e}
+	There is no text to read aloud on these pages.	इन पृष्ठों पर ज़ोर से पढ़ने के लिए कोई टेक्स्ट नहीं है।
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	बनाने की तिथि
+	Document Tabs	दस्तावेज़ टैब
+	Files you open show here.	आपकी खोली गई फ़ाइलें यहाँ दिखती हैं।
+	Folder unavailable	फ़ोल्डर उपलब्ध नहीं
+	Last Opened	अंतिम बार खोला गया
+	Looking for files…	फ़ाइलें खोजी जा रही हैं…
+	No files	कोई फ़ाइल नहीं
+	Pin Folder…	फ़ोल्डर पिन करें…
+	Pin the folders you open often.	जिन फ़ोल्डरों को आप अक्सर खोलते हैं, उन्हें पिन करें।
+	Pinned Folders	पिन किए गए फ़ोल्डर
+	Pinned folder	पिन किया गया फ़ोल्डर
+	Recent file	हाल की फ़ाइल
+	Show more	और दिखाएँ
+	The newest {shown} of {total}	{total} में से नवीनतम {shown}
+	Title Bar	शीर्षक पट्टी
+	Unpin {name}	{name} को अनपिन करें

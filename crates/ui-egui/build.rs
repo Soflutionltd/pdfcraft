@@ -66,10 +66,27 @@ fn craft_i18n() -> String {
     for (code, shared, app) in entries {
         // `{:?}` escapes the path (Windows backslashes) as a Rust string literal.
         let shared = shared.map_or_else(|| "\"\"".to_string(), |p| format!("include_str!({p:?})"));
-        let _ = writeln!(o, "    ({code:?}, {shared}, include_str!({app:?})),");
+        // Soflution's own rows (`i18n/<locale>/soflution.tsv` in this repository) follow PdfCraft's catalog.
+        let app = match soflution_catalog(&code) {
+            Some(own) => format!("concat!(include_str!({app:?}), \"\\n\", include_str!({own:?}))"),
+            None => format!("include_str!({app:?})"),
+        };
+        let _ = writeln!(o, "    ({code:?}, {shared}, {app}),");
     }
     o.push_str("];\n");
     o
+}
+
+/// Soflution's catalog for `code`, if this repository has one.
+fn soflution_catalog(code: &str) -> Option<std::path::PathBuf> {
+    let root = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR")?).join("../../i18n");
+    let path = root.join(code).join("soflution.tsv");
+    println!("cargo::rerun-if-changed={}", root.display());
+    if !path.is_file() {
+        return None;
+    }
+    println!("cargo::rerun-if-changed={}", path.display());
+    Some(path)
 }
 
 /// One embedded locale: its code, its `common.tsv` if it has one, and its PdfCraft catalog.

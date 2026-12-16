@@ -1,0 +1,152 @@
+# Soflution rows for PdfCraft (ar): Slate menu labels and the commands they added.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+slate menu	About PdfCraft	حول PdfCraft
+slate menu	About PdfCraft Plug-ins…	حول المكونات الإضافية لـ PdfCraft…
+slate menu	Preferences…	التفضيلات…
+slate menu	Accessibility Setup Assistant…	مساعد إعداد إمكانية الوصول…
+slate menu	Quit	إنهاء
+slate menu	File	ملف
+slate menu	Open…	فتح…
+slate menu	Open Recent Files	فتح الملفات الأخيرة
+slate menu	All Recent Files…	كل الملفات الأخيرة…
+slate menu	Create	إنشاء
+slate menu	Create PDF	إنشاء PDF
+slate menu	Create Blank Page	إنشاء صفحة فارغة
+slate menu	Combine Files	دمج الملفات
+slate menu	Save	حفظ
+slate menu	Save As…	حفظ باسم…
+slate menu	Save a Copy…	حفظ نسخة…
+slate menu	Save As Other	حفظ بتنسيق آخر
+slate menu	Edited PDF	ملف PDF المعدّل
+slate menu	Notes JSON	الملاحظات بتنسيق JSON
+slate menu	Compress a PDF File	ضغط ملف PDF
+slate menu	Export a PDF	تصدير ملف PDF
+slate menu	Edited PDF…	ملف PDF المعدّل…
+slate menu	Microsoft Word	Microsoft Word
+slate menu	Image	صورة
+slate menu	Protect Using Password	الحماية باستخدام كلمة مرور
+slate menu	Request E-signatures	طلب توقيعات إلكترونية
+slate menu	Share File	مشاركة الملف
+slate menu	Print…	طباعة…
+slate menu	Search	بحث
+slate menu	Advanced Search	بحث متقدم
+slate menu	Document Properties…	خصائص المستند…
+slate menu	Close File	إغلاق الملف
+slate menu	Protect	حماية
+slate menu	Edit	تحرير
+slate menu	Cut	قص
+slate menu	Copy	نسخ
+slate menu	Paste	لصق
+slate menu	Select All	تحديد الكل
+slate menu	Undo, Redo & More	تراجع وإعادة والمزيد
+slate menu	Undo	تراجع
+slate menu	Redo	إعادة
+slate menu	Edit PDF	تحرير PDF
+slate menu	Add Text	إضافة نص
+slate menu	Add Image	إضافة صورة
+slate menu	From File…	من ملف…
+slate menu	Add Signature	إضافة توقيع
+slate menu	Delete Page	حذف الصفحة
+slate menu	Rotate Page (Clockwise)	تدوير الصفحة (باتجاه عقارب الساعة)
+slate menu	Rotate Page (Counterclockwise)	تدوير الصفحة (عكس اتجاه عقارب الساعة)
+slate menu	Organize Pages	تنظيم الصفحات
+slate menu	Redact a PDF	تنقيح ملف PDF
+slate menu	Scan & OCR	المسح الضوئي وOCR
+slate menu	Prepare Form	إعداد نموذج
+slate menu	Protection	الحماية
+slate menu	Add Password	إضافة كلمة مرور
+slate menu	Special Characters…	أحرف خاصة…
+slate menu	Pages	الصفحات
+slate menu	Sign	توقيع
+slate menu	Fill & Sign	تعبئة وتوقيع
+slate menu	View	عرض
+slate menu	Rotate View	تدوير العرض
+slate menu	Clockwise	باتجاه عقارب الساعة
+slate menu	Counterclockwise	عكس اتجاه عقارب الساعة
+slate menu	Page Navigation	التنقل بين الصفحات
+slate menu	Previous Page	الصفحة السابقة
+slate menu	Next Page	الصفحة التالية
+slate menu	Display	طريقة العرض
+slate menu	All Tools	كل الأدوات
+slate menu	Side Panels	اللوحات الجانبية
+slate menu	Zoom	التكبير/التصغير
+slate menu	Page Width	ملاءمة عرض الصفحة
+slate menu	Zoom In	تكبير العرض
+slate menu	Zoom Out	تصغير العرض
+slate menu	Use Print Production	استخدام إنتاج الطباعة
+slate menu	Convert Colors…	تحويل الألوان…
+slate menu	Open Print Production Panel	فتح لوحة إنتاج الطباعة
+slate menu	Reading Mode	وضع القراءة
+slate menu	Full Screen Mode	وضع ملء الشاشة
+slate menu	Show/Hide	إظهار/إخفاء
+slate menu	Right Toolbar	شريط الأدوات الأيمن
+slate menu	Display Theme	سمة العرض
+slate menu	System	النظام
+slate menu	Light	فاتح
+slate menu	Dark	داكن
+slate menu	Disable the New Interface	تعطيل الواجهة الجديدة
+slate menu	Read Out Loud	القراءة بصوت عالٍ
+slate menu	Tracker…	المتعقب…
+slate menu	Window	نافذة
+slate menu	Fill	ملء
+slate menu	Center	توسيط
+slate menu	Move & Resize	نقل وتغيير الحجم
+slate menu	Left	اليسار
+slate menu	Right	اليمين
+slate menu	Move to Main Display	نقل إلى الشاشة الرئيسية
+slate menu	New Window	نافذة جديدة
+slate menu	Cascade	تتالٍ
+slate menu	Tile	تجانب
+slate menu	Horizontal	أفقي
+slate menu	Vertical	عمودي
+slate menu	Minimize	تصغير
+slate menu	Help	مساعدة
+slate menu	How to Use the AI Assistant	كيفية استخدام مساعد الذكاء الاصطناعي
+slate menu	“Edit a PDF” Help	مساعدة «تحرير ملف PDF»
+slate menu	PdfCraft Help	مساعدة PdfCraft
+slate menu	PdfCraft Tutorials	دروس PdfCraft التعليمية
+slate menu	What’s New in PdfCraft	الجديد في PdfCraft
+slate menu	Manage My Account…	إدارة حسابي…
+slate menu	Check for Updates	التحقق من وجود تحديثات
+slate menu	Read Aloud	اقرأ بصوت عالٍ
+	About PdfCraft Plug-ins…	حول المكونات الإضافية لـ PdfCraft…
+	Accessibility Setup Assistant…	مساعد إعداد إمكانية الوصول…
+	All Recent Files…	كل الملفات الأخيرة…
+	Save a Copy…	حفظ نسخة…
+	Export notes as JSON…	تصدير الملاحظات بتنسيق JSON…
+	Share File by Email	مشاركة الملف عبر البريد الإلكتروني
+	Special Characters…	أحرف خاصة…
+	Open Print Production Panel	فتح لوحة إنتاج الطباعة
+	Right Toolbar	شريط الأدوات الأيمن
+	Disable the New Interface	تعطيل الواجهة الجديدة
+	Move window to the left	نقل النافذة إلى اليسار
+	Move window to the right	نقل النافذة إلى اليمين
+	Move to Main Display	نقل إلى الشاشة الرئيسية
+	New Window	نافذة جديدة
+	Cascade	تتالٍ
+	Tile horizontally	تجانب النوافذ أفقيًا
+	Tile vertically	تجانب النوافذ عموديًا
+	How to Use the AI Assistant	كيفية استخدام مساعد الذكاء الاصطناعي
+	PdfCraft Tutorials	دروس PdfCraft التعليمية
+	What’s New in PdfCraft	الجديد في PdfCraft
+	Couldn't open a new window: {e}	تعذّر فتح نافذة جديدة: {e}
+	Couldn't share {name}: {e}	تعذّرت مشاركة {name}: {e}
+	Couldn't read aloud: {e}	تعذّرت القراءة بصوت عالٍ: {e}
+	There is no text to read aloud on these pages.	لا يوجد نص للقراءة بصوت عالٍ في هذه الصفحات.
+# Start screen words of the shared framework, missing from the suite catalogs.
+	Created	تاريخ الإنشاء
+	Document Tabs	علامات تبويب المستندات
+	Files you open show here.	تظهر هنا الملفات التي تفتحها.
+	Folder unavailable	المجلد غير متاح
+	Last Opened	آخر فتح
+	Looking for files…	جارٍ البحث عن الملفات…
+	No files	لا توجد ملفات
+	Pin Folder…	تثبيت مجلد…
+	Pin the folders you open often.	ثبّت المجلدات التي تفتحها كثيرًا.
+	Pinned Folders	المجلدات المثبتة
+	Pinned folder	مجلد مثبت
+	Recent file	ملف حديث
+	Show more	عرض المزيد
+	The newest {shown} of {total}	أحدث {shown} من {total}
+	Title Bar	شريط العنوان
+	Unpin {name}	إلغاء تثبيت {name}

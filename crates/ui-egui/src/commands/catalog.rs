@@ -64,7 +64,10 @@ fn kind_of(id: &str) -> CommandKind {
         | "view.side_panel"
         | "view.tools_pane"
         | "view.split"
-        | "view.rulers" => CommandKind::Toggle,
+        | "view.rulers"
+        | menus::slate::RIGHT_TOOLBAR
+        | menus::slate::CLASSIC_INTERFACE
+        | menus::slate::READ_ALOUD => CommandKind::Toggle,
         _ => CommandKind::Command,
     }
 }
@@ -98,6 +101,9 @@ pub(crate) fn catalog(mac: bool) -> Result<AppCatalog, CommandDefError> {
     for (id, label, shortcut) in EXTRA.iter().filter(|(id, ..)| !FRAMEWORK_EDIT.contains(id)) {
         push(CommandDef::new(CommandRef::new(*id), *label, Scope::app()), shortcut.and_then(menus::chord).into_iter().collect());
     }
+    for (id, label, icon) in menus::slate::COMMANDS {
+        push(CommandDef::new(CommandRef::new(*id), *label, Scope::app()).with_icon(*icon), Vec::new());
+    }
     for (id, label, icon) in CATALOG_ONLY {
         let mut def = CommandDef::new(CommandRef::new(*id), *label, Scope::app()).with_icon(*icon);
         if *id == DOCUMENT {
@@ -118,6 +124,8 @@ fn second_chords(id: &str) -> Vec<Chord> {
     match id {
         "view.previous_view" => vec![Chord::new(alt, Key::Left)],
         "view.next_view" => vec![Chord::new(alt, Key::Right)],
+        // Soflution: ⌘Y redoes too, as in Slate and Acrobat.
+        "edit.redo" => vec![Chord::new(cmd, Key::Y)],
         "view.previous_page" => vec![Chord::new(cmd, Key::PageUp)],
         "view.next_page" => vec![Chord::new(cmd, Key::PageDown)],
         _ => Vec::new(),
@@ -151,6 +159,8 @@ pub(crate) fn command_input(app: &mut PdfCraftApp, ctx: &egui::Context) -> Comma
     commands.extend((0..app.recent.len()).map(|index| CommandRef::with_params("file.open_recent", serde_json::json!({ "index": index }))));
     commands.extend((0..app.views.len()).map(|index| CommandRef::with_params(DOCUMENT, serde_json::json!({ "index": index }))));
     commands.extend(PANELS.iter().map(|(_, name, _)| CommandRef::with_params(PANEL, serde_json::json!({ "panel": name }))));
+    commands.extend(menus::slate::COMMANDS.iter().map(|(id, ..)| CommandRef::new(*id)));
+    commands.extend(menus::slate::aliases());
     let mut states = CommandStates::new();
     for command in commands {
         let state = state_of(app, ctx, &command, gated);
@@ -238,6 +248,7 @@ fn enabled(app: &PdfCraftApp, ctx: &egui::Context, command: &CommandRef) -> bool
         SELECT_ALL | DELETE => has_doc || app.combine_showing() && !app.combine_draft.is_empty(),
         id if id.starts_with("view.zoom.") || id.starts_with("view.rotate.") => has_doc,
         PANEL => menus::panel(command).is_some(),
+        id if menus::slate::owns(id) => menus::slate::enabled(app, id),
         id => enabled_id(id),
     }
 }
@@ -262,6 +273,6 @@ fn checked(app: &PdfCraftApp, command: &CommandRef) -> Option<bool> {
         "view.theme.light" => app.theme_preference == ModeChoice::Light,
         "view.theme.dark" => app.theme_preference == ModeChoice::Dark,
         PANEL => menus::panel(command).is_some_and(|p| app.right() == Some(p)),
-        _ => return None,
+        id => return menus::slate::checked(app, id),
     })
 }
