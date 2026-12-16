@@ -56,9 +56,14 @@ impl ObjectLoadLog {
     fn increment(counter: &AtomicUsize) -> usize {
         // Member diagnostics can exceed the xref count. Saturate even if a
         // hostile graph revisits a stream, rather than wrapping the budget.
-        counter
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| Some(n.saturating_add(1)))
-            .unwrap_or_else(|n| n)
+        let mut current = counter.load(Ordering::Relaxed);
+        loop {
+            let next = current.saturating_add(1);
+            match counter.compare_exchange_weak(current, next, Ordering::Relaxed, Ordering::Relaxed) {
+                Ok(previous) => return previous,
+                Err(observed) => current = observed,
+            }
+        }
     }
 
     /// Count a diagnostic unless silent, returning whether its detail fits the shared allowance.
