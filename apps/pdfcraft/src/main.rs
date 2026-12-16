@@ -296,6 +296,21 @@ fn rejoin_split_paths(args: Vec<String>, exists: impl Fn(&str) -> bool) -> Vec<S
     out
 }
 
+fn start_nightly_session(shared: &nightly_session::Shared) {
+    match nightly_session::Session::begin_with_health(launch_profile::current().root(), built_version(), option_env!("PDFCRAFT_BUILD_SHA")) {
+        Ok((watch, unavailable)) => {
+            if unavailable {
+                log::warn!("another PdfCraft Nightly holds this profile's session lease; this window keeps no health record");
+            }
+            if watch.as_ref().is_some_and(nightly_session::Session::previous_unclean) {
+                log::warn!("the previous PdfCraft Nightly ended without finishing its session record");
+            }
+            *shared.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = watch;
+        }
+        Err(error) => log::warn!("Nightly session state: {error}"),
+    }
+}
+
 fn main() -> eframe::Result {
     // Before anything uses aws-lc: an `OPENSSL_ia32cap` naming a CPU feature this processor lacks
     // would stop it, so PdfCraft runs again without it (#2916, `crypto_env`).
@@ -387,23 +402,9 @@ fn main() -> eframe::Result {
         single_instance::Claim::Primary(server) => Some(server),
         single_instance::Claim::Alone => None,
     };
-    let (nightly_watch, previous_unclean) =
-        match nightly_session::Session::begin_with_health(launch_profile::current().root(), built_version(), option_env!("PDFCRAFT_BUILD_SHA")) {
-            Ok((watch, unavailable)) => {
-                if unavailable {
-                    log::warn!("another PdfCraft Nightly holds this profile's session lease; this window keeps no health record");
-                }
-                let unclean = watch.as_ref().is_some_and(nightly_session::Session::previous_unclean);
-                (std::sync::Arc::new(std::sync::Mutex::new(watch)), unclean)
-            }
-            Err(error) => {
-                log::warn!("Nightly session state: {error}");
-                (std::sync::Arc::new(std::sync::Mutex::new(None)), false)
-            }
-        };
-    if previous_unclean {
-        log::warn!("the previous PdfCraft Nightly ended without finishing its session record");
-    }
+    let nightly_watch = nightly_session::Shared::default();
+    #[cfg(not(target_os = "macos"))]
+    start_nightly_session(&nightly_watch);
     // Who draws the window frame: the platform and Preferences ▸ Use system title bar decide,
     // unless `PDFCRAFT_TITLEBAR` overrides them. The store is read here and opened again by the
     // app (each window attempt opens its own: the OpenGL retry runs the creator again).
@@ -688,6 +689,10 @@ fn app_creator<'a>(
     #[cfg(target_os = "windows")]
     let integrated = !matches!(frame.frame, craft::window::policy::Frame::Native);
     Box::new(move |cc| {
+        // A print-only launch exits from AppKit before the editor exists. Start
+        // the Nightly record only once we can also install its normal exit hook.
+        #[cfg(target_os = "macos")]
+        start_nightly_session(&nightly_watch);
         started.set(true);
         startup_stage(startup_time, "renderer ready, installing fonts and runtime");
         install_runtime(cc, frame, lang)?;

@@ -8,7 +8,8 @@
 //! workspace forbids. The audited `fmv-macos-events` crate (also used by PhotoCraft) wraps exactly
 //! that, an `NSAppleEventManager` handler registered before Finder's launch event that leaves
 //! winit's delegate alone, behind a safe main-thread API. This module forwards its events to the
-//! app's file intake and quit handling.
+//! app's file intake and quit handling. The separate 'pdoc' event is handled by finder_print.m
+//! directly in AppKit, without sending the selected paths to the editor.
 
 use craft::platform::open::IntakeSender;
 use fmv_macos_events::{Event, Inbox, Registration};

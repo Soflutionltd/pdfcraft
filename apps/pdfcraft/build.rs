@@ -1,4 +1,5 @@
-//! Windows only: embed the app icon and version info (VERSIONINFO) into `pdfcraft.exe`, so it
+//! macOS: link the native Finder print handler into the desktop app.
+//! Windows: embed the app icon and version info (VERSIONINFO) into `pdfcraft.exe`, so it
 //! shows in Explorer, the taskbar, the Start menu and Alt-Tab. A separate PDF document icon
 //! uses resource ID 2; the installer references it as `pdfcraft.exe,-2`.
 //!
@@ -21,6 +22,34 @@ mod windows_manifest;
 /// load on the first print; `pdfcraft_print::spool` checks they exist before calling in.
 /// Same list in `apps/pdfcraft{,-cli}/build.rs`, `crates/print/build.rs` and `crates/print/src/spool.rs`.
 const DELAY_LOADED: [&str; 2] = ["windows.data.pdf.dll", "prntvpt.dll"];
+
+// AppKit dispatches print requests to an Objective-C selector. Link that
+// selector into the GUI binary only; there is no helper to ship or install.
+fn link_finder_print() -> Result<(), Box<dyn std::error::Error>> {
+    let source = "src/finder_print.m";
+    println!("cargo:rerun-if-changed={source}");
+    println!("cargo:rerun-if-env-changed=MACOSX_DEPLOYMENT_TARGET");
+    println!("cargo:rerun-if-env-changed=SDKROOT");
+    let arch = match std::env::var("CARGO_CFG_TARGET_ARCH")?.as_str() {
+        "aarch64" => "arm64",
+        "x86_64" => "x86_64",
+        other => return Err(format!("unsupported macOS architecture: {other}").into()),
+    };
+    let object = std::path::PathBuf::from(std::env::var("OUT_DIR")?).join("finder_print.o");
+    // Match the bundle's deployment target even when Cargo runs outside package.sh.
+    let minimum = std::env::var("MACOSX_DEPLOYMENT_TARGET").unwrap_or_else(|_| "11.0".to_owned());
+    let status = std::process::Command::new("xcrun")
+        .env("MACOSX_DEPLOYMENT_TARGET", minimum)
+        .args(["--sdk", "macosx", "clang", "-arch", arch, "-fobjc-arc", "-Wall", "-Wextra", "-Werror", "-c", source, "-o"])
+        .arg(&object)
+        .status()?;
+    if !status.success() {
+        return Err(format!("compiling {source} failed: {status}").into());
+    }
+    println!("cargo:rustc-link-arg-bin=pdfcraft={}", object.display());
+    println!("cargo:rustc-link-lib=framework=PDFKit");
+    Ok(())
+}
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
@@ -59,6 +88,12 @@ fn main() {
     };
     println!("cargo:rustc-env=PDFCRAFT_BUILT_VERSION={built_version}");
 
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos")
+        && let Err(error) = link_finder_print()
+    {
+        println!("cargo::error=linking the macOS print handler failed: {error}");
+        return;
+    }
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
