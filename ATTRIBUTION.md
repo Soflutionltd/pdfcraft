@@ -4,7 +4,7 @@
 
 Every asset PdfCraft includes, bundles or uses to build its published material, with its author, source and licence. The policy is in [AGENTS.md](AGENTS.md) §1. The machine-readable list, with the SHA-256 of every asset, is [ATTRIBUTION.toml](ATTRIBUTION.toml). Licence texts are kept beside the assets and summarised in [NOTICE](NOTICE).
 
-## In this repository (144)
+## In this repository (177)
 
 | Asset | Title | Author | Licence | Source | Used for |
 |---|---|---|---|---|---|
@@ -152,6 +152,39 @@ Every asset PdfCraft includes, bundles or uses to build its published material, 
 | `assets/icons/move-horizontal.svg` | Lucide icon "move-horizontal" | Lucide Contributors (portions Cole Bemis, Feather) | ISC AND MIT | https://github.com/lucide-icons/lucide (npm lucide-static 1.49.0, icons/move-horizontal.svg) | UI icon, embedded via crates/ui-egui/src/icons.rs |
 | `assets/icons/panel-left.svg` | Lucide icon "panel-left" | Lucide Contributors (portions Cole Bemis, Feather) | ISC AND MIT | https://github.com/lucide-icons/lucide (npm lucide-static 1.49.0, icons/panel-left.svg) | UI icon, embedded via crates/ui-egui/src/icon_data.rs |
 | `assets/icons/panel-right.svg` | Lucide icon "panel-right" | Lucide Contributors (portions Cole Bemis, Feather) | ISC AND MIT | https://github.com/lucide-icons/lucide (npm lucide-static 1.49.0, icons/panel-right.svg) | UI icon, embedded via crates/ui-egui/src/icon_data.rs |
+| `i18n/ar/soflution.tsv` | PdfCraft interface translations (ar) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/bg/soflution.tsv` | PdfCraft interface translations (bg) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/bs/soflution.tsv` | PdfCraft interface translations (bs) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/ca/soflution.tsv` | PdfCraft interface translations (ca) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/cs/soflution.tsv` | PdfCraft interface translations (cs) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/de/soflution.tsv` | PdfCraft interface translations (de) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/el/soflution.tsv` | PdfCraft interface translations (el) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/es/soflution.tsv` | PdfCraft interface translations (es) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/fa/soflution.tsv` | PdfCraft interface translations (fa) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/fi/soflution.tsv` | PdfCraft interface translations (fi) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/fr/soflution.tsv` | PdfCraft interface translations (fr) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/he/soflution.tsv` | PdfCraft interface translations (he) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/hi/soflution.tsv` | PdfCraft interface translations (hi) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/hu/soflution.tsv` | PdfCraft interface translations (hu) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/id/soflution.tsv` | PdfCraft interface translations (id) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/it/soflution.tsv` | PdfCraft interface translations (it) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/ja/soflution.tsv` | PdfCraft interface translations (ja) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/ko/soflution.tsv` | PdfCraft interface translations (ko) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/lt/soflution.tsv` | PdfCraft interface translations (lt) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/nb/soflution.tsv` | PdfCraft interface translations (nb) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/pl/soflution.tsv` | PdfCraft interface translations (pl) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/pt-br/soflution.tsv` | PdfCraft interface translations (pt-br) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/ro/soflution.tsv` | PdfCraft interface translations (ro) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/ru/soflution.tsv` | PdfCraft interface translations (ru) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/sl/soflution.tsv` | PdfCraft interface translations (sl) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/sq/soflution.tsv` | PdfCraft interface translations (sq) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/te/soflution.tsv` | PdfCraft interface translations (te) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/th/soflution.tsv` | PdfCraft interface translations (th) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/tr/soflution.tsv` | PdfCraft interface translations (tr) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/uk/soflution.tsv` | PdfCraft interface translations (uk) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/vi/soflution.tsv` | PdfCraft interface translations (vi) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/zh-hans/soflution.tsv` | PdfCraft interface translations (zh-hans) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
+| `i18n/zh-hant/soflution.tsv` | PdfCraft interface translations (zh-hant) | Soflution contributors | MIT OR Apache-2.0 | this repository | Local interface translations embedded by crates/ui-egui/build.rs |
 
 ## Compiled in through dependencies (24)
 
