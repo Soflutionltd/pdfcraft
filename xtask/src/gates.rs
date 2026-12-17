@@ -653,7 +653,20 @@ mod tests {
         assert!(pdf.contains("<string>com.adobe.pdf</string>"), "claim PDFs by UTI, not just extension/MIME");
         assert!(pdf.contains("<string>Editor</string>"), "PDF role stays Editor");
         assert!(pdf.contains("<string>Alternate</string>"), "rank stays Alternate: offered without taking over Preview");
-        assert!(pdf.contains("<key>CFBundleTypeIconFile</key>"), "declares document icon file for Finder");
+        assert!(pdf.contains("<string>pdf</string>"), "keep the PDF extension association");
+        assert!(pdf.contains("<string>application/pdf</string>"), "keep the PDF MIME association");
+    }
+
+    #[test]
+    fn finder_uses_the_system_pdf_fallback_without_losing_the_app_icon() {
+        let plist = read("packaging/macos/Info.plist.in");
+        let (app, _) = plist.split_once("<key>CFBundleDocumentTypes</key>").expect("document types");
+        let (_, icon) = app.split_once("<key>CFBundleIconFile</key>").expect("application icon");
+        assert!(icon.trim_start().starts_with("<string>PdfCraft</string>"), "keep the bundled app icon");
+        let pdf = pdf_document_type();
+        for key in ["CFBundleTypeIconFile", "CFBundleTypeIconFiles", "CFBundleTypeIconName"] {
+            assert!(!pdf.contains(&format!("<key>{key}</key>")), "let macOS choose the PDF icon when no thumbnail is available");
+        }
     }
 
     // The bundle id must match the app id the binary uses; renames change both (#174).

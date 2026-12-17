@@ -101,8 +101,7 @@
       <string>Editor</string>
       <key>LSHandlerRank</key>
       <string>Alternate</string>
-      <key>CFBundleTypeIconFile</key>
-      <string>PdfCraft</string>
+      <!-- Let Finder use the system PDF icon while a Quick Look thumbnail is unavailable. -->
       <key>LSItemContentTypes</key>
       <array><string>com.adobe.pdf</string></array>
       <key>CFBundleTypeExtensions</key>
