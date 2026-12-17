@@ -55,24 +55,25 @@ fn validate(root: &Path) -> Result<()> {
     let attribution = assets::load(root)?;
     let mut problems = check(root, &docs, &attribution);
     let ocr_source = std::fs::read_to_string(root.join("crates/ocr/src/ocrs.rs")).context("reading OCR model filename constants")?;
-    problems.extend(check_required_ocr_metadata(&ocr_source, &attribution)?);
+    let latin_source = std::fs::read_to_string(root.join("crates/ocr/src/latin.rs")).context("reading Latin OCR model filename constant")?;
+    problems.extend(check_required_ocr_metadata(&ocr_source, &latin_source, &attribution)?);
     if !problems.is_empty() {
         bail!("source licensing errors:\n{}", problems.join("\n"));
     }
     Ok(())
 }
 
-/// Read only the two filename constants consumed by the OCR application. Fail closed if their
+/// Check both default models and the optional Latin recognizer distributed with the app. Fail closed if their
 /// declaration format changes; do not guess filenames or add a dependency on the OCR engine.
-fn check_required_ocr_metadata(source: &str, attribution: &assets::Manifest) -> Result<Vec<String>> {
+fn check_required_ocr_metadata(ocrs: &str, latin: &str, attribution: &assets::Manifest) -> Result<Vec<String>> {
     let mut problems = Vec::new();
-    for name in ["DETECTION_MODEL", "RECOGNITION_MODEL"] {
+    for (source, name) in [(ocrs, "DETECTION_MODEL"), (ocrs, "RECOGNITION_MODEL"), (latin, "LATIN_RECOGNITION_MODEL")] {
         let prefix = format!("pub const {name}: &str = \"");
         let declarations: Vec<_> = source.lines().map(str::trim).filter_map(|line| line.strip_prefix(&prefix)).collect();
         let file = declarations.first().and_then(|value| value.strip_suffix("\";"));
         let Some(file) = file.filter(|file| declarations.len() == 1 && safe_path(file) && !file.contains('/')) else {
             bail!(
-                "OCR constant {name}: expected one literal filename declaration in crates/ocr/src/ocrs.rs; update the source validator if its syntax changed"
+                "OCR constant {name}: expected one literal filename declaration in crates/ocr/src; update the source validator if its syntax changed"
             );
         };
         let entries: Vec<_> = attribution.fetched.iter().filter(|f| f.file == file).collect();
@@ -408,25 +409,28 @@ mod tests {
     #[test]
     fn required_ocr_models_cannot_be_missing() {
         let source = include_str!("../../crates/ocr/src/ocrs.rs");
+        let latin = include_str!("../../crates/ocr/src/latin.rs");
         let original = assets::load(&assets::root()).unwrap();
-        assert_eq!(original.fetched.iter().filter(|f| f.kind == "model").count(), 2);
-        assert!(check_required_ocr_metadata(source, &original).unwrap().is_empty());
+        assert_eq!(original.fetched.iter().filter(|f| f.kind == "model").count(), 3);
+        assert!(check_required_ocr_metadata(source, latin, &original).unwrap().is_empty());
+        assert!(check_required_ocr_metadata(source, "", &original).is_err());
         for model in original.fetched.iter().filter(|f| f.kind == "model") {
             let mut m = assets::load(&assets::root()).unwrap();
             m.fetched.retain(|f| f.file != model.file);
-            assert!(check_required_ocr_metadata(source, &m).unwrap().iter().any(|p| p.contains(&model.file) && p.contains("missing")));
+            assert!(check_required_ocr_metadata(source, latin, &m).unwrap().iter().any(|p| p.contains(&model.file) && p.contains("missing")));
         }
     }
 
     #[test]
     fn required_ocr_models_cannot_be_misclassified() {
         let source = include_str!("../../crates/ocr/src/ocrs.rs");
+        let latin = include_str!("../../crates/ocr/src/latin.rs");
         let original = assets::load(&assets::root()).unwrap();
-        assert_eq!(original.fetched.iter().filter(|f| f.kind == "model").count(), 2);
+        assert_eq!(original.fetched.iter().filter(|f| f.kind == "model").count(), 3);
         for model in original.fetched.iter().filter(|f| f.kind == "model") {
             let mut m = assets::load(&assets::root()).unwrap();
             m.fetched.iter_mut().find(|f| f.file == model.file).unwrap().kind = "font".into();
-            assert!(check_required_ocr_metadata(source, &m).unwrap().iter().any(|p| p.contains(&model.file) && p.contains("kind")));
+            assert!(check_required_ocr_metadata(source, latin, &m).unwrap().iter().any(|p| p.contains(&model.file) && p.contains("kind")));
         }
     }
 
@@ -445,7 +449,7 @@ mod tests {
 
     #[test]
     fn changed_ocr_constant_syntax_fails_closed() {
-        assert!(check_required_ocr_metadata("", &assets::Manifest::default()).is_err());
+        assert!(check_required_ocr_metadata("", "", &assets::Manifest::default()).is_err());
     }
 
     #[test]
